@@ -4,9 +4,19 @@ params:
   current_caz: "Bradford"
 ---
 
+```{r}
+#| label: caz-label
+#| include: false
+
+# Display label for this CAZ (e.g. "BANES" shown as "B&NES").
+# params$current_caz stays the key used for data filters and figure file names.
+source(file.path(here::here(), "caz_labels.R"))
+current_caz_label <- caz_label(params$current_caz)
+```
+
 ## Overview
 
-This page presents comprehensive analysis for the **`{r} params$current_caz`** Clean Air Zone, including prescription trends and hospital admissions data. The analysis examines changes before and after CAZ implementation (2023), comparing practices and districts within and around the CAZ boundaries to control groups.
+This page presents comprehensive analysis for the **`{r} current_caz_label`** Clean Air Zone, including prescription trends and hospital admissions data. The analysis examines changes before and after CAZ implementation (2023), comparing practices and districts within and around the CAZ boundaries to control groups.
 
 ---
 
@@ -116,49 +126,49 @@ for (code in codes_tmp) {
 
 ## Part 2: Health Indicators (Fingertips)
 
-We examine health indicators from NHS Digital's Fingertips platform, comparing `{r} params$current_caz` against a national control group of non-CAZ districts.
+We examine health indicators from NHS Digital's Fingertips platform, comparing `{r} current_caz_label` against a national control group of non-CAZ districts.
 
 ::: {.panel-tabset}
 
 ### Asthma Admissions (Under 19)
 
-We plot emergency hospital admissions for asthma for under-19-year-olds in `{r} params$current_caz`, grouped by age. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
+We plot emergency hospital admissions for asthma for under-19-year-olds in `{r} current_caz_label`, grouped by age. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
 
 ![](../figures/admissions_`{r} params$current_caz`.png)
 
 ### Stroke Admissions
 
-We plot emergency hospital admissions due to stroke for all ages in `{r} params$current_caz`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
+We plot emergency hospital admissions due to stroke for all ages in `{r} current_caz_label`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
 
 ![](../figures/admissions_90986_`{r} gsub(" ", "_", params$current_caz)`.png)
 
 ### Stroke Prevalence (QOF)
 
-We plot the recorded QOF prevalence percentage of stroke (all ages) in `{r} params$current_caz`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
+We plot the recorded QOF prevalence percentage of stroke (all ages) in `{r} current_caz_label`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
 
 ![](../figures/admissions_212_`{r} gsub(" ", "_", params$current_caz)`.png)
 
 ### Stroke Mortality (<75)
 
-We plot the directly age-standardised mortality rate from stroke for persons aged under 75 years in `{r} params$current_caz`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
+We plot the directly age-standardised mortality rate from stroke for persons aged under 75 years in `{r} current_caz_label`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
 
 ![](../figures/admissions_91167_`{r} gsub(" ", "_", params$current_caz)`.png)
 
 ### Heart Failure Admissions
 
-We plot emergency hospital admissions due to heart failure for all ages in `{r} params$current_caz`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
+We plot emergency hospital admissions due to heart failure for all ages in `{r} current_caz_label`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
 
 ![](../figures/admissions_90987_`{r} gsub(" ", "_", params$current_caz)`.png)
 
 ### Heart Failure Prevalence (QOF)
 
-We plot the recorded QOF prevalence percentage of heart failure (all ages) in `{r} params$current_caz`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
+We plot the recorded QOF prevalence percentage of heart failure (all ages) in `{r} current_caz_label`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
 
 ![](../figures/admissions_262_`{r} gsub(" ", "_", params$current_caz)`.png)
 
 ### Coronary Heart Disease Admissions
 
-We plot emergency hospital admissions due to coronary heart disease for all ages in `{r} params$current_caz`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
+We plot emergency hospital admissions due to coronary heart disease for all ages in `{r} current_caz_label`. The plot includes a dashed control line representing trends in non-CAZ districts for comparison.
 
 ![](../figures/admissions_90988_`{r} gsub(" ", "_", params$current_caz)`.png)
 

@@ -146,6 +146,11 @@ caz_lookup <- tibble(
   CAZName = c("BANES", "Birmingham", "Bradford", "Bristol", "Newcastle upon Tyne", "Portsmouth", "Sheffield")
 )
 
+# Display labels (e.g. "BANES" shown as "B&NES"); CAZName stays the key used in file names
+source(file.path(here(), "caz_labels.R"))
+caz_lookup <- caz_lookup |>
+  mutate(CAZLabel = caz_label(CAZName))
+
 # Join the admissions data with our lookup table
 CAZ_admissions <- admissions_data |>
   filter(IndicatorID %in% sel_indicators) |>
@@ -229,7 +234,7 @@ df_plot_asthma <- CAZ_admissions |> filter(IndicatorID == 90810, Sex == "Persons
 breaks_asthma <- sort(unique(df_plot_asthma$TimeperiodSortable))
 
 p_asthma <- df_plot_asthma |>
-  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZName)) +
+  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZLabel)) +
   geom_line(
     data = admissions_control |> filter(IndicatorID == 90810),
     col = "black",
@@ -268,7 +273,7 @@ df_plot_stroke <- CAZ_admissions |> filter(IndicatorID == 90986, Sex == "Persons
 breaks_stroke <- sort(unique(df_plot_stroke$TimeperiodSortable))
 
 p_stroke <- df_plot_stroke |>
-  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZName)) +
+  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZLabel)) +
   geom_line(
     data = admissions_control |> filter(IndicatorID == 90986),
     col = "black",
@@ -307,7 +312,7 @@ df_plot_prev <- CAZ_admissions |> filter(IndicatorID == 212, Sex == "Persons")
 breaks_prev <- sort(unique(df_plot_prev$TimeperiodSortable))
 
 p_prev <- df_plot_prev |>
-  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZName)) +
+  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZLabel)) +
   geom_line(
     data = admissions_control |> filter(IndicatorID == 212),
     col = "black",
@@ -346,7 +351,7 @@ df_plot_mort <- CAZ_admissions |> filter(IndicatorID == 91167, Sex == "Persons")
 breaks_mort <- sort(unique(df_plot_mort$TimeperiodSortable))
 
 p_mort <- df_plot_mort |>
-  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZName)) +
+  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZLabel)) +
   geom_line(
     data = admissions_control |> filter(IndicatorID == 91167),
     col = "black",
@@ -385,7 +390,7 @@ df_plot_hf <- CAZ_admissions |> filter(IndicatorID == 90987, Sex == "Persons")
 breaks_hf <- sort(unique(df_plot_hf$TimeperiodSortable))
 
 p_hf <- df_plot_hf |>
-  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZName)) +
+  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZLabel)) +
   geom_line(
     data = admissions_control |> filter(IndicatorID == 90987),
     col = "black",
@@ -424,7 +429,7 @@ df_plot_hf_prev <- CAZ_admissions |> filter(IndicatorID == 262, Sex == "Persons"
 breaks_hf_prev <- sort(unique(df_plot_hf_prev$TimeperiodSortable))
 
 p_hf_prev <- df_plot_hf_prev |>
-  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZName)) +
+  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZLabel)) +
   geom_line(
     data = admissions_control |> filter(IndicatorID == 262),
     col = "black",
@@ -463,7 +468,7 @@ df_plot_chd <- CAZ_admissions |> filter(IndicatorID == 90988, Sex == "Persons")
 breaks_chd <- sort(unique(df_plot_chd$TimeperiodSortable))
 
 p_chd <- df_plot_chd |>
-  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZName)) +
+  ggplot(aes(x = TimeperiodSortable, y = Value, col = CAZLabel)) +
   geom_line(
     data = admissions_control |> filter(IndicatorID == 90988),
     col = "black",
@@ -540,7 +545,7 @@ for (caz_row in seq_len(nrow(caz_lookup))) {
       col = "black",
       linetype = "dashed"
     ) +
-    geom_line(aes(col = CAZName)) +
+    geom_line(aes(col = CAZLabel)) +
     scale_x_continuous(
       breaks = breaks_prim_caz,
       labels = \(x) timeperiod_labels[as.character(x)]
@@ -551,7 +556,7 @@ for (caz_row in seq_len(nrow(caz_lookup))) {
     theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
     guides(col = "none") +
     labs(
-      title = paste0(ind_name_primary, " — ", caz_name),
+      title = paste0(ind_name_primary, " — ", caz_label(caz_name)),
       y = "per 100,000",
       x = NULL
     )
@@ -585,7 +590,7 @@ for (caz_row in seq_len(nrow(caz_lookup))) {
         col = "black",
         linetype = "dashed"
       ) +
-      geom_line(aes(col = CAZName)) +
+      geom_line(aes(col = CAZLabel)) +
       scale_x_continuous(
         breaks = breaks_ind_caz,
         labels = \(x) timeperiod_labels[as.character(x)]
@@ -596,7 +601,7 @@ for (caz_row in seq_len(nrow(caz_lookup))) {
       theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
       guides(col = "none") +
       labs(
-        title = paste0(ind_name, " — ", caz_name),
+        title = paste0(ind_name, " — ", caz_label(caz_name)),
         y = y_label,
         x = NULL
       )

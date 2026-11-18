@@ -31,7 +31,7 @@ options(repos = c(CRAN = "https://cloud.r-project.org"))
 if (!require("remotes")) {
   install.packages("remotes")
 }
-pkgs = c(
+pkgs <- c(
   "sf",
   "tidyverse",
   "here",
@@ -49,7 +49,6 @@ dir.create(
   ),
   showWarnings = FALSE
 )
-
 ```
 
 ## Loading data
@@ -68,13 +67,18 @@ subicb_boundaries <- st_read(
   ),
   quiet = TRUE
 )
-pract_classed <- st_read(file.path(here(), "data_raw", "CAZ_practices.gpkg"),
- quiet = TRUE)
+pract_classed <- st_read(
+  file.path(here(), "data_raw", "CAZ_practices.gpkg"),
+  quiet = TRUE
+)
 all_practices <- st_read(
   file.path(here(), "data_raw", "all_practices_urban_rural.gpkg"),
   quiet = TRUE
 )
 CAZ_lst <- read_csv("data_raw/CAZ_list.csv")
+
+# Display labels for CAZ names (e.g. "BANES" shown as "B&NES")
+source(file.path(here(), "caz_labels.R"))
 ```
 
 ### Patient data
@@ -226,7 +230,6 @@ all_practices |>
 Filtering SABA prescription data for CAZ and control areas with patient population adjustments.
 
 ```{r}
-
 CAZ_SABA <- all_saba_raw |>
   filter(org_id %in% CAZ_practices$code) |>
   mutate(month = month(date), year = year(date)) |>
@@ -254,7 +257,6 @@ noCAZ_SABA <- all_saba_raw |>
       ordered = T
     )
   )
-
 ```
 
 ### Data Preparation Helper
@@ -270,7 +272,7 @@ prepare_med_data <- function(raw_data) {
       patient_num_df |> select(CODE, NUMBER_OF_PATIENTS, month, year),
       by = c("row_id" = "CODE", "month", "year")
     )
-  
+
   nocaz <- raw_data[
     !row_id %in% CAZ_practices$code & row_id %in% all_other_codes,
   ][, `:=`(month = month(date), year = year(date))] |>
@@ -282,11 +284,17 @@ prepare_med_data <- function(raw_data) {
     mutate(
       location_class = factor(
         location_class,
-        levels = c("within CAZ", "within 1km", "within 5km", "out CAZ", "Control"),
+        levels = c(
+          "within CAZ",
+          "within 1km",
+          "within 5km",
+          "out CAZ",
+          "Control"
+        ),
         ordered = TRUE
       )
     )
-  
+
   list(caz = caz, nocaz = nocaz)
 }
 ```
@@ -341,17 +349,28 @@ noCAZ_statin <- res_statin$nocaz
 ```{r}
 #| eval: TRUE
 save(
-  CAZ_bnf, noCAZ_bnf,
-  CAZ_mtlkst, noCAZ_mtlkst,
-  CAZ_antd, noCAZ_antd,
-  CAZ_anx, noCAZ_anx,
-  CAZ_meth, noCAZ_meth,
-  CAZ_thiazide, noCAZ_thiazide,
-  CAZ_ace, noCAZ_ace,
-  CAZ_arb, noCAZ_arb,
-  CAZ_bb, noCAZ_bb,
-  CAZ_statin, noCAZ_statin,
-  noCAZ_SABA, CAZ_SABA,
+  CAZ_bnf,
+  noCAZ_bnf,
+  CAZ_mtlkst,
+  noCAZ_mtlkst,
+  CAZ_antd,
+  noCAZ_antd,
+  CAZ_anx,
+  noCAZ_anx,
+  CAZ_meth,
+  noCAZ_meth,
+  CAZ_thiazide,
+  noCAZ_thiazide,
+  CAZ_ace,
+  noCAZ_ace,
+  CAZ_arb,
+  noCAZ_arb,
+  CAZ_bb,
+  noCAZ_bb,
+  CAZ_statin,
+  noCAZ_statin,
+  noCAZ_SABA,
+  CAZ_SABA,
   CAZ_practices,
   file = "data_raw/trends_data.rda"
 )
@@ -422,7 +441,7 @@ plots_SABA_ratio <- CAZ_SABA |>
         guides(linetype = "none")
     }),
     plots = map2(plots, CAZ_name, \(.x, .y) {
-      .x + labs(title = .y, y = "SABA ratio", col = "Location Class", x = "")
+      .x + labs(title = caz_label(.y), y = "SABA ratio", col = "Location Class", x = "")
     })
   )
 ```
@@ -455,7 +474,6 @@ lapply(seq_along(plots_SABA_ratio$plots), \(i) {
 #### SABA numerator
 
 ```{r}
-
 plots_SABA_numerator <- CAZ_SABA |>
   left_join(
     CAZ_practices |>
@@ -496,6 +514,7 @@ plots_SABA_numerator <- CAZ_SABA |>
           se = F,
           aes(linetype = location_class)
         ) +
+        scale_y_continuous(limits = c(0, 0.06)) +
         theme_minimal() +
         scale_colour_manual(
           values = c(cols4all::c4a(palette = "set1")[1:4], "gray30")
@@ -507,7 +526,7 @@ plots_SABA_numerator <- CAZ_SABA |>
     plots = map2(plots, CAZ_name, \(.x, .y) {
       .x +
         labs(
-          title = .y,
+          title = caz_label(.y),
           y = "Prescriptions of SABA inhalers per patient",
           col = "Location Class",
           x = ""
@@ -596,7 +615,7 @@ plots_SABA_denominator <- CAZ_SABA |>
     plots = map2(plots, CAZ_name, \(.x, .y) {
       .x +
         labs(
-          title = .y,
+          title = caz_label(.y),
           y = "Prescriptions inhalers per patient",
           col = "Location Class",
           x = ""
@@ -628,8 +647,6 @@ lapply(seq_along(plots_SABA_denominator$plots), \(i) {
     )
   )
 })
-
-
 ```
 
 ### Visualisation of other BNF groups and custom indicators
@@ -649,10 +666,10 @@ plot_med_trends <- function(caz_med, nocaz_med) {
     )
   nocaz_aggre$date <- as.Date(nocaz_aggre$date)
   caz_med$date <- as.Date(caz_med$date)
-  
+
   nocaz_nest <- nocaz_aggre |>
     nest(.by = bnf, .key = "control_data")
-  
+
   plots_df <- caz_med |>
     left_join(
       CAZ_practices |>
@@ -681,7 +698,11 @@ plot_med_trends <- function(caz_med, nocaz_med) {
     mutate(
       plots = map2(data, trend_data, \(.x, .y) {
         .x |>
-          ggplot(aes(x = date, y = items / NUMBER_OF_PATIENTS, colour = location_class)) +
+          ggplot(aes(
+            x = date,
+            y = items / NUMBER_OF_PATIENTS,
+            colour = location_class
+          )) +
           geom_line(aes(group = location_class), alpha = 0.2, linewidth = 0.2) +
           geom_smooth(
             data = .y,
@@ -698,13 +719,19 @@ plot_med_trends <- function(caz_med, nocaz_med) {
           guides(linetype = "none")
       }),
       plots = map2(plots, CAZ_name, \(.x, .y) {
-        .x + labs(title = .y, y = "Items per patient", col = "Location Class", x = "")
+        .x +
+          labs(
+            title = caz_label(.y),
+            y = "Items per patient",
+            col = "Location Class",
+            x = ""
+          )
       }),
       plots = map2(plots, bnf, \(.x, .y) {
         .x + labs(subtitle = paste("BNF code:", .y))
       })
     )
-  
+
   # Save the plots
   lapply(seq_along(plots_df$plots), \(i) {
     title <- plots_df$bnf[i]
@@ -722,7 +749,7 @@ plot_med_trends <- function(caz_med, nocaz_med) {
       )
     )
   })
-  
+
   plots_df
 }
 
@@ -739,5 +766,4 @@ plot_med_trends(CAZ_ace, noCAZ_ace)
 plot_med_trends(CAZ_arb, noCAZ_arb)
 plot_med_trends(CAZ_bb, noCAZ_bb)
 plot_med_trends(CAZ_statin, noCAZ_statin)
-
 ```

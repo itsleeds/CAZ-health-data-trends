@@ -49,6 +49,9 @@ subicb_boundaries <- st_read(file.path(
 pract_classed <- st_read("data_raw/CAZ_practices.gpkg", quiet = TRUE)
 all_practices <- st_read(file.path(here(), "data_raw", "gp_locations.gpkg"), quiet = TRUE)
 CAZ_lst <- read_csv("data_raw/CAZ_list.csv")
+
+# Display labels for CAZ names (e.g. "BANES" shown as "B&NES")
+source(file.path(here(), "caz_labels.R"))
 ```
 
 ### Patient data
@@ -117,7 +120,7 @@ pract_classed |>
   ggplot(aes(x = factor(buffer_km), y = mean_age)) +
   geom_jitter(alpha = 0.2, col = "dodgerblue") +
   geom_boxplot(outlier.shape = NA, varwidth = TRUE) +
-  facet_wrap(CAZ_name ~ .)
+  facet_wrap(CAZ_name ~ ., labeller = as_labeller(caz_label))
 ```
 
 #### Variations in mean_age
@@ -163,7 +166,7 @@ sf_practices_size |>
   geom_jitter(alpha = 0.2, col = "dodgerblue") +
   geom_boxplot(outlier.shape = NA, varwidth = TRUE) +
   scale_y_sqrt() +
-  facet_wrap(CAZ_name ~ .)
+  facet_wrap(CAZ_name ~ ., labeller = as_labeller(caz_label))
 ```
 
 ### Variation in size

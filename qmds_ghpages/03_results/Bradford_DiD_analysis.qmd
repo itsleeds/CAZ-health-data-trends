@@ -8,13 +8,23 @@ execute:
   message: false
 ---
 
+```{r}
+#| label: caz-label
+#| include: false
+
+# Display label for this CAZ (e.g. "BANES" shown as "B&NES").
+# params$current_caz stays the key used for data filters and figure file names.
+source(file.path(here::here(), "caz_labels.R"))
+current_caz_label <- caz_label(params$current_caz)
+```
+
 :::{.callout-warning}
 These are preliminary results and the analysis is still in progress.
 :::
 
 ## Overview
 
-This document implements a Difference-in-Differences (DiD) analysis to estimate the causal effect of **`{r} params$current_caz`**'s Clean Air Zone (CAZ) implementation on total inhaler prescriptions (SABA denominator). The DiD approach compares changes in prescription rates before and after CAZ implementation in areas within 10 km of the CAZ (treatment group) relative to changes in control areas (practices in Major Towns and cities outside any CAZ excluding London).
+This document implements a Difference-in-Differences (DiD) analysis to estimate the causal effect of **`{r} current_caz_label`**'s Clean Air Zone (CAZ) implementation on total inhaler prescriptions (SABA denominator). The DiD approach compares changes in prescription rates before and after CAZ implementation in areas within 10 km of the CAZ (treatment group) relative to changes in control areas (practices in Major Towns and cities outside any CAZ excluding London).
 
 ## Setup
 
@@ -42,7 +52,7 @@ CAZ_lst <- read_csv(
 )
 ```
 
-## Data Preparation for `{r} params$current_caz`
+## Data Preparation for `{r} current_caz_label`
 
 ```{r}
 #| label: prep-data
@@ -126,7 +136,7 @@ did_summary <- did_data |>
   ) |>
   mutate(
     period = ifelse(post == 0, "Pre-CAZ", "Post-CAZ"),
-    group = ifelse(treatment == 1, params$current_caz, "Control")
+    group = ifelse(treatment == 1, current_caz_label, "Control")
   )
 
 kable(
@@ -390,4 +400,4 @@ kable(
 
 ---
 
-*Results produced on: `{r} Sys.Date()`*
+*Results produced on: `{r} Sys.Date()`*

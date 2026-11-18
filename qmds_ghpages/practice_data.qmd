@@ -156,6 +156,9 @@ caz_practices$CAZ_name <- vapply(
 ```{r}
 #| label: map-practices
 
+# Display labels for CAZ names (e.g. "BANES" shown as "B&NES")
+source(file.path(here(), "caz_labels.R"))
+
 tmap_mode("view")
 buffers <- c(0, 0.5, 1, 5, 10) * 1e3
 
@@ -168,8 +171,8 @@ tm_shape(caz_buffers |> arrange(-buffer_km)) +
       values = "-brewer.blues"
     )
   ) +
-  tm_shape(caz_practices) +
-  tm_dots("CAZ_name")
+  tm_shape(caz_practices |> mutate(CAZ = caz_label(CAZ_name))) +
+  tm_dots("CAZ")
 ```
 
 ```{r}

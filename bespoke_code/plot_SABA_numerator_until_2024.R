@@ -6,7 +6,8 @@
 # Display labels for CAZ names (e.g. "BANES" shown as "B&NES")
 source(file.path(here(), "caz_labels.R"))
 
-location_levels <- c("within CAZ", "within 1km", "within 5km", "out CAZ", "Control")
+# Treatment buffer factor and location classes (location_levels, colours)
+source(file.path(here(), "caz_params.R"))
 
 # Monthly SABA prescriptions aggregated by CAZ and location class
 SABA_numerator_bespoke <- CAZ_SABA |>
@@ -80,11 +81,11 @@ plot_SABA_numerator_bespoke <- raw_data |>
   ) +
   scale_y_continuous(limits = c(0, 0.06)) +
   scale_colour_manual(
-    values = c(cols4all::c4a(palette = "set1")[1:4], "gray30"),
+    values = location_colours,
     drop = FALSE
   ) +
   scale_linetype_manual(
-    values = c(rep("solid", 4), "dashed"),
+    values = location_linetypes,
     drop = FALSE
   ) +
   theme_minimal(base_size = 9) +

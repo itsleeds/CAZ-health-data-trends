@@ -109,49 +109,66 @@ if (!file.exists("data_raw/gp_locations.gpkg")) {
 
 ### Classification based on location from CAZ
 
-Loading previously created CAZ buffer zones for spatial analysis.
+Loading previously created CAZ buffer zones and the shared CAZ parameters
+(see `caz_params.R`).
 
 ```{r}
 #| label: load-caz-buffers
+
+source(file.path(here(), "caz_params.R"))
 
 caz_buffers <- st_read(
   file.path(here(), "data_raw", "CAZ_buffers.gpkg"),
   quiet = TRUE
 )
+
+caz_boundaries <- caz_buffers |>
+  filter(buffer_type == "CAZ")
 ```
 
-Identifying GP practices located within CAZ buffer zones.
+As an initial filter, we keep the practices within the `{r} exclusion_km` km
+exclusion buffer of any CAZ. These are either treatment practices or excluded
+ones; all other practices are candidates for the control group.
 
 ```{r}
 #| label: subset-practices
 
-caz_practices <- all_practices[caz_buffers, ]
+caz_practices <- all_practices[
+  caz_buffers |> filter(buffer_type == "Exclusion"),
+]
 ```
 
-
-Classifying practices by their distance from CAZ boundaries and assigning CAZ names.
+For these practices we then calculate the distance to every CAZ boundary
+(0 for practices inside a CAZ). Distances are also expressed relative to the
+equivalent radius r of each CAZ (`dist_rel = dist_km / radius_eq_km`), so that
+the treatment area scales with the size of the CAZ. Practices within the
+exclusion buffer of more than one CAZ are assigned to the CAZ with the
+smallest relative distance.
 
 ```{r}
-#| label: practices-classification
+#| label: practices-distance
 
-practices_intersects <- st_intersects(caz_practices, caz_buffers)
+dist_km <- st_distance(caz_practices, caz_boundaries) |>
+  units::set_units("km") |>
+  units::drop_units()
 
-caz_practices$buffer_km <- vapply(
-  practices_intersects,
-  \(caz_index) {
-    caz_buffers$buffer_km[caz_index] |> min()
-  },
-  FUN.VALUE = numeric(1)
-)
+dist_rel <- sweep(dist_km, 2, caz_boundaries$radius_eq_km, "/")
 
-caz_practices$CAZ_name <- vapply(
-  practices_intersects,
-  \(caz_index) {
-    caz_buffers$name[caz_index][which.min(caz_buffers$buffer_km[caz_index])]
-  },
-  FUN.VALUE = character(1)
-)
+nearest_caz <- apply(dist_rel, 1, which.min)
+row_col <- cbind(seq_len(nrow(caz_practices)), nearest_caz)
+
+caz_practices <- caz_practices |>
+  mutate(
+    CAZ_name = caz_boundaries$name[nearest_caz],
+    radius_eq_km = caz_boundaries$radius_eq_km[nearest_caz],
+    dist_km = .env$dist_km[row_col],
+    dist_rel = .env$dist_rel[row_col]
+  )
 ```
+
+The distribution of these distances is explored in
+[Distribution of distances to the CAZ](#distribution-of-distances-to-the-caz)
+below, to support the choice of cutoffs.
 
 ```{r}
 #| label: map-practices
@@ -160,19 +177,41 @@ caz_practices$CAZ_name <- vapply(
 source(file.path(here(), "caz_labels.R"))
 
 tmap_mode("view")
-buffers <- c(0, 0.5, 1, 5, 10) * 1e3
+
+practices_map <- caz_practices |>
+  mutate(location_class = droplevels(classify_location(dist_rel)))
 
 tm_shape(caz_buffers |> arrange(-buffer_km)) +
   tm_polygons(
-    "buffer_km",
+    "buffer_type",
     fill_alpha = 0.4,
-    fill.scale = tm_scale_discrete(
-      ticks = buffers / 1e3,
-      values = "-brewer.blues"
+    fill.scale = tm_scale_categorical(
+      values = c("#08519c", "#deebf7", "#6baed6")
     )
   ) +
-  tm_shape(caz_practices |> mutate(CAZ = caz_label(CAZ_name))) +
-  tm_dots("CAZ")
+  tm_shape(practices_map) +
+  tm_dots(
+    "location_class",
+    fill.scale = tm_scale_categorical(
+      values = unname(location_colours[levels(practices_map$location_class)])
+    )
+  )
+```
+
+Number of practices in each location class by CAZ:
+
+```{r}
+#| label: count-practices
+
+caz_practices |>
+  st_drop_geometry() |>
+  mutate(
+    CAZ = caz_label(CAZ_name),
+    location_class = classify_location(dist_rel)
+  ) |>
+  count(CAZ, location_class) |>
+  pivot_wider(names_from = location_class, values_from = n, values_fill = 0) |>
+  knitr::kable()
 ```
 
 ```{r}
@@ -329,6 +368,128 @@ if (!file.exists(file.path(here(), "data_raw", "practice_patients.csv"))) {
     )
   )
 }
+```
+
+### Distribution of distances to the CAZ
+
+Practices near each CAZ are described by their distance to its boundary,
+both in km and relative to the CAZ equivalent radius r. Since the size of the
+treatment group determines how precisely an effect can be estimated, the
+number of registered patients is shown along with the number of practices.
+Each practice is weighted by its mean list size over the study period.
+
+```{r}
+#| label: dist-patients
+
+mean_patients <- read_csv(
+  file.path(here(), "data_raw", "practice_patients.csv"),
+  col_select = c(CODE, NUMBER_OF_PATIENTS),
+  show_col_types = FALSE
+) |>
+  summarise(
+    patients = mean(NUMBER_OF_PATIENTS, na.rm = TRUE),
+    .by = CODE
+  )
+
+near_practices <- caz_practices |>
+  st_drop_geometry() |>
+  filter(dist_km <= exclusion_km) |>
+  left_join(mean_patients, by = c("code" = "CODE")) |>
+  mutate(
+    CAZ = caz_label(CAZ_name),
+    patients = replace_na(patients, 0)
+  )
+
+radii_lines <- caz_boundaries |>
+  st_drop_geometry() |>
+  transmute(
+    CAZ = caz_label(name),
+    r = radius_eq_km,
+    treatment = factor_rad * radius_eq_km
+  )
+```
+
+Distance in km from each practice to the boundary of its CAZ. The dotted line
+marks r and the dashed line marks the current treatment cutoff
+(`{r} factor_rad`r).
+
+```{r}
+#| label: fig-dist-km-hist
+#| fig-height: 7
+
+near_practices |>
+  ggplot(aes(dist_km)) +
+  geom_histogram(binwidth = 0.25, boundary = 0, fill = "grey60") +
+  geom_vline(data = radii_lines, aes(xintercept = r), linetype = "dotted") +
+  geom_vline(
+    data = radii_lines,
+    aes(xintercept = treatment),
+    linetype = "dashed",
+    colour = "red"
+  ) +
+  facet_wrap(~CAZ, ncol = 2, scales = "free_y") +
+  theme_minimal() +
+  labs(x = "Distance to CAZ boundary (km)", y = "Number of practices")
+```
+
+Cumulative number of registered patients against the relative distance. The
+steepness of each curve shows how quickly the treatment group grows as the
+cutoff is moved outwards. Curves end at `{r} exclusion_km` km, which is a
+different multiple of r for each CAZ.
+
+```{r}
+#| label: fig-dist-rel-cumulative
+
+near_practices |>
+  arrange(dist_rel) |>
+  mutate(cum_patients = cumsum(patients), .by = CAZ) |>
+  ggplot(aes(dist_rel, cum_patients / 1e3, colour = CAZ)) +
+  geom_step() +
+  geom_vline(xintercept = factor_rad, linetype = "dashed", colour = "red") +
+  scale_x_continuous(breaks = 0:12) +
+  coord_cartesian(xlim = c(0, 8)) +
+  theme_minimal() +
+  labs(
+    x = "Distance to CAZ boundary (in units of r)",
+    y = "Registered patients (thousands, cumulative)",
+    colour = "CAZ"
+  )
+```
+
+Size of the treatment group for a range of candidate cutoffs, relative to r
+and in absolute distance. Each cell shows the number of practices and, in
+brackets, the registered patients in thousands.
+
+```{r}
+#| label: tbl-cutoffs
+
+cutoff_summary <- function(data, var, cutoffs, suffix) {
+  map(cutoffs, \(cut) {
+    data |>
+      filter({{ var }} <= cut) |>
+      summarise(
+        n = n(),
+        patients = sum(patients),
+        .by = CAZ
+      ) |>
+      mutate(cutoff = paste0(cut, suffix))
+  }) |>
+    bind_rows() |>
+    complete(CAZ = unique(data$CAZ), cutoff, fill = list(n = 0, patients = 0)) |>
+    mutate(
+      cutoff = factor(cutoff, levels = paste0(cutoffs, suffix)),
+      value = paste0(n, " (", round(patients / 1e3), "k)")
+    ) |>
+    select(CAZ, cutoff, value) |>
+    arrange(cutoff) |>
+    pivot_wider(names_from = cutoff, values_from = value)
+}
+
+cutoff_summary(near_practices, dist_rel, c(0, 1, 1.5, 2, 3, 4), "r") |>
+  knitr::kable(caption = "Practices (patients) within relative cutoffs")
+
+cutoff_summary(near_practices, dist_km, c(0, 1, 2, 3, 5, 10), " km") |>
+  knitr::kable(caption = "Practices (patients) within absolute cutoffs")
 ```
 
 We can also download data to know the number of registered patients by year of age and sex 

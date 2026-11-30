@@ -25,3 +25,6 @@ _freeze/
 **/*.quarto_ipynb
 
 qmds_ghpages/figures/*
+
+# knitr/quarto render output written next to the source files
+qmds_ghpages/**/*_files/

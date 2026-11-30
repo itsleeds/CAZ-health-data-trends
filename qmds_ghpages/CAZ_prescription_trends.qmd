@@ -79,6 +79,8 @@ CAZ_lst <- read_csv("data_raw/CAZ_list.csv")
 
 # Display labels for CAZ names (e.g. "BANES" shown as "B&NES")
 source(file.path(here(), "caz_labels.R"))
+# Treatment buffer factor, exclusion distance and location classes
+source(file.path(here(), "caz_params.R"))
 ```
 
 ### Patient data
@@ -166,30 +168,18 @@ all_statin_data <- get_code_data(code = "0212")
 
 ### Classifying practices between CAZ and non-CAZ (except London)
 
-Creating location-based classifications for GP practices relative to CAZ boundaries.
+Creating location-based classifications for GP practices relative to CAZ
+boundaries. Distances are relative to the area-equivalent radius r of each CAZ
+(see `caz_params.R`): practices within `{r} factor_rad`r of the boundary are
+the treatment group, and practices between `{r} factor_rad`r and
+`{r} exclusion_km` km ("out CAZ") are excluded from both the treatment and the
+control groups.
 
 ```{r}
 CAZ_practices <- pract_classed |>
   mutate(
-    location_class = case_when(
-      buffer_km == 0 ~ "within CAZ",
-      buffer_km <= 1 ~ "within 1km",
-      buffer_km <= 5 ~ "within 5km",
-      TRUE ~ "out CAZ"
-    )
-  ) |>
-  mutate(
-    location_class = factor(
-      location_class,
-      levels = c(
-        "within CAZ",
-        "within 1km",
-        "within 5km",
-        "out CAZ",
-        "Control"
-      ),
-      ordered = T
-    )
+    location_class = classify_location(dist_rel),
+    treatment = location_class %in% treatment_classes
   )
 
 all_valid_subicb_codes <- subicb_boundaries |>
@@ -247,13 +237,7 @@ noCAZ_SABA <- all_saba_raw |>
   mutate(
     location_class = factor(
       location_class,
-      levels = c(
-        "within CAZ",
-        "within 1km",
-        "within 5km",
-        "out CAZ",
-        "Control"
-      ),
+      levels = location_levels,
       ordered = T
     )
   )
@@ -284,13 +268,7 @@ prepare_med_data <- function(raw_data) {
     mutate(
       location_class = factor(
         location_class,
-        levels = c(
-          "within CAZ",
-          "within 1km",
-          "within 5km",
-          "out CAZ",
-          "Control"
-        ),
+        levels = location_levels,
         ordered = TRUE
       )
     )
@@ -434,10 +412,10 @@ plots_SABA_ratio <- CAZ_SABA |>
         ) +
         theme_minimal() +
         scale_colour_manual(
-          values = c(cols4all::c4a(palette = "set1")[1:4], "gray30")
+          values = location_colours
         ) +
         scale_y_continuous(limits = c(0, 0.7)) +
-        scale_linetype_manual(values = c(rep("solid", 4), "dashed")) +
+        scale_linetype_manual(values = location_linetypes) +
         guides(linetype = "none")
     }),
     plots = map2(plots, CAZ_name, \(.x, .y) {
@@ -517,10 +495,10 @@ plots_SABA_numerator <- CAZ_SABA |>
         scale_y_continuous(limits = c(0, 0.06)) +
         theme_minimal() +
         scale_colour_manual(
-          values = c(cols4all::c4a(palette = "set1")[1:4], "gray30")
+          values = location_colours
         ) +
         # scale_y_continuous(limits = c(0,1))+
-        scale_linetype_manual(values = c(rep("solid", 4), "dashed")) +
+        scale_linetype_manual(values = location_linetypes) +
         guides(linetype = "none")
     }),
     plots = map2(plots, CAZ_name, \(.x, .y) {
@@ -606,10 +584,10 @@ plots_SABA_denominator <- CAZ_SABA |>
         ) +
         theme_minimal() +
         scale_colour_manual(
-          values = c(cols4all::c4a(palette = "set1")[1:4], "gray30")
+          values = location_colours
         ) +
         # scale_y_continuous(limits = c(0,1))+
-        scale_linetype_manual(values = c(rep("solid", 4), "dashed")) +
+        scale_linetype_manual(values = location_linetypes) +
         guides(linetype = "none")
     }),
     plots = map2(plots, CAZ_name, \(.x, .y) {
@@ -713,9 +691,9 @@ plot_med_trends <- function(caz_med, nocaz_med) {
           ) +
           theme_minimal() +
           scale_colour_manual(
-            values = c(cols4all::c4a(palette = "set1")[1:4], "gray30")
+            values = location_colours
           ) +
-          scale_linetype_manual(values = c(rep("solid", 4), "dashed")) +
+          scale_linetype_manual(values = location_linetypes) +
           guides(linetype = "none")
       }),
       plots = map2(plots, CAZ_name, \(.x, .y) {

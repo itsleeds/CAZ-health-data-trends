@@ -18,8 +18,10 @@ Loading required R packages for spatial analysis and data manipulation.
 #| message: false
 
 options(repos = c(CRAN = "https://cloud.r-project.org"))
-if (!require("remotes")) install.packages("remotes")
-pkgs = c(
+if (!require("remotes")) {
+    install.packages("remotes")
+}
+pkgs <- c(
     "sf",
     "tidyverse",
     "here",
@@ -42,11 +44,11 @@ Downloading CAZ boundary spatial data if not already present locally.
 ```{r}
 #| label: download-boundaries
 
-dir.create("data_raw",showWarnings = F)
-if (!file.exists("data_raw/CAZ_boundaries.gpkg")){
+dir.create("data_raw", showWarnings = F)
+if (!file.exists("data_raw/CAZ_boundaries.gpkg")) {
   u <- "https://github.com/itsleeds/CAZ-health-data-trends/releases/download/v0/CAZ_boundaries.gpkg"
   f <- basename(u)
-  download.file(u,destfile = file.path("data_raw",f),mode = "wb",)
+  download.file(u, destfile = file.path("data_raw", f), mode = "wb", )
 }
 ```
 
@@ -57,10 +59,10 @@ Downloading CAZ metadata including implementation dates and zone details.
 ```{r}
 #| label: download-metadata-caz
 
-if (!file.exists("data_raw/CAZ_list.csv")){
+if (!file.exists("data_raw/CAZ_list.csv")) {
   u <- "https://github.com/itsleeds/CAZ-health-data-trends/releases/download/v0/CAZ_list.csv"
   f <- basename(u)
-  download.file(u,destfile = file.path("data_raw",f),mode = "wb",)
+  download.file(u, destfile = file.path("data_raw", f), mode = "wb", )
 }
 ```
 
@@ -71,24 +73,77 @@ Loading CAZ spatial boundaries and metadata into R for analysis.
 ```{r}
 #| label: load-boundaries-n-metadata
 
-caz_boundaries <- st_read(file.path(here(),"data_raw","CAZ_boundaries.gpkg"), quiet = TRUE)
-caz_metadata <- read_csv(file.path(here(),"data_raw","CAZ_list.csv"))
+caz_boundaries <- st_read(
+  file.path(here(), "data_raw", "CAZ_boundaries.gpkg"),
+  quiet = TRUE
+)
+caz_metadata <- read_csv(file.path(here(), "data_raw", "CAZ_list.csv"))
+```
+
+## Area-equivalent radii
+
+CAZs range widely in size, so a fixed buffer distance means very different
+things for a small city-centre zone and a large one. For each CAZ we calculate
+the radius of a circle with the same area, $r = \sqrt{A / \pi}$, and size the
+treatment area relative to it. The parameters are shared across the project in
+`caz_params.R`.
+
+```{r}
+#| label: caz-params
+
+source(file.path(here(), "caz_params.R"))
+```
+
+```{r}
+#| label: radii-caz
+
+caz_boundaries <- caz_boundaries |>
+  mutate(
+    area_km2 = st_area(geom) |>
+      units::set_units("km^2") |>
+      as.numeric(),
+    radius_eq_km = sqrt(area_km2 / pi),
+    treatment_km = factor_rad * radius_eq_km
+  )
+
+caz_boundaries |>
+  st_drop_geometry() |>
+  select(name, area_km2, radius_eq_km, treatment_km) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c(
+      "CAZ",
+      "Area (km²)",
+      "Equivalent radius r (km)",
+      paste0("Treatment buffer ", factor_rad, "r (km)")
+    )
+  )
 ```
 
 ## Processing Buffers
 
-Creating buffer zones at different distances around CAZ boundaries for proximity analysis.
+For each CAZ we create three nested areas:
+
+- **CAZ**: the CAZ boundary itself.
+- **Treatment**: the boundary plus a buffer of `{r} factor_rad`r. Practices in
+  this area form the treatment group.
+- **Exclusion**: the boundary plus a fixed `{r} exclusion_km` km buffer.
+  Practices outside the treatment area but inside this one are left out of
+  both groups to avoid spillover effects; control practices are taken from
+  beyond this distance.
 
 ```{r}
 #| label: make-buffers
 
-buffers <- c(0,0.5,1,5,10)*1e3
-
-caz_buffers <- lapply(buffers, \(buff_dist) {
-  st_buffer(caz_boundaries, dist = buff_dist) |>
-    mutate(buffer_km = buff_dist / 1e3)
-}) |>
-  bind_rows()
+caz_buffers <- bind_rows(
+  caz_boundaries |>
+    mutate(buffer_type = "CAZ", buffer_km = 0),
+  st_buffer(caz_boundaries, dist = caz_boundaries$treatment_km * 1e3) |>
+    mutate(buffer_type = "Treatment", buffer_km = treatment_km),
+  st_buffer(caz_boundaries, dist = exclusion_km * 1e3) |>
+    mutate(buffer_type = "Exclusion", buffer_km = exclusion_km)
+) |>
+  select(name, radius_eq_km, buffer_type, buffer_km)
 ```
 
 Saving buffer zones to file for use in subsequent analyses.
@@ -96,7 +151,12 @@ Saving buffer zones to file for use in subsequent analyses.
 ```{r}
 #| label: save-buffers
 
-st_write(caz_buffers,file.path(here(),"data_raw","CAZ_buffers.gpkg"),append = FALSE, quiet = TRUE)
+st_write(
+  caz_buffers,
+  file.path(here(), "data_raw", "CAZ_buffers.gpkg"),
+  append = FALSE,
+  quiet = TRUE
+)
 ```
 
 A quick visualisation
@@ -106,10 +166,22 @@ A quick visualisation
 
 tmap_mode("view")
 
-tm_shape(caz_buffers |> arrange(-buffer_km))+
-  tm_polygons("buffer_km",
-              fill_alpha = 0.4,
-              fill.scale = tm_scale_discrete(ticks = buffers/1e3,
-                                             values = "-brewer.blues")
-              )
+tm_shape(
+  caz_buffers |>
+    mutate(
+      buffer_type = factor(
+        buffer_type,
+        levels = c("CAZ", "Treatment", "Exclusion")
+      )
+    ) |>
+    arrange(-buffer_km)
+) +
+  tm_polygons(
+    "buffer_type",
+    fill_alpha = 0.4,
+    fill.scale = tm_scale_categorical(
+      values = c("#08519c", "#6baed6", "#deebf7")
+    )
+  )
 ```
+

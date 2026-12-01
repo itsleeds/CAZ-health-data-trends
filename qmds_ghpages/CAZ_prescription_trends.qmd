@@ -59,14 +59,6 @@ Loading spatial and administrative data for GP practices and CAZ areas.
 
 ```{r}
 #| label: read-data-pract
-subicb_boundaries <- st_read(
-  file.path(
-    here(),
-    "data_raw",
-    "subicb_boundaries.gpkg"
-  ),
-  quiet = TRUE
-)
 pract_classed <- st_read(
   file.path(here(), "data_raw", "CAZ_practices.gpkg"),
   quiet = TRUE
@@ -160,21 +152,12 @@ CAZ_practices <- pract_classed |>
     treatment = location_class %in% treatment_classes
   )
 
-all_valid_subicb_codes <- subicb_boundaries |>
-  st_drop_geometry() |>
-  filter(str_detect(name, "LONDON", negate = TRUE)) |>
-  pull(code)
-
-London_subicb_geom_filter <- subicb_boundaries |>
-  filter(str_detect(name, "LONDON")) |>
-  st_union() |>
-  st_buffer(20e3)
-
-
+# Control candidates: practices in major towns and cities outside London (NHS
+# region from the EPD) and beyond the exclusion distance of every CAZ
 all_other_codes <- all_practices |>
   st_drop_geometry() |>
   filter(
-    par_code %in% all_valid_subicb_codes,
+    region != "LONDON",
     RUC21NM_adj %in%
       c(
         "Urban: within major town or city"

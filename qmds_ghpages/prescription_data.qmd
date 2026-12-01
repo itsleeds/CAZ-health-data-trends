@@ -7,7 +7,7 @@ format: html
 
 This section handles the acquisition and processing of prescription data from NHS England, focusing particularly on medications relevant to respiratory health. The primary focus is on Short-Acting Beta Agonists (SABA), which are commonly prescribed rescue inhalers for asthma and other respiratory conditions.
 
-The prescription data is sourced from OpenPrescribing.net, which provides monthly prescribing data for all NHS practices in England. This allows us to:
+The prescription data is sourced from the NHSBSA [English Prescribing Dataset (EPD)](https://opendata.nhsbsa.net/), which records all prescriptions dispensed in the community in England by practice and month. It is the same source OpenPrescribing.net is built on. The NHSBSA Open Data Portal accepts SQL queries against each monthly table and aggregates on the server, so a whole month is retrieved with one request. This allows us to:
 
 - Track prescription trends over time across different geographic areas
 - Compare prescribing patterns between CAZ and non-CAZ areas
@@ -20,7 +20,7 @@ This analysis forms the core of our investigation into the potential health impa
 
 ### Package Installation
 
-Loading required packages for spatial analysis and web scraping.
+Loading required packages for data download and storage.
 
 ```{r}
 #| label: packages
@@ -31,271 +31,96 @@ if (!require("remotes")) {
   install.packages("remotes")
 }
 pkgs <- c(
-  "sf",
   "tidyverse",
   "here",
-  "tmap",
-  "geojsonsf",
-  "rvest",
-  "httr"
+  "arrow",
+  "data.table",
+  "jsonlite",
+  "curl"
 )
 
 remotes::install_cran(pkgs)
 sapply(pkgs, require, character.only = TRUE)
 ```
 
-## Loading data
-
-Loading Sub-ICB boundary data for geographic reference.
-
 ```{r}
-#| label: load-boundaries
+#| label: study-period
 
-subicb_boundaries <- st_read(
-  file.path(
-    here(),
-    "data_raw",
-    "subicb_boundaries.gpkg"
-  ),
-  quiet = TRUE
-)
+# First month of the study period, limited by the registered patient data
+# (see practice_data.qmd)
+study_from <- "2020-05"
 ```
 
-### SABA
+## SABA and ICS inhalers
 
-Downloading SABA prescription data from OpenPrescribing for all Sub-ICB areas. This updates the records if the last download was more than 10 weeks ago.
+SABA and ICS inhalers by practice and month are counted from the EPD using
+`epd_saba.R`. The OpenPrescribing `saba` measure used before has a break in
+June 2025 (its denominator drops by about 17% from one month to the next
+while SABA counts are unchanged, which suggests a change of definition),
+whereas the EPD counts are consistent over the whole period.
+
+The counting rules are documented in `epd_saba.R`. The output has the same
+columns as the OpenPrescribing `saba` measure (`numerator` = SABA inhalers,
+`denominator` = SABA + ICS inhalers), plus separate `saba` and `ics` columns.
+Monthly results are saved as one Parquet file per month in
+`data_raw/epd_saba/`, so only new months are downloaded. These files are the
+only copy of the data: analyses read them with `read_epd_saba()`.
 
 ```{r}
 #| label: download-saba
 #| message: false
 
-saba_update_check <- function() {
-  last_file <- file.path(here(), "data_raw", "all_saba.csv")
-  if (file.exists(last_file)) {
-    lastfile_info <- file.info(last_file)
-    elapsed_wks <- difftime(Sys.time(), lastfile_info$mtime, units = "weeks") |>
-      as.numeric()
-  } else {
-    return("download")
-  }
+source(file.path(here(), "epd_saba.R"))
 
-  if (elapsed_wks > 10) {
-    return("update")
-  } else {
-    return("load")
-  }
-}
-
-cur_saba_status <- saba_update_check()
-
-
-if (cur_saba_status == "download") {
-  all_saba_raw <- do.call(
-    bind_rows,
-    lapply(subicb_boundaries$code, \(t_code) {
-      read_csv(
-        paste0(
-          "https://openprescribing.net/api/1.0/measure_by_practice/?format=csv&org=",
-          t_code,
-          "&parent_org_type=ccg&measure=saba"
-        ),
-        col_types = cols(
-          measure = col_character(),
-          org_type = col_character(),
-          org_id = col_character(),
-          org_name = col_character(),
-          date = col_date(format = ""),
-          numerator = col_double(),
-          denominator = col_double(),
-          calc_value = col_double(),
-          percentile = col_double()
-        )
-      )
-    })
-  )
-  write_csv(all_saba_raw, file = file.path(here(), "data_raw", "all_saba.csv"))
-} else if (cur_saba_status == "update") {
-  new_saba_raw <- do.call(
-    bind_rows,
-    lapply(subicb_boundaries$code, \(t_code) {
-      read_csv(
-        paste0(
-          "https://openprescribing.net/api/1.0/measure_by_practice/?format=csv&org=",
-          t_code,
-          "&parent_org_type=ccg&measure=saba"
-        ),
-        col_types = cols(
-          measure = col_character(),
-          org_type = col_character(),
-          org_id = col_character(),
-          org_name = col_character(),
-          date = col_date(format = ""),
-          numerator = col_double(),
-          denominator = col_double(),
-          calc_value = col_double(),
-          percentile = col_double()
-        )
-      )
-    })
-  )
-
-  write_csv(
-    new_saba_raw,
-    file = file.path(
-      here(),
-      "data_raw",
-      paste0("all_saba_", Sys.Date(), ".csv")
-    )
-  )
-
-  old_saba_raw <- read_csv(file = file.path(here(), "data_raw", "all_saba.csv"))
-
-  new_saba_raw_filtered <- new_saba_raw |>
-    anti_join(old_saba_raw, by = join_by(date, measure, org_id))
-
-  all_saba_raw <- old_saba_raw |>
-    bind_rows(new_saba_raw_filtered)
-
-  write_csv(
-    all_saba_raw,
-    file = file.path(here(), "data_raw", "all_saba.csv"),
-    append = FALSE
-  )
-} else {
-  all_saba_raw <- read_csv(file = file.path(here(), "data_raw", "all_saba.csv"))
-}
+all_saba_raw <- fetch_epd_saba(from = study_from)
 ```
 
+## BNF groups
 
-## All BNF groups
-
-### BNF Code Discovery
-
-Extracting all available BNF codes from the OpenPrescribing website for comprehensive data download.
+Prescribing (items, quantity and actual cost) by practice and month for all
+BNF chapters, and for the selected sections and chemical substances used in
+the analysis, is obtained with `epd_bnf.R`. Each group is a BNF code prefix
+matched against the presentation code, so nested groups (e.g.
+renin-angiotensin system drugs and ACE inhibitors) are each counted in full.
 
 ```{r}
-#| label: download-all
+#| label: bnf-groups
 
-base_u <- "https://openprescribing.net/bnf/"
-bnf_site <- read_html(base_u)
+source(file.path(here(), "epd_bnf.R"))
 
-links <- bnf_site |> html_nodes("a") |> html_attr("href")
-links <- links[grep("/bnf/\\d{2,6}/$", links)] |>
-  str_remove("/bnf/") |>
-  str_remove("/$")
-links <- links[order(nchar(links))]
-
-dates <- seq(as.Date("2021-05-01"), as.Date("2026-06-01"), "months")
-
-full_data_grid <- expand_grid(code = links, date = dates) |>
-  mutate(group = nchar(code), file.name = paste0(code, "_", date, ".csv"))
-
-write_rds(full_data_grid, file = "data_raw/full_bnf_grid.rds")
-
-# Helper function to read from the OpenPrescribing API with browser headers to avoid Cloudflare blocks
-read_openprescribing <- function(url) {
-  resp <- GET(
-    url,
-    add_headers(Accept = "application/json"),
-    user_agent("R httr")
-  )
-  stop_for_status(resp)
-  content(resp, as = "text", encoding = "UTF-8")
-}
-
-# Define a robust download helper function with rate-limiting and error handling
-download_bnf_grid <- function(grid_df) {
-  dir.create("data_raw/bnf_all", showWarnings = FALSE)
-  for (i in seq_len(nrow(grid_df))) {
-    dest <- file.path("data_raw", "bnf_all", grid_df$file.name[i])
-    if (!file.exists(dest)) {
-      url <- paste0(
-        "https://openprescribing.net/api/1.0/spending_by_org/?org_type=practice&code=",
-        grid_df$code[i],
-        "&date=",
-        grid_df$date[i],
-        "&format=csv"
-      )
-      tryCatch(
-        {
-          csv_text <- read_openprescribing(url)
-
-          # Verify response looks like a CSV (not empty and not HTML)
-          if (
-            nchar(csv_text) > 50 &&
-              !grepl("<!DOCTYPE html>", csv_text, fixed = TRUE)
-          ) {
-            writeLines(csv_text, dest, useBytes = TRUE)
-            Sys.sleep(0.1) # be considerate to the API rate limit
-          } else {
-            warning(paste("Invalid file content returned for:", url))
-          }
-        },
-        error = function(e) {
-          warning(paste("Failed to download:", url, "-", e$message))
-          if (file.exists(dest)) file.remove(dest)
-        }
-      )
-    }
-  }
-}
-
-all_data_group2 <- full_data_grid |> filter(group == 2)
-download_bnf_grid(all_data_group2)
+epd_bnf_groups |>
+  knitr::kable(col.names = c("BNF code", "Description", "Type"))
 ```
 
-### Montelukast
+All groups are retrieved with one query per month and saved as one Parquet
+file per month in `data_raw/epd_bnf/`. A rerun only queries new months, or the
+groups not yet saved for a month, so adding a group to `epd_bnf_groups` only
+downloads that group.
 
 ```{r}
-#| label: download-montelukast
-#| warning: false
+#| label: download-bnf
 #| message: false
 
-mont_data_grid <- expand_grid(code = "0303020G0", date = dates) |>
-  mutate(group = nchar(code), file.name = paste0(code, "_", date, ".csv"))
-
-download_bnf_grid(mont_data_grid)
+fetch_epd_bnf(from = study_from)
 ```
 
-### Anxiolytics and Antidepressants
+The saved data can be read for any set of groups with `read_epd_bnf()`, or
+queried directly with Arrow or DuckDB. Total items by group and month:
 
 ```{r}
-#| label: download-anxiolytics-antidepressants
-#| warning: false
-#| message: false
+#| label: fig-bnf-totals
+#| fig-width: 10
+#| fig-height: 8
 
-mont_data_grid_anx_antd <- expand_grid(
-  code = c("0403", "040102"),
-  date = dates
-) |>
-  mutate(group = nchar(code), file.name = paste0(code, "_", date, ".csv"))
-
-download_bnf_grid(mont_data_grid_anx_antd)
-```
-
-### Oral Steroid Methylprednisolone
-
-```{r}
-#| label: download-methylprednisolone
-#| warning: false
-#| message: false
-
-meth_data_grid <- expand_grid(code = "0603020S0", date = dates) |>
-  mutate(group = nchar(code), file.name = paste0(code, "_", date, ".csv"))
-
-download_bnf_grid(meth_data_grid)
-```
-
-### Cardiovascular Indicators
-
-```{r}
-#| label: download-cardio-indicators
-#| warning: false
-#| message: false
-
-cardio_codes <- c("020201", "0205051", "020505", "0204", "0212")
-cardio_grid <- expand_grid(code = cardio_codes, date = dates) |>
-  mutate(group = nchar(code), file.name = paste0(code, "_", date, ".csv"))
-
-download_bnf_grid(cardio_grid)
+open_dataset(file.path(here(), "data_raw", "epd_bnf")) |>
+  group_by(date, bnf) |>
+  summarise(items = sum(items)) |>
+  collect() |>
+  left_join(epd_bnf_groups, by = "bnf") |>
+  mutate(label = paste(bnf, label)) |>
+  ggplot(aes(date, items / 1e6)) +
+  geom_line() +
+  facet_wrap(~label, scales = "free_y", ncol = 4, labeller = label_wrap_gen(25)) +
+  theme_minimal(base_size = 8) +
+  labs(x = NULL, y = "Items (millions)")
 ```

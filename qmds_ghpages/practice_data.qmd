@@ -10,7 +10,7 @@ For the CAZ health analysis, GP practice data serves several important purposes:
 - **Denominator data**: Patient registration numbers provide the population base needed to calculate prescription rates and health indicator ratios
 - **Geographic stratification**: Practices can be classified by their proximity to CAZ boundaries to compare health outcomes across different exposure levels
 
-The analysis uses data from OpenPrescribing.net, which provides comprehensive information about NHS prescribing patterns and practice characteristics. This includes practice locations, patient registration numbers, and prescribing volumes, all of which are essential for our spatial health analysis.
+Practices and their postcodes are taken from the NHSBSA English Prescribing Dataset (EPD), the same source as the prescribing data, and located with OS Code-Point Open. Patient registration numbers come from NHS England (NHS Digital).
 
 By mapping GP practices in relation to CAZ boundaries, we can create meaningful comparison groups for evaluating the health impacts of air quality interventions.
 
@@ -33,77 +33,81 @@ pkgs <- c(
   "tidyverse",
   "here",
   "tmap",
-  "geojsonsf",
-  "rvest"
+  "rvest",
+  "arrow",
+  "jsonlite",
+  "curl"
 )
 
 remotes::install_cran(pkgs)
 sapply(pkgs, require, character.only = TRUE)
 ```
 
-## Loading spatial data
+## GP practice locations
 
-### Sub-ICB 
+Practices are located in three steps (see `practice_locations.R`):
 
-Downloading Sub-ICB (Clinical Commissioning Group) boundary data from OpenPrescribing.
+1. **Practices and postcodes**: the code, name, postcode and NHS region of
+   every practice prescribing in each month of the study period are taken
+   from the EPD (one small query per month, cached in
+   `data_raw/epd_practices/`). Each practice is placed at its most recent
+   postcode; the EPD leaves the postcode empty in the last months of
+   practices that closed, so the most recent non-empty one is used.
+2. **Postcode positions**: postcodes are located with
+   [OS Code-Point Open](https://www.ordnancesurvey.co.uk/products/code-point-open),
+   open data giving the position of every live GB postcode in British
+   National Grid (EPSG:27700), downloaded once from the OS Data Hub and saved
+   as `data_raw/codepoint/codepoint_open.parquet`.
+3. **Unmatched practices**: Code-Point Open only contains live postcodes, so
+   a practice whose postcode has since been terminated (or that has no
+   postcode in the EPD) cannot be located; these are listed below.
 
 ```{r}
-#| label: download-ccg-boundaries
-#| warning: false
+#| label: build-gp-locations
+#| message: false
 
-if (!file.exists("data_raw/subicb_boundaries.gpkg")) {
-  u <- "https://openprescribing.net/api/1.0/org_location/?org_type=ccg"
-  subicb_boundaries <- geojsonsf::geojson_sf(u) |>
-    st_transform(27700)
+# First month of the study period, as in prescription_data.qmd
+study_from <- "2020-05"
 
-  st_write(
-    subicb_boundaries,
-    dsn = file.path(here(), "data_raw", "subicb_boundaries.gpkg"),
-    append = FALSE
-  )
-} else {
-  subicb_boundaries <- st_read(
-    file.path(
-      here(),
-      "data_raw",
-      "subicb_boundaries.gpkg"
-    ),
-    quiet = TRUE
-  )
-}
+source(file.path(here(), "practice_locations.R"))
+
+all_practices <- build_practice_locations(from = study_from)
+
+st_write(
+  all_practices,
+  dsn = file.path(here(), "data_raw", "gp_locations.gpkg"),
+  append = FALSE,
+  quiet = TRUE
+)
 ```
 
-### GP practices
-
-Obtaining the location of GP practices from OpenPrescribing for each Sub-ICB
-
-Downloading GP practice locations for each Sub-ICB area from the OpenPrescribing API.
+`{r} nrow(all_practices)` practices were located. The practices that could
+not be located, by whether they were still prescribing in the last month
+available (practices with codes ending in 998/999 are pseudo-practices such
+as "unidentified doctors" or deputising services):
 
 ```{r}
-#| label: download-gp-locations
-#| warning: false
+#| label: tbl-unmatched-practices
 
-if (!file.exists("data_raw/gp_locations.gpkg")) {
-  all_practices <- lapply(subicb_boundaries$code, \(t_code) {
-    geojsonsf::geojson_sf(
-      paste0("https://openprescribing.net/api/1.0/org_location/?q=", t_code)
-    ) |>
-      st_transform(27700) |>
-      mutate(par_code = t_code)
-  }) |>
-    bind_rows()
+attr(all_practices, "unmatched") |>
+  mutate(
+    still_open = last_month == max(all_practices$last_month),
+    pseudo_practice = str_detect(code, "99[89]$")
+  ) |>
+  count(pseudo_practice, still_open) |>
+  knitr::kable(col.names = c("Pseudo-practice", "Still prescribing", "Practices"))
+```
 
-  st_write(
-    all_practices,
-    dsn = file.path(here(), "data_raw", "gp_locations.gpkg"),
-    append = FALSE
-  )
-} else {
-  all_practices <- st_read(
-    file.path(here(), "data_raw", "gp_locations.gpkg"),
-    quiet = TRUE
-  )
-}
+Almost all practices are located at a postcode position surveyed to the
+building (positional quality 10 in Code-Point Open):
+
+```{r}
+#| label: tbl-positional-quality
+
+all_practices |>
+  st_drop_geometry() |>
+  count(positional_quality) |>
+  knitr::kable(col.names = c("Positional quality", "Practices"))
 ```
 
 

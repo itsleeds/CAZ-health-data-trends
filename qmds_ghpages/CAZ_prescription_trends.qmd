@@ -59,14 +59,6 @@ Loading spatial and administrative data for GP practices and CAZ areas.
 
 ```{r}
 #| label: read-data-pract
-subicb_boundaries <- st_read(
-  file.path(
-    here(),
-    "data_raw",
-    "subicb_boundaries.gpkg"
-  ),
-  quiet = TRUE
-)
 pract_classed <- st_read(
   file.path(here(), "data_raw", "CAZ_practices.gpkg"),
   quiet = TRUE
@@ -97,70 +89,48 @@ patient_num_df$month <- match(patient_num_df$month, tolower(month.name))
 
 ### Prescription data
 
-Loading SABA prescription data for respiratory health analysis.
+Loading SABA and ICS inhaler data by practice, from the NHSBSA English
+Prescribing Dataset (see prescription_data.qmd).
 
 ```{r}
 #| label: read-data-prescr-saba
 
-all_saba_raw <- read_csv(file = file.path(here(), "data_raw", "all_saba.csv"))
+source(file.path(here(), "epd_saba.R"))
+
+all_saba_raw <- read_epd_saba()
 ```
 
-Loading comprehensive BNF prescription data for broader medication analysis.
+Loading prescribing by BNF group (items, quantity and cost by practice and
+month) from the NHSBSA English Prescribing Dataset, saved as Parquet by
+prescription_data.qmd. All BNF chapters are loaded for the broader
+medication analysis, and the selected groups individually.
 
 ```{r}
 #| label: read-data-prescr-main
 
-get_all_data <- function(group) {
-  lst_files <- list.files(
-    "data_raw/bnf_all/",
-    pattern = paste0("^\\d{", group, "}_\\d{4}"),
-    full.names = TRUE
-  )
-  lapply(
-    lst_files,
-    \(i) {
-      fread(i)[,
-        bnf := str_extract(
-          pattern = paste0("^\\d{", group, "}"),
-          string = basename(i)
-        )
-      ]
-    }
-  ) |>
-    rbindlist()
-}
+source(file.path(here(), "epd_bnf.R"))
 
-all_data <- get_all_data(2)
+bnf_chapters <- epd_bnf_groups |>
+  filter(type == "chapter") |>
+  pull(bnf)
+
+all_data <- read_epd_bnf(bnf_chapters)
 ```
 
-Loading data for Montelukast
+Loading data for the selected groups
 
 ```{r}
-get_code_data <- function(code) {
-  lst_files <- list.files(
-    "data_raw/bnf_all/",
-    pattern = code,
-    full.names = TRUE
-  )
-  lapply(
-    lst_files,
-    \(i) {
-      fread(i)[, bnf := str_extract(pattern = code, string = basename(i))]
-    }
-  ) |>
-    rbindlist()
-}
-all_mtlkt_data <- get_code_data(code = "0303020G0")
-all_antd_data <- get_code_data(code = "0403")
-all_anx_data <- get_code_data(code = "040102")
-all_meth_data <- get_code_data(code = "0603020S0")
+all_mtlkt_data <- read_epd_bnf("0303020G0") # Montelukast
+all_antd_data <- read_epd_bnf("0403") # Antidepressants
+all_anx_data <- read_epd_bnf("040102") # Anxiolytics
+all_meth_data <- read_epd_bnf("0603020S0") # Methylprednisolone
 
-# Load new cardiovascular indicators
-all_thiazide_data <- get_code_data(code = "020201")
-all_ace_data <- get_code_data(code = "0205051")
-all_arb_data <- get_code_data(code = "020505")
-all_bb_data <- get_code_data(code = "0204")
-all_statin_data <- get_code_data(code = "0212")
+# Cardiovascular indicators
+all_thiazide_data <- read_epd_bnf("020201") # Thiazides
+all_ace_data <- read_epd_bnf("0205051") # ACE inhibitors
+all_arb_data <- read_epd_bnf("020505") # Renin-angiotensin system drugs
+all_bb_data <- read_epd_bnf("0204") # Beta-blockers
+all_statin_data <- read_epd_bnf("0212") # Lipid-regulating drugs
 ```
 
 
@@ -182,21 +152,12 @@ CAZ_practices <- pract_classed |>
     treatment = location_class %in% treatment_classes
   )
 
-all_valid_subicb_codes <- subicb_boundaries |>
-  st_drop_geometry() |>
-  filter(str_detect(name, "LONDON", negate = TRUE)) |>
-  pull(code)
-
-London_subicb_geom_filter <- subicb_boundaries |>
-  filter(str_detect(name, "LONDON")) |>
-  st_union() |>
-  st_buffer(20e3)
-
-
+# Control candidates: practices in major towns and cities outside London (NHS
+# region from the EPD) and beyond the exclusion distance of every CAZ
 all_other_codes <- all_practices |>
   st_drop_geometry() |>
   filter(
-    par_code %in% all_valid_subicb_codes,
+    region != "LONDON",
     RUC21NM_adj %in%
       c(
         "Urban: within major town or city"

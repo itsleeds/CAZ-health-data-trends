@@ -62,8 +62,9 @@ whereas the EPD counts are consistent over the whole period.
 The counting rules are documented in `epd_saba.R`. The output has the same
 columns as the OpenPrescribing `saba` measure (`numerator` = SABA inhalers,
 `denominator` = SABA + ICS inhalers), plus separate `saba` and `ics` columns.
-Monthly results are cached in `data_raw/epd/`, so only new months are
-downloaded, and the combined table is saved as Parquet.
+Monthly results are saved as one Parquet file per month in
+`data_raw/epd_saba/`, so only new months are downloaded. These files are the
+only copy of the data: analyses read them with `read_epd_saba()`.
 
 ```{r}
 #| label: download-saba
@@ -72,11 +73,6 @@ downloaded, and the combined table is saved as Parquet.
 source(file.path(here(), "epd_saba.R"))
 
 all_saba_raw <- fetch_epd_saba(from = study_from)
-
-write_parquet(
-  all_saba_raw,
-  file.path(here(), "data_raw", "all_saba_epd.parquet")
-)
 ```
 
 ## BNF groups

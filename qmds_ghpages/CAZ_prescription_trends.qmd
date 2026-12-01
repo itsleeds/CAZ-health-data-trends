@@ -103,9 +103,9 @@ Prescribing Dataset (see prescription_data.qmd).
 ```{r}
 #| label: read-data-prescr-saba
 
-all_saba_raw <- arrow::read_parquet(
-  file.path(here(), "data_raw", "all_saba_epd.parquet")
-)
+source(file.path(here(), "epd_saba.R"))
+
+all_saba_raw <- read_epd_saba()
 ```
 
 Loading prescribing by BNF group (items, quantity and cost by practice and

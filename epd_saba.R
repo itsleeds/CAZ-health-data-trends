@@ -29,15 +29,18 @@
 # Output columns match the OpenPrescribing measure_by_practice CSV used in
 # qmds_ghpages/prescription_data.qmd (measure, org_type, org_id, org_name, date,
 # numerator, denominator, calc_value), plus postcode and the separate SABA and
-# ICS counts, so `fetch_epd_saba()` can stand in for `all_saba_raw`.
-# org_name is NA: the EPD carries practice names, but they are not needed here.
+# ICS counts, so `fetch_epd_saba()` / `read_epd_saba()` can stand in for
+# `all_saba_raw`. org_name is NA: the EPD carries practice names, but they are
+# not needed here.
 #
 # Usage:
 #   source(file.path(here::here(), "epd_saba.R"))
-#   all_saba_raw <- fetch_epd_saba(from = "2016-01")
+#   all_saba_raw <- fetch_epd_saba(from = "2016-01")  # download and read
+#   all_saba_raw <- read_epd_saba()                   # read saved months only
 #
-# Monthly results are cached as CSV in data_raw/epd/ (ignored by git), so a
-# rerun only fetches new months.
+# Monthly results are saved as one Parquet file per month in data_raw/epd_saba/
+# (ignored by git), which is the only copy of the data: a rerun only fetches
+# new months, and read_epd_saba() builds the measure table from these files.
 
 epd_api <- "https://opendata.nhsbsa.net/api/3/action/"
 
@@ -127,41 +130,73 @@ epd_query <- function(sql, resource, tries = 6) {
   stop(resource, ": ", err)
 }
 
-# One month, cached in data_raw/epd/epd_saba_YYYYMM.csv.
+epd_saba_dir <- file.path(here::here(), "data_raw", "epd_saba")
+
+# One month, saved as data_raw/epd_saba/epd_saba_YYYYMM.parquet (columns date,
+# org_id, postcode, saba, ics). Months saved by earlier versions as CSV in
+# data_raw/epd/ are converted instead of queried again, and the CSV removed.
 fetch_epd_saba_month <- function(resource, snomed, month,
-                                 cache_dir = file.path(here::here(), "data_raw", "epd")) {
+                                 cache_dir = epd_saba_dir,
+                                 old_csv_dir = file.path(here::here(), "data_raw", "epd")) {
   dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
-  f <- file.path(cache_dir, paste0("epd_saba_", format(month, "%Y%m"), ".csv"))
+  f <- file.path(cache_dir, paste0("epd_saba_", format(month, "%Y%m"), ".parquet"))
   if (file.exists(f)) {
-    return(readr::read_csv(f, col_types = "Dccdd"))
+    return(invisible(f))
   }
-  d <- epd_query(epd_saba_sql(resource, snomed), resource) |>
-    dplyr::transmute(
-      date = month,
-      org_id = as.character(PRACTICE_CODE),
-      postcode = as.character(POSTCODE),
-      saba = as.numeric(SABA),
-      ics = as.numeric(ICS)
-    )
-  readr::write_csv(d, f)
-  d
+  old_csv <- file.path(old_csv_dir, paste0("epd_saba_", format(month, "%Y%m"), ".csv"))
+  if (file.exists(old_csv)) {
+    d <- readr::read_csv(old_csv, col_types = "Dccdd")
+  } else {
+    raw <- epd_query(epd_saba_sql(resource, snomed), resource)
+    # Every month has SABA prescribing, so an empty result is an error from
+    # the portal (a rerun resumes from this month)
+    if (nrow(raw) == 0) {
+      stop("Empty result for ", resource, "; rerun to retry")
+    }
+    d <- raw |>
+      dplyr::transmute(
+        date = month,
+        org_id = as.character(PRACTICE_CODE),
+        postcode = as.character(POSTCODE),
+        saba = as.numeric(SABA),
+        ics = as.numeric(ICS)
+      )
+  }
+  arrow::write_parquet(d, f)
+  if (file.exists(old_csv)) file.remove(old_csv)
+  invisible(f)
 }
 
-# All months from `from` to `to` (YYYY-MM; `to` defaults to the latest month
-# published), shaped like the OpenPrescribing measure_by_practice CSV.
-# A practice that changed postcode within a month is summed over postcodes, and
-# practice-months with no SABA or ICS inhalers are dropped (the measure has no
-# denominator for them).
-fetch_epd_saba <- function(from = "2016-01", to = NULL,
-                           cache_dir = file.path(here::here(), "data_raw", "epd")) {
+# Download any missing months from `from` to `to` (YYYY-MM; `to` defaults to
+# the latest month published), then read them with read_epd_saba().
+fetch_epd_saba <- function(from = "2016-01", to = NULL, cache_dir = epd_saba_dir) {
   res <- epd_resources() |>
     dplyr::filter(month >= as.Date(paste0(from, "-01")))
   if (!is.null(to)) res <- dplyr::filter(res, month <= as.Date(paste0(to, "-01")))
-  months <- lapply(seq_len(nrow(res)), \(i) {
+  for (i in seq_len(nrow(res))) {
     message("EPD ", format(res$month[i], "%Y-%m"))
     fetch_epd_saba_month(res$resource[i], res$snomed[i], res$month[i], cache_dir)
-  })
-  dplyr::bind_rows(months) |>
+  }
+  read_epd_saba(from = from, to = to, cache_dir = cache_dir)
+}
+
+# Saved months from `from` to `to` (YYYY-MM; all saved months by default),
+# shaped like the OpenPrescribing measure_by_practice CSV. Reads local files
+# only. A practice that changed postcode within a month is summed over
+# postcodes, and practice-months with no SABA or ICS inhalers are dropped (the
+# measure has no denominator for them).
+read_epd_saba <- function(from = NULL, to = NULL, cache_dir = epd_saba_dir) {
+  ds <- arrow::open_dataset(cache_dir)
+  if (!is.null(from)) {
+    from_date <- as.Date(paste0(from, "-01"))
+    ds <- dplyr::filter(ds, date >= from_date)
+  }
+  if (!is.null(to)) {
+    to_date <- as.Date(paste0(to, "-01"))
+    ds <- dplyr::filter(ds, date <= to_date)
+  }
+  dplyr::collect(ds) |>
+    dplyr::arrange(date, org_id) |>
     dplyr::summarise(
       postcode = dplyr::last(postcode),
       saba = sum(saba),

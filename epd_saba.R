@@ -93,8 +93,9 @@ epd_saba_sql <- function(resource, snomed) {
 }
 
 # Run one SQL query against the portal, retrying on network or server errors.
-# Small results come back as JSON records; large ones as links to gzipped CSV
-# files (`gc_urls`).
+# Small results come back as JSON records; results over 32,000 rows come back
+# as links to gzipped CSV files (`gc_urls`). Those links contain the backtick-
+# quoted table name, which has to be URL-encoded before downloading.
 epd_query <- function(sql, resource, tries = 6) {
   url <- paste0(
     epd_api, "datastore_search_sql?resource_id=", resource,
@@ -110,7 +111,7 @@ epd_query <- function(sql, resource, tries = 6) {
           urls <- j$result$gc_urls$url
           dplyr::bind_rows(lapply(urls, \(u) {
             f <- tempfile(fileext = ".csv.gz")
-            curl::curl_download(u, f, quiet = TRUE)
+            curl::curl_download(utils::URLencode(u), f, quiet = TRUE)
             readr::read_csv(f, col_types = readr::cols(.default = "c"))
           }))
         } else {

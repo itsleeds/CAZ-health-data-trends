@@ -29,12 +29,12 @@ These are preliminary results and the analysis is still in progress.
 
 This document implements a Difference-in-Differences (DiD) analysis to estimate the effect of **`{r} current_caz_label`**'s Clean Air Zone (CAZ) implementation on inhaler prescribing. The DiD approach compares changes in prescribing before and after CAZ implementation in practices within `{r} factor_rad`r of the CAZ boundary, where r is the radius of a circle with the same area as the CAZ (treatment group), relative to changes in control areas (practices in Major Towns and cities more than `{r} exclusion_km` km from any CAZ, excluding London). Practices between `{r} factor_rad`r and `{r} exclusion_km` km from the CAZ are excluded from both groups.
 
-Four outcomes are analysed, all from the OpenPrescribing SABA measure:
+Four outcomes are analysed, all counted from the NHSBSA English Prescribing Dataset (see `epd_saba.R` for the counting rules):
 
-- **Total inhalers**: SABA and ICS inhalers per 1,000 registered patients (the measure denominator).
-- **SABA inhalers**: short-acting beta agonist (reliever) inhalers per 1,000 registered patients (the measure numerator).
-- **ICS inhalers**: inhaled corticosteroid (preventer) inhalers per 1,000 registered patients (denominator minus numerator).
-- **SABA ratio**: SABA inhalers as a proportion of all inhalers in the measure.
+- **Total inhalers**: SABA and ICS inhalers per 1,000 registered patients.
+- **SABA inhalers**: short-acting beta agonist (reliever) inhalers per 1,000 registered patients.
+- **ICS inhalers**: inhaled corticosteroid (preventer) inhalers per 1,000 registered patients.
+- **SABA ratio**: SABA inhalers as a proportion of SABA and ICS inhalers.
 
 For each outcome, the practices in each group are aggregated into a single monthly series, so each month contributes one treatment and one control observation.
 
@@ -92,12 +92,12 @@ aggregate_group <- function(data) {
     summarise(
       n_practices = n_distinct(org_id),
       total_patients = sum(NUMBER_OF_PATIENTS),
-      saba = sum(numerator, na.rm = TRUE),
-      total = sum(denominator, na.rm = TRUE),
+      saba = sum(saba, na.rm = TRUE),
+      ics = sum(ics, na.rm = TRUE),
       .by = c(date, month, year)
     ) |>
     mutate(
-      ics = total - saba,
+      total = saba + ics,
       total_per_1000 = total / total_patients * 1000,
       saba_per_1000 = saba / total_patients * 1000,
       ics_per_1000 = ics / total_patients * 1000,

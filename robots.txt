@@ -1,1 +1,0 @@
-Sitemap: https://itsleeds.github.io/CAZ-health-data-trends/sitemap.xml

@@ -243,7 +243,9 @@ using `patients_data.R`. For each month only the file with patients by sex and
 5-year age band is downloaded: it also has each practice's total, so the
 totals and the age profiles come from the same data. The publication was
 quarterly until early 2017 (January, April, July and October) and has been
-monthly since.
+monthly since. The months without a publication (ten months in 2016 and early
+2017) take the list sizes of the most recent published month, as list sizes
+are not expected to change much from one month to the next.
 
 Each month is saved as one Parquet file in `data_raw/patients/` (the
 downloaded files are not kept), so only months not yet saved are downloaded.
@@ -413,7 +415,12 @@ They are downloaded with `lsoa_patients.R`:
 Each quarter is saved as one Parquet file in `data_raw/patients_lsoa/`, and
 the centroids in `data_raw/lsoa_centroids/`; only quarters not yet saved are
 downloaded. The data can be read with `read_patients_lsoa()`, optionally with
-the centroid of each LSOA.
+the centroid of each LSOA. For monthly analyses, `read_patients_lsoa(months =
+...)` gives each month the distribution of the most recent quarter on or
+before it (e.g. February and March use January), as the spatial distribution
+of a practice's patients is not expected to change much between quarters.
+This data is not used in the current DiD analysis; it is kept for extending
+the analysis.
 
 ```{r}
 #| label: download-registered-patients-lsoa

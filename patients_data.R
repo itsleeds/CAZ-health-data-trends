@@ -13,7 +13,9 @@
 #     organisation, sex and age band (from 2017), and the long file zipped
 #     (recent months).
 #   * Publications were quarterly until early 2017 (January, April, July,
-#     October) and monthly afterwards.
+#     October) and monthly afterwards. The readers fill the months without a
+#     publication with the most recent published month (list sizes change
+#     slowly); use `fill_months = FALSE` for the published months only.
 #
 # Storage: one Parquet file per month in data_raw/patients/ (ignored by git),
 # with columns date, code, sex (ALL, MALE, FEMALE), age_group (ALL, 0_4, ...,
@@ -171,9 +173,28 @@ fetch_patients <- function(from = "2016-01", to = NULL, dir = patients_dir) {
   invisible(dir)
 }
 
-# Open the saved months, optionally limited to `from` / `to` (YYYY-MM).
-open_patients <- function(from = NULL, to = NULL, dir = patients_dir) {
+# Every month from the first to the last saved month, with the most recent
+# saved month on or before it (`source_date`). The publication was quarterly
+# until early 2017, so e.g. February and March 2016 take January 2016: list
+# sizes are not expected to change much from one month to the next.
+patients_month_lookup <- function(dir = patients_dir) {
+  files <- list.files(dir, pattern = "^patients_\\d{6}\\.parquet$")
+  saved <- sort(as.Date(paste0(sub("^patients_(\\d{6})\\.parquet$", "\\1", files), "01"), "%Y%m%d"))
+  months <- seq(min(saved), max(saved), by = "month")
+  tibble::tibble(date = months, source_date = saved[findInterval(months, saved)])
+}
+
+# Open the saved months, optionally limited to `from` / `to` (YYYY-MM). With
+# `fill_months = TRUE` (the default) months without a publication are filled
+# with the most recent published month (see patients_month_lookup()).
+open_patients <- function(from = NULL, to = NULL, fill_months = TRUE, dir = patients_dir) {
   ds <- arrow::open_dataset(dir)
+  if (fill_months) {
+    ds <- ds |>
+      dplyr::rename(source_date = date) |>
+      dplyr::inner_join(arrow::arrow_table(patients_month_lookup(dir)), by = "source_date") |>
+      dplyr::select(-source_date)
+  }
   if (!is.null(from)) {
     from_date <- as.Date(paste0(from, "-01"))
     ds <- dplyr::filter(ds, date >= from_date)
@@ -186,24 +207,39 @@ open_patients <- function(from = NULL, to = NULL, dir = patients_dir) {
 }
 
 # Registered patients by practice and month: CODE, NUMBER_OF_PATIENTS, month
-# (1-12), year, as in the CSV used before.
-read_patients <- function(from = NULL, to = NULL, dir = patients_dir) {
-  open_patients(from, to, dir) |>
+# (1-12), year, as in the CSV used before. Months without a publication take
+# the most recent published month unless `fill_months = FALSE`.
+read_patients <- function(from = NULL, to = NULL, fill_months = TRUE, dir = patients_dir) {
+  # The totals are small, so the months are filled after loading (faster
+  # than a join in Arrow)
+  totals <- open_patients(fill_months = FALSE, dir = dir) |>
     dplyr::filter(sex == "ALL", age_group == "ALL") |>
+    dplyr::select(code, date, patients) |>
+    dplyr::collect()
+  if (fill_months) {
+    totals <- totals |>
+      dplyr::rename(source_date = date) |>
+      dplyr::inner_join(patients_month_lookup(dir), by = "source_date", relationship = "many-to-many")
+  }
+  if (!is.null(from)) totals <- dplyr::filter(totals, date >= as.Date(paste0(from, "-01")))
+  if (!is.null(to)) totals <- dplyr::filter(totals, date <= as.Date(paste0(to, "-01")))
+  totals |>
     dplyr::transmute(
       CODE = code,
       NUMBER_OF_PATIENTS = patients,
-      month = lubridate::month(date),
-      year = lubridate::year(date)
-    ) |>
-    dplyr::collect()
+      month = as.integer(lubridate::month(date)),
+      year = as.integer(lubridate::year(date))
+    )
 }
 
 # Registered patients by practice, month and age group of `width` years (a
 # multiple of 5), both sexes together. The last group is open-ended (e.g.
 # "90+" for 10-year groups); its age_upper is set `width` years above its lower
-# bound, so that its midpoint can be used as an approximate mean age.
-read_patients_age <- function(width = 10, from = NULL, to = NULL, dir = patients_dir) {
+# bound, so that its midpoint can be used as an approximate mean age. Months
+# without a publication take the most recent published month unless
+# `fill_months = FALSE`.
+read_patients_age <- function(width = 10, from = NULL, to = NULL, fill_months = TRUE,
+                              dir = patients_dir) {
   stopifnot(width %% 5 == 0)
 
   # The 5-year bands and the wider group each belongs to, as small lookup
@@ -224,7 +260,7 @@ read_patients_age <- function(width = 10, from = NULL, to = NULL, dir = patients
       )
     )
 
-  open_patients(from, to, dir) |>
+  open_patients(from, to, fill_months, dir) |>
     dplyr::filter(sex != "ALL", age_group != "ALL") |>
     dplyr::inner_join(
       arrow::arrow_table(dplyr::select(bands, age_group, age_lower)),

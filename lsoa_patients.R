@@ -29,7 +29,10 @@
 #   source(file.path(here::here(), "lsoa_patients.R"))
 #   fetch_lsoa_centroids()
 #   fetch_patients_lsoa(from = "2016-01")
-#   lsoa <- read_patients_lsoa(with_centroids = TRUE)
+#   lsoa <- read_patients_lsoa(with_centroids = TRUE)        # quarters
+#   lsoa_m <- read_patients_lsoa(months = seq(as.Date("2023-01-01"),
+#     as.Date("2023-12-01"), "month"))                      # monthly, each
+#                                                            # from its quarter
 
 source(file.path(here::here(), "patients_data.R")) # patient_publications()
 
@@ -239,20 +242,44 @@ fetch_patients_lsoa <- function(from = "2016-01", to = NULL, dir = patients_lsoa
   invisible(dir)
 }
 
-# Saved quarters, optionally limited to `from` / `to` (YYYY-MM). With
-# `with_centroids = TRUE` the population weighted centroid (x, y in
+# For each month in `months`, the most recent saved quarter on or before it:
+# months between quarters use the distribution of the previous quarter (the
+# spatial distribution of a practice's patients changes slowly). Returns a
+# tibble (date, lsoa_date); months before the first saved quarter get NA.
+lsoa_quarter_for <- function(months, dir = patients_lsoa_dir) {
+  files <- list.files(dir, pattern = "^patients_lsoa_\\d{6}\\.parquet$")
+  quarters <- sort(as.Date(paste0(sub("^patients_lsoa_(\\d{6})\\.parquet$", "\\1", files), "01"), "%Y%m%d"))
+  months <- as.Date(months)
+  idx <- findInterval(months, quarters)
+  tibble::tibble(date = months, lsoa_date = quarters[dplyr::na_if(idx, 0L)])
+}
+
+# Patients by practice and LSOA.
+#   * By default, the saved quarters, optionally limited to `from` / `to`
+#     (YYYY-MM).
+#   * With `months` (a vector of dates), one set of rows per requested month,
+#     taken from the most recent quarter on or before it (see
+#     lsoa_quarter_for()); `date` is the requested month and `lsoa_date` the
+#     quarter used. `from` / `to` are then ignored.
+# With `with_centroids = TRUE` the population weighted centroid (x, y in
 # EPSG:27700) of each LSOA is added, for the LSOA version of each quarter;
 # placeholder codes such as "CLOSED" have no centroid.
 read_patients_lsoa <- function(from = NULL, to = NULL, with_centroids = FALSE,
-                               dir = patients_lsoa_dir) {
+                               months = NULL, dir = patients_lsoa_dir) {
   ds <- arrow::open_dataset(dir)
-  if (!is.null(from)) {
-    from_date <- as.Date(paste0(from, "-01"))
-    ds <- dplyr::filter(ds, date >= from_date)
-  }
-  if (!is.null(to)) {
-    to_date <- as.Date(paste0(to, "-01"))
-    ds <- dplyr::filter(ds, date <= to_date)
+  if (!is.null(months)) {
+    lookup <- dplyr::filter(lsoa_quarter_for(months, dir), !is.na(lsoa_date))
+    quarters <- unique(lookup$lsoa_date)
+    ds <- dplyr::filter(ds, date %in% quarters)
+  } else {
+    if (!is.null(from)) {
+      from_date <- as.Date(paste0(from, "-01"))
+      ds <- dplyr::filter(ds, date >= from_date)
+    }
+    if (!is.null(to)) {
+      to_date <- as.Date(paste0(to, "-01"))
+      ds <- dplyr::filter(ds, date <= to_date)
+    }
   }
   if (with_centroids) {
     centroids <- dplyr::bind_rows(
@@ -261,5 +288,12 @@ read_patients_lsoa <- function(from = NULL, to = NULL, with_centroids = FALSE,
     )
     ds <- dplyr::left_join(ds, arrow::arrow_table(centroids), by = c("lsoa_code", "lsoa_version"))
   }
-  dplyr::collect(ds)
+  out <- dplyr::collect(ds)
+  if (!is.null(months)) {
+    out <- out |>
+      dplyr::rename(lsoa_date = date) |>
+      dplyr::inner_join(lookup, by = "lsoa_date", relationship = "many-to-many") |>
+      dplyr::relocate(date, lsoa_date)
+  }
+  out
 }

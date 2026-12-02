@@ -2,11 +2,15 @@ project:
   type: website
   execute-dir: project
 
-execute: 
+execute:
   freeze: auto  # re-render only when source changes
   warning: false
   error: false
-      
+
+knitr:
+  opts_chunk:
+    dev: "ragg_png"  # much faster than the default PNG device on Windows
+
 
 website:
   title: "CAZ Health Indicators Trends"

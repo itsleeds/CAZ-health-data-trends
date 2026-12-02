@@ -39,7 +39,10 @@ pkgs <- c(
   "curl"
 )
 
-remotes::install_cran(pkgs)
+# Install only missing packages (checking CRAN for updates on every render is
+# slow); update packages separately with update.packages()
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
 sapply(pkgs, require, character.only = TRUE)
 ```
 
@@ -67,7 +70,7 @@ Practices are located in three steps (see `practice_locations.R`):
 #| message: false
 
 # First month of the study period, as in prescription_data.qmd
-study_from <- "2020-05"
+study_from <- "2016-01"
 
 source(file.path(here(), "practice_locations.R"))
 
@@ -95,7 +98,9 @@ attr(all_practices, "unmatched") |>
     pseudo_practice = str_detect(code, "99[89]$")
   ) |>
   count(pseudo_practice, still_open) |>
-  knitr::kable(col.names = c("Pseudo-practice", "Still prescribing", "Practices"))
+  knitr::kable(
+    col.names = c("Pseudo-practice", "Still prescribing", "Practices")
+  )
 ```
 
 Almost all practices are located at a postcode position surveyed to the
@@ -231,147 +236,28 @@ st_write(
 
 ## Registered patients data
 
-From the NHS we can extract total number of patients registered after each month.
-This code downloads all monthly reports programmatically, extracts the zip files, and saves a consolidated dataset as a csv file.
+The number of patients registered at each practice comes from the NHS England
+(NHS Digital) publication
+[Patients Registered at a GP Practice](https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice),
+using `patients_data.R`. For each month only the file with patients by sex and
+5-year age band is downloaded: it also has each practice's total, so the
+totals and the age profiles come from the same data. The publication was
+quarterly until early 2017 (January, April, July and October) and has been
+monthly since.
+
+Each month is saved as one Parquet file in `data_raw/patients/` (the
+downloaded files are not kept), so only months not yet saved are downloaded.
+Totals by practice and month are read with `read_patients()`.
 
 ```{r}
-#| label: download-resgistere-patients
+#| label: download-registered-patients
+#| message: false
 
-if (!file.exists(file.path(here(), "data_raw", "practice_patients.csv"))) {
-  get_patients <- function() {
-    base_u <- "https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/"
+source(file.path(here(), "patients_data.R"))
 
-    my_grid <- expand.grid(month = tolower(month.name), year = 2020:2026)
-    my_grid$u <- paste(my_grid$month, my_grid$year, sep = "-")
+fetch_patients(from = study_from)
 
-    folder_path <- "gp_patients"
-
-    dir.create(path = folder_path, showWarnings = F)
-
-    cur_files <- tools::file_path_sans_ext(list.files(folder_path))
-
-    my_grid <- my_grid[!(my_grid$u %in% cur_files), ]
-
-    for (i in my_grid$u) {
-      print(paste0(base_u, i))
-      w <- read_html(paste0(base_u, i))
-
-      links <- w |> html_nodes("a") |> html_attr("href")
-
-      my_link <- links[grep(links, pattern = "gp-reg-pat-prac-all")]
-
-      dest_file <-
-        if (
-          !file.exists(paste0(
-            folder_path,
-            "/",
-            i,
-            ".",
-            tools::file_ext(my_link)
-          ))
-        ) {
-          download.file(
-            url = my_link,
-            destfile = paste0(
-              folder_path,
-              "/",
-              i,
-              ".",
-              tools::file_ext(my_link)
-            ),
-            mode = "wb"
-          )
-
-          Sys.sleep(rnorm(1, mean = 5))
-        }
-    }
-
-    # List all ZIP files in the folder
-    zip_files <- list.files(
-      path = folder_path,
-      pattern = "\\.zip$",
-      full.names = TRUE
-    )
-
-    # Extract each ZIP file
-    lapply(zip_files, function(zip_file) {
-      # Create a temporary directory for extraction
-      temp_dir <- tempfile()
-      dir.create(temp_dir)
-
-      # Extract the ZIP file into the temporary directory
-      unzip(zip_file, exdir = temp_dir)
-
-      # List extracted files
-      extracted_files <- list.files(path = temp_dir, full.names = TRUE)
-
-      # Move and rename each extracted file to the original folder
-      lapply(extracted_files, function(file) {
-        file_extension <- tools::file_ext(file)
-        new_name <- file.path(
-          folder_path,
-          paste0(
-            tools::file_path_sans_ext(basename(zip_file)),
-            ".",
-            file_extension
-          )
-        )
-        file.rename(file, new_name)
-      })
-
-      # Remove the temporary directory
-      unlink(temp_dir, recursive = TRUE)
-    })
-
-    all_data <- lapply(
-      list.files(
-        path = "gp_patients",
-        pattern = "\\.csv$",
-        full.names = T
-      ),
-      \(x) {
-        read_csv(x) |>
-          mutate(
-            month = str_extract(basename(x), "[a-zA-Z]+(?=-)"),
-            year = str_extract(basename(x), "\\d{4}")
-          )
-      }
-    )
-
-    common_names <- reduce(lapply(all_data, names), intersect)
-
-    all_data_df <- do.call(
-      rbind,
-      lapply(all_data, \(x) {
-        x[, common_names]
-      })
-    ) |>
-      mutate(year = as.integer(year))
-
-    write_csv(
-      all_data_df,
-      file = file.path(here(), "data_raw", "practice_patients.csv")
-    )
-  }
-
-  get_patients()
-} else {
-  all_data_df <- read_csv(
-    file.path(here(), "data_raw", "practice_patients.csv"),
-    col_types = cols(
-      PUBLICATION = col_character(),
-      EXTRACT_DATE = col_character(),
-      TYPE = col_character(),
-      CODE = col_character(),
-      POSTCODE = col_character(),
-      SEX = col_character(),
-      AGE = col_character(),
-      NUMBER_OF_PATIENTS = col_double(),
-      month = col_character(),
-      year = col_double()
-    )
-  )
-}
+all_data_df <- read_patients()
 ```
 
 ### Distribution of distances to the CAZ
@@ -385,11 +271,7 @@ Each practice is weighted by its mean list size over the study period.
 ```{r}
 #| label: dist-patients
 
-mean_patients <- read_csv(
-  file.path(here(), "data_raw", "practice_patients.csv"),
-  col_select = c(CODE, NUMBER_OF_PATIENTS),
-  show_col_types = FALSE
-) |>
+mean_patients <- all_data_df |>
   summarise(
     patients = mean(NUMBER_OF_PATIENTS, na.rm = TRUE),
     .by = CODE
@@ -479,7 +361,11 @@ cutoff_summary <- function(data, var, cutoffs, suffix) {
       mutate(cutoff = paste0(cut, suffix))
   }) |>
     bind_rows() |>
-    complete(CAZ = unique(data$CAZ), cutoff, fill = list(n = 0, patients = 0)) |>
+    complete(
+      CAZ = unique(data$CAZ),
+      cutoff,
+      fill = list(n = 0, patients = 0)
+    ) |>
     mutate(
       cutoff = factor(cutoff, levels = paste0(cutoffs, suffix)),
       value = paste0(n, " (", round(patients / 1e3), "k)")
@@ -496,158 +382,80 @@ cutoff_summary(near_practices, dist_km, c(0, 1, 2, 3, 5, 10), " km") |>
   knitr::kable(caption = "Practices (patients) within absolute cutoffs")
 ```
 
-We can also download data to know the number of registered patients by year of age and sex 
+The same data give the number of registered patients by age. Here the 5-year
+age bands of both sexes are combined into 10-year groups (0-9, 10-19, ...,
+90+) with `read_patients_age()`.
 
 ```{r}
-#| label: download-resgistere-patients-age
+#| label: read-registered-patients-age
 
-if (!file.exists(file.path(here(), "data_raw", "practice_patients_age.csv"))) {
-  get_patients <- function() {
-    base_u <- "https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/"
+all_data_df_age <- read_patients_age(width = 10)
+```
 
-    my_grid <- expand.grid(month = tolower(month.name), year = 2020:2026)
-    my_grid$u <- paste(my_grid$month, my_grid$year, sep = "-")
+### Registered patients by LSOA of residence
 
-    folder_path <- "gp_patients_age"
+The same publication reports, every quarter (January, April, July and
+October), the number of patients of each practice living in each Lower layer
+Super Output Area (LSOA), which shows where each practice's patients live.
+They are downloaded with `lsoa_patients.R`:
 
-    dir.create(path = folder_path, showWarnings = F)
+- Since July 2024 most quarters are published with both 2011 and 2021 LSOA
+  codes; the 2021 version is used when available, otherwise 2011. As the files
+  are not always labelled, the version of each file is identified from its
+  LSOA codes.
+- Each LSOA is located at its population weighted centroid from the
+  [ONS Open Geography Portal](https://geoportal.statistics.gov.uk/), for the
+  2011 or 2021 LSOAs as appropriate.
+- A small share of patients live outside England and Wales (Scottish data
+  zones, Northern Ireland, Channel Islands, Isle of Man) or have a
+  placeholder code (e.g. "NO2011", "CLOSED"); these have no centroid.
 
-    cur_files <- tools::file_path_sans_ext(list.files(folder_path))
+Each quarter is saved as one Parquet file in `data_raw/patients_lsoa/`, and
+the centroids in `data_raw/lsoa_centroids/`; only quarters not yet saved are
+downloaded. The data can be read with `read_patients_lsoa()`, optionally with
+the centroid of each LSOA.
 
-    my_grid <- my_grid[!(my_grid$u %in% cur_files), ]
+```{r}
+#| label: download-registered-patients-lsoa
+#| message: false
 
-    for (i in my_grid$u) {
-      print(paste0(base_u, i))
-      w <- read_html(paste0(base_u, i))
+source(file.path(here(), "lsoa_patients.R"))
 
-      links <- w |> html_nodes("a") |> html_attr("href")
+fetch_patients_lsoa(from = study_from)
+```
 
-      my_link <- links[grep(
-        links,
-        pattern = "gp-reg-pat-prac-sing-age-(fe)?male"
-      )]
+Coverage by quarter: LSOA version, number of practices, and share of the
+patients living in an LSOA with a centroid (summarised in Arrow, without
+loading all the rows):
 
-      for (tlink in my_link) {
-        j <- str_extract(tlink, pattern = "(fe)?male")
+```{r}
+#| label: tbl-patients-lsoa-coverage
 
-        dest_file <- paste0(
-          folder_path,
-          "/",
-          i,
-          "-",
-          j,
-          ".",
-          tools::file_ext(tlink)
-        )
+lsoa_with_centroid <- bind_rows(
+  read_lsoa_centroids("2011") |> mutate(lsoa_version = "2011"),
+  read_lsoa_centroids("2021") |> mutate(lsoa_version = "2021")
+) |>
+  transmute(lsoa_code, lsoa_version, located = 1)
 
-        if (!file.exists(dest_file)) {
-          download.file(
-            url = tlink,
-            destfile = dest_file,
-            mode = "wb"
-          )
-          Sys.sleep(rnorm(1, mean = 5))
-        }
-      }
-    }
-
-    # List all ZIP files in the folder
-    zip_files <- list.files(
-      path = folder_path,
-      pattern = "\\.zip$",
-      full.names = TRUE
-    )
-
-    # Extract each ZIP file
-    lapply(zip_files, function(zip_file) {
-      # Create a temporary directory for extraction
-      temp_dir <- tempfile()
-      dir.create(temp_dir)
-
-      # Extract the ZIP file into the temporary directory
-      unzip(zip_file, exdir = temp_dir)
-
-      # List extracted files
-      extracted_files <- list.files(path = temp_dir, full.names = TRUE)
-
-      # Move and rename each extracted file to the original folder
-      lapply(extracted_files, function(file) {
-        file_extension <- tools::file_ext(file)
-        new_name <- file.path(
-          folder_path,
-          paste0(
-            tools::file_path_sans_ext(basename(zip_file)),
-            ".",
-            file_extension
-          )
-        )
-        file.rename(file, new_name)
-      })
-
-      # Remove the temporary directory
-      unlink(temp_dir, recursive = TRUE)
-    })
-
-    all_data <- lapply(
-      list.files(
-        path = "gp_patients_age",
-        pattern = "\\.csv$",
-        full.names = T
-      ),
-      \(x) {
-        read_csv(x) |>
-          mutate(
-            month = str_extract(basename(x), "[a-zA-Z]+(?=-)"),
-            year = str_extract(basename(x), "\\d{4}")
-          )
-      }
-    )
-
-    common_names <- reduce(lapply(all_data, names), intersect)
-
-    all_data_df_age <- do.call(
-      rbind,
-      lapply(all_data, \(x) {
-        x[, common_names]
-      })
-    ) |>
-      mutate(year = as.integer(year))
-
-    all_data_df_age <- data.table::as.data.table(all_data_df_age)
-
-    all_data_df_age[,
-      AGE_GROUP := cut(
-        as.numeric(AGE),
-        breaks = seq(0, 120, 10),
-        include.lowest = TRUE
-      )
-    ]
-
-    all_data_df_age_summary <- all_data_df_age[
-      !is.na(AGE_GROUP),
-      .(NUMBER_OF_PATIENTS = sum(NUMBER_OF_PATIENTS)),
-      by = .(ORG_CODE, AGE_GROUP, month, year)
-    ]
-
-    write_csv(
-      all_data_df_age_summary,
-      file = file.path(here(), "data_raw", "practice_patients_age.csv")
-    )
-  }
-
-  get_patients()
-} else {
-  all_data_df_age <- read_csv(
-    file.path(here(), "data_raw", "practice_patients_age.csv"),
-    col_types = cols(
-      ORG_CODE = col_character(),
-      AGE_GROUP = col_character(),
-      month = col_character(),
-      year = col_double(),
-      NUMBER_OF_PATIENTS = col_double()
-    )
+open_dataset(patients_lsoa_dir) |>
+  left_join(arrow_table(lsoa_with_centroid), by = c("lsoa_code", "lsoa_version")) |>
+  mutate(located_patients = patients * coalesce(located, 0)) |>
+  group_by(date, lsoa_version) |>
+  summarise(
+    practices = n_distinct(code),
+    located = sum(located_patients),
+    patients = sum(patients)
+  ) |>
+  collect() |>
+  arrange(date) |>
+  mutate(
+    located_pct = round(100 * located / patients, 2),
+    patients = format(patients, big.mark = ",")
+  ) |>
+  select(-located) |>
+  knitr::kable(
+    col.names = c("Quarter", "LSOA version", "Practices", "Patients", "Located (%)")
   )
-}
 ```
 
 
@@ -685,25 +493,21 @@ sf_practices_size |>
 
 Age distribution
 
+Mean age of registered patients by practice and month, approximated from the
+midpoints of the age groups (95 for the open-ended 90+ group).
+
 ```{r}
-library(data.table)
-practice_avg_age <- as.data.table(all_data_df_age)[,
-  `:=`(
-    lower = as.numeric(str_extract(AGE_GROUP, "(?<=(\\(|\\[))\\d{1,2}")),
-    upper = as.numeric(str_extract(AGE_GROUP, "\\d{2,3}(?=(\\)|\\]))"))
+practice_avg_age <- all_data_df_age |>
+  summarise(
+    mean_age = weighted.mean((age_lower + age_upper) / 2, patients),
+    .by = c(code, month, year)
   )
-][,
-  midpoint := 0.5 * (lower + upper)
-][,
-  .(mean_age = weighted.mean(midpoint, NUMBER_OF_PATIENTS)),
-  by = .(ORG_CODE, month, year)
-]
 ```
 
 National mean age distribution
 ```{r}
 practice_avg_age |>
-  filter(year == 2025, month == "december") |>
+  filter(year == 2025, month == 12) |>
   ggplot(aes(mean_age)) +
   stat_ecdf() +
   theme_minimal()
@@ -714,8 +518,8 @@ Spatial distribution
 sf_practices_age <- all_practices |>
   left_join(
     practice_avg_age |>
-      filter(year == 2025, month == "december"),
-    by = c("code" = "ORG_CODE")
+      filter(year == 2025, month == 12),
+    by = "code"
   ) |>
   drop_na()
 

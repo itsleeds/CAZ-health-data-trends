@@ -28,7 +28,10 @@ pkgs = c(
   "data.table"
 )
 
-remotes::install_cran(pkgs)
+# Install only missing packages (checking CRAN for updates on every render is
+# slow); update packages separately with update.packages()
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
 sapply(pkgs, require, character.only = TRUE)
 
 ```
@@ -58,31 +61,26 @@ Loading patient registration data for calculating prescription rates.
 ```{r}
 #| label: read-data-patients-age
 
-patient_age_df <- read_csv("data_raw/practice_patients_age.csv")
+# Registered patients saved by practice_data.qmd (see patients_data.R)
+source(file.path(here(), "patients_data.R"))
 
-patient_avg_age <- as.data.table(patient_age_df)[,
-  `:=`(
-    lower = as.numeric(str_extract(AGE_GROUP, "(?<=(\\(|\\[))\\d{1,2}")),
-    upper = as.numeric(str_extract(AGE_GROUP, "\\d{2,3}(?=(\\)|\\]))"))
-  )
-][,
-  midpoint := 0.5 * (lower + upper)
-][,
-  .(mean_age = weighted.mean(midpoint, NUMBER_OF_PATIENTS)),
-  by = .(ORG_CODE, month, year)
-][ORG_CODE %in% pract_classed$code]
-
-patient_avg_age$month <- match(patient_avg_age$month, tolower(month.name))
+# Mean age by practice and month, from the midpoints of 10-year age groups
+# (95 for the open-ended 90+ group)
+patient_avg_age <- read_patients_age(width = 10) |>
+  filter(code %in% pract_classed$code) |>
+  summarise(
+    mean_age = weighted.mean((age_lower + age_upper) / 2, patients),
+    .by = c(code, month, year)
+  ) |>
+  rename(ORG_CODE = code)
 ```
 
 ```{r}
 #| label: calculate-practice-size
 
-patient_num_df <- as.data.table(patient_age_df)[,
-  .(NUMBER_OF_PATIENTS = sum(NUMBER_OF_PATIENTS)),
-  by = .(ORG_CODE, month, year)
-][ORG_CODE %in% pract_classed$code]
-
+patient_num_df <- read_patients() |>
+  filter(CODE %in% pract_classed$code) |>
+  rename(ORG_CODE = CODE)
 ```
 
 ## EDA
@@ -169,8 +167,6 @@ sf_practices_size |>
 ### Variation in size
 
 ```{r}
-patient_num_df$month <- match(patient_num_df$month, tolower(month.name))
-
 var_size_pract <- patient_num_df |>
 
   mutate(

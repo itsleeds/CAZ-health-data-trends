@@ -182,7 +182,7 @@ fetch_epd_saba <- function(from = "2016-01", to = NULL, cache_dir = epd_saba_dir
 
 # Saved months from `from` to `to` (YYYY-MM; all saved months by default),
 # shaped like the OpenPrescribing measure_by_practice CSV. Reads local files
-# only. A practice that changed postcode within a month is summed over
+# only. A practice with more than one postcode in a month is summed over
 # postcodes, and practice-months with no SABA or ICS inhalers are dropped (the
 # measure has no denominator for them).
 read_epd_saba <- function(from = NULL, to = NULL, cache_dir = epd_saba_dir) {
@@ -195,15 +195,19 @@ read_epd_saba <- function(from = NULL, to = NULL, cache_dir = epd_saba_dir) {
     to_date <- as.Date(paste0(to, "-01"))
     ds <- dplyr::filter(ds, date <= to_date)
   }
-  dplyr::collect(ds) |>
-    dplyr::arrange(date, org_id) |>
+  # Grouping runs in Arrow, so only one row per practice-month is loaded into
+  # R. Where a practice has more than one postcode in a month, the
+  # alphabetically last is kept (the postcode is not used in the analysis).
+  ds |>
+    dplyr::group_by(date, org_id) |>
     dplyr::summarise(
-      postcode = dplyr::last(postcode),
+      postcode = max(postcode),
       saba = sum(saba),
       ics = sum(ics),
-      .by = c(date, org_id)
+      .groups = "drop"
     ) |>
     dplyr::filter(saba + ics > 0) |>
+    dplyr::collect() |>
     dplyr::mutate(
       measure = "saba_epd",
       org_type = "practice",
@@ -212,5 +216,6 @@ read_epd_saba <- function(from = NULL, to = NULL, cache_dir = epd_saba_dir) {
       denominator = saba + ics,
       calc_value = numerator / denominator
     ) |>
-    dplyr::relocate(measure, org_type, org_id, org_name, date, numerator, denominator, calc_value)
+    dplyr::relocate(measure, org_type, org_id, org_name, date, numerator, denominator, calc_value) |>
+    dplyr::arrange(date, org_id)
 }

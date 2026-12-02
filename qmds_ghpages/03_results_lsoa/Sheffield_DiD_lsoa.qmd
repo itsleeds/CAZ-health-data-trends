@@ -1,0 +1,245 @@
+---
+title: "Difference-in-Differences Analysis (LSOA-based)"
+params:
+  current_caz: "Sheffield"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(here)
+library(broom)
+library(knitr)
+
+# Display label for this CAZ (e.g. "BANES" shown as "B&NES")
+source(file.path(here(), "caz_labels.R"))
+current_caz_label <- caz_label(params$current_caz)
+source(file.path(here(), "lsoa_areas.R"))
+
+CAZ_lst <- read_csv(file.path(here(), "data_raw/CAZ_list.csv"), show_col_types = FALSE)
+caz_start_year <- CAZ_lst$Start[CAZ_lst$CAZ == params$current_caz]
+caz_start <- as.Date(paste0(caz_start_year, "-01-01"))
+
+# Area series prepared by lsoa_prescription_trends.qmd
+area_series <- arrow::read_parquet(file.path(lsoa_analysis_dir, "area_series.parquet")) |>
+  filter(measure %in% c("saba", "ics")) |>
+  filter(CAZ_name == params$current_caz | location_class == "Control")
+```
+
+:::{.callout-warning}
+These are preliminary results and the analysis is still in progress.
+:::
+
+## Overview
+
+This page implements the Difference-in-Differences (DiD) analysis of
+**`{r} current_caz_label`**'s Clean Air Zone (implemented in
+`{r} caz_start_year`) with the **LSOA-based** data: each practice's
+prescribing is allocated to the LSOAs where its patients live, and rates are
+per 1,000 registered patients living in each area (see
+[LSOA-based prescribing by CAZ area](../lsoa_prescription_trends.qmd)).
+
+The treatment group is formed by the LSOAs in the treatment area of the CAZ,
+under two definitions (**2r test** and **built-up area test**), and the
+control group by the LSOAs in other major towns and cities outside London,
+beyond `{r} exclusion_km` km of any CAZ. The excluded ring is not used. For
+each test and month, the treatment and control areas are aggregated into one
+series each. Four outcomes are analysed, as in the practice-based analysis:
+total inhalers (SABA + ICS), SABA inhalers and ICS inhalers per 1,000
+patients, and the SABA ratio.
+
+```{r}
+#| label: did-functions
+#| include: false
+
+outcomes <- tribble(
+  ~outcome         , ~label                       , ~unit                         ,
+  "total_per_1000" , "Total inhalers (SABA + ICS)", "Inhalers per 1,000 patients" ,
+  "saba_per_1000"  , "SABA inhalers"              , "Inhalers per 1,000 patients" ,
+  "ics_per_1000"   , "ICS inhalers"               , "Inhalers per 1,000 patients" ,
+  "saba_ratio"     , "SABA ratio"                 , "SABA / (SABA + ICS) inhalers"
+)
+
+# One treatment and one control series per month for a test, in long format
+# (one row per month, group and outcome)
+did_data_for <- function(t) {
+  area_series |>
+    filter(test == t, treatment | location_class == "Control") |>
+    mutate(treatment = as.integer(treatment)) |>
+    group_by(date, treatment, measure) |>
+    summarise(value = sum(value), .groups = "drop") |>
+    pivot_wider(names_from = measure, values_from = value) |>
+    left_join(
+      area_series |>
+        filter(test == t, treatment | location_class == "Control", measure == "saba") |>
+        mutate(treatment = as.integer(treatment)) |>
+        summarise(patients = sum(patients), .by = c(date, treatment)),
+      by = c("date", "treatment")
+    ) |>
+    mutate(
+      total = saba + ics,
+      total_per_1000 = total / patients * 1000,
+      saba_per_1000 = saba / patients * 1000,
+      ics_per_1000 = ics / patients * 1000,
+      saba_ratio = saba / total,
+      month = month(date),
+      post = as.integer(date >= caz_start),
+      time_to_treatment = as.numeric(difftime(date, caz_start, units = "days")) / 30.44
+    ) |>
+    pivot_longer(all_of(outcomes$outcome), names_to = "outcome", values_to = "value") |>
+    filter(is.finite(value)) |>
+    mutate(group = if_else(treatment == 1, "CAZ", "Control"))
+}
+
+did_specs <- list(
+  "Basic DiD" = value ~ treatment * post,
+  "With Time Trend" = value ~ treatment * post + time_to_treatment,
+  "With Month FE" = value ~ treatment * post + factor(month)
+)
+
+fit_did <- function(d) {
+  map(outcomes$outcome, \(o) {
+    imap(did_specs, \(f, model_name) {
+      lm(f, data = filter(d, outcome == o)) |>
+        tidy(conf.int = TRUE) |>
+        filter(term == "treatment:post") |>
+        mutate(model = model_name, outcome = o)
+    }) |>
+      bind_rows()
+  }) |>
+    bind_rows() |>
+    left_join(select(outcomes, outcome, label), by = "outcome") |>
+    mutate(label = factor(label, levels = outcomes$label), model = factor(model, levels = names(did_specs)))
+}
+
+plot_trends <- function(d) {
+  d |>
+    left_join(select(outcomes, outcome, label), by = "outcome") |>
+    mutate(label = factor(label, levels = outcomes$label)) |>
+    ggplot(aes(date, value, colour = group, linetype = group)) +
+    geom_line(linewidth = 0.6) +
+    geom_vline(xintercept = caz_start, linetype = "dashed", colour = "red") +
+    facet_wrap(~label, scales = "free_y", ncol = 2) +
+    scale_colour_manual(values = c("CAZ" = "#E69F00", "Control" = "#0072B2")) +
+    theme_minimal(base_size = 11) +
+    theme(legend.position = "bottom") +
+    labs(x = NULL, y = NULL, colour = "Group", linetype = "Group")
+}
+
+plot_difference <- function(d) {
+  d |>
+    select(date, group, outcome, value) |>
+    pivot_wider(names_from = group, values_from = value) |>
+    arrange(outcome, date) |>
+    mutate(
+      difference = CAZ - Control,
+      difference_rm = zoo::rollmean(difference, k = 12, fill = NA, align = "right"),
+      .by = outcome
+    ) |>
+    left_join(select(outcomes, outcome, label), by = "outcome") |>
+    mutate(label = factor(label, levels = outcomes$label)) |>
+    ggplot(aes(date)) +
+    geom_hline(yintercept = 0, colour = "grey70") +
+    geom_line(aes(y = difference, colour = "Monthly difference"), linewidth = 0.4) +
+    geom_line(aes(y = difference_rm, colour = "12-month rolling average"), linewidth = 0.9) +
+    geom_vline(xintercept = caz_start, linetype = "dashed", colour = "red") +
+    facet_wrap(~label, scales = "free_y", ncol = 2) +
+    scale_colour_manual(values = c("Monthly difference" = "#888888", "12-month rolling average" = "black"), name = NULL) +
+    theme_minimal(base_size = 11) +
+    theme(legend.position = "top") +
+    labs(x = NULL, y = "CAZ - Control")
+}
+
+results <- map(set_names(lsoa_tests), \(t) {
+  d <- did_data_for(t)
+  list(data = d, estimates = fit_did(d))
+})
+test_label <- c("2r" = "2r test", "bua" = "Built-up area test")
+```
+
+```{r}
+#| label: did-by-test
+#| results: asis
+#| fig-width: 10
+#| fig-height: 7
+
+for (t in lsoa_tests) {
+  d <- results[[t]]$data
+  est <- results[[t]]$estimates
+  cat("\n\n## ", test_label[[t]], "\n\n", sep = "")
+
+  cat("\n\n### Summary statistics\n\n")
+  d |>
+    summarise(n_months = n(), mean = mean(value), sd = sd(value), .by = c(outcome, group, post)) |>
+    left_join(select(outcomes, outcome, label), by = "outcome") |>
+    mutate(period = if_else(post == 0, "Pre-CAZ", "Post-CAZ"), label = factor(label, levels = outcomes$label)) |>
+    arrange(label, group, desc(period)) |>
+    select(label, group, period, n_months, mean, sd) |>
+    kable(digits = 3, col.names = c("Outcome", "Group", "Period", "N months", "Mean", "SD")) |>
+    print()
+
+  cat("\n\n### Monthly series\n\n")
+  print(plot_trends(d))
+
+  cat("\n\n### Difference between CAZ and Control\n\n")
+  print(plot_difference(d))
+
+  cat("\n\n### DiD estimates\n\n")
+  est |>
+    select(label, model, estimate, std.error, conf.low, conf.high, p.value) |>
+    arrange(label, model) |>
+    kable(digits = 3, col.names = c("Outcome", "Model", "Estimate", "Std. error", "95% CI low", "95% CI high", "p-value")) |>
+    print()
+}
+```
+
+## Comparison of the two tests
+
+Basic DiD estimates (Treatment × Post) with 95% confidence intervals, by
+outcome and treatment-area definition.
+
+```{r}
+#| label: fig-compare-tests
+#| fig-width: 10
+#| fig-height: 5
+
+map(lsoa_tests, \(t) mutate(results[[t]]$estimates, test = test_label[[t]])) |>
+  bind_rows() |>
+  ggplot(aes(estimate, fct_rev(model), colour = test)) +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  geom_pointrange(aes(xmin = conf.low, xmax = conf.high), position = position_dodge(width = 0.5)) +
+  facet_wrap(~label, scales = "free_x") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom") +
+  labs(x = "DiD estimate (Treatment × Post)", y = NULL, colour = NULL)
+```
+
+```{r}
+#| label: interpretation
+#| results: asis
+
+cat("Basic DiD estimates:\n\n")
+for (t in lsoa_tests) {
+  est <- results[[t]]$estimates |> filter(model == "Basic DiD")
+  cat("**", test_label[[t]], "**\n\n", sep = "")
+  cat(paste0(
+    "- **", est$label, "**: ",
+    ifelse(est$estimate > 0, "an increase of ", "a decrease of "),
+    sprintf("%.3f", abs(est$estimate)),
+    sprintf(" (95%% CI: [%.3f, %.3f], p = %.3f), ", est$conf.low, est$conf.high, est$p.value),
+    ifelse(est$p.value < 0.05, "statistically significant", "not statistically significant"),
+    " at the 5% level.",
+    collapse = "\n"
+  ), "\n\n")
+}
+```
+
+---
+
+*Results produced on: `{r} Sys.Date()`*

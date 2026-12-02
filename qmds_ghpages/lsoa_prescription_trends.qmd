@@ -1,0 +1,263 @@
+---
+title: "LSOA-based prescribing by CAZ area"
+---
+
+```{r}
+#| label: params
+#| include: false
+
+# Treatment buffer factor and exclusion distance (used in the text below)
+source(file.path(here::here(), "caz_params.R"))
+```
+
+## Overview
+
+This page prepares a second, LSOA-based version of the analysis. The
+practice-based analysis assigns all of a practice's prescribing to the
+practice's location. Here, prescribing is instead assigned to where the
+practice's patients live:
+
+- **Where patients live**: each practice's registered patients by Lower layer
+  Super Output Area (LSOA) of residence, published quarterly by NHS England
+  (see [GP Practices](practice_data.qmd)). Months between quarters use the
+  previous quarter.
+- **Allocating prescriptions**: each practice's monthly prescribing (SABA and
+  ICS inhalers, and the BNF groups) is split across LSOAs in proportion to
+  the share of the practice's registered patients living in each LSOA.
+- **Rates**: prescribing allocated to an area per registered patient living in
+  the area (LSOA population estimates may be used as an alternative
+  denominator in the future).
+- **Location**: each LSOA is located at its ONS population weighted centroid
+  (2011 or 2021 LSOAs, as published in each quarter).
+
+Two definitions of the treatment area are tested:
+
+- **2r test**: LSOA centroids within the CAZ, within r or within 2r of the CAZ
+  boundary, where r is the radius of a circle with the same area as the CAZ
+  (as in the practice-based analysis).
+- **Built-up area test**: LSOA centroids within the CAZ or within the ONS
+  Major Towns and Cities built-up area containing it.
+
+In both tests, LSOAs within `{r} exclusion_km` km of a CAZ (or within its
+treatment area) but outside the treatment area are excluded ("out CAZ"), and
+the control group is formed by the LSOAs in other major towns and cities,
+outside London and beyond every exclusion zone. An LSOA in the treatment area
+of one CAZ is never in the excluded ring of another.
+
+## Setup
+
+```{r}
+#| label: packages
+#| message: false
+
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+if (!require("remotes")) {
+  install.packages("remotes")
+}
+pkgs <- c(
+  "sf",
+  "tidyverse",
+  "here",
+  "arrow",
+  "duckdb",
+  "patchwork"
+)
+
+# Install only missing packages (checking CRAN for updates on every render is
+# slow); update packages separately with update.packages()
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
+sapply(pkgs, require, character.only = TRUE)
+
+source(file.path(here(), "lsoa_areas.R"))
+source(file.path(here(), "caz_labels.R"))
+```
+
+## LSOA classes
+
+Each LSOA (2011 and 2021 versions) is classified for each CAZ and test from
+its population weighted centroid.
+
+```{r}
+#| label: lsoa-classes
+#| message: false
+#| warning: false
+
+classes <- lsoa_classes(refresh = TRUE)
+```
+
+Number of LSOAs (2021 version) by CAZ and class:
+
+```{r}
+#| label: lsoa-classes-table
+#| results: asis
+
+for (t in lsoa_tests) {
+  classes |>
+    filter(lsoa_version == "2021", test == t, !is.na(CAZ_name)) |>
+    mutate(
+      CAZ = caz_label(CAZ_name),
+      location_class = factor(location_class, levels = lsoa_location_levels[[t]])
+    ) |>
+    count(CAZ, location_class) |>
+    pivot_wider(names_from = location_class, values_from = n, values_fill = 0) |>
+    knitr::kable(caption = paste("LSOAs by class,", if (t == "2r") "2r test" else "built-up area test")) |>
+    print()
+}
+cat(
+  "Control LSOAs (2021):",
+  sum(classes$lsoa_version == "2021" & classes$location_class == "Control" & classes$test == "2r"),
+  "\n"
+)
+```
+
+```{r}
+#| label: lsoa-classes-maps
+#| fig-width: 16
+#| fig-height: 5.5
+#| message: false
+#| warning: false
+
+geoms <- lsoa_caz_geometries()
+treat_2r <- st_read(file.path(here(), "data_raw", "CAZ_buffers.gpkg"), quiet = TRUE) |>
+  filter(buffer_type == "Treatment") |>
+  st_make_valid()
+cl_pts <- classes |>
+  filter(lsoa_version == "2021") |>
+  left_join(read_lsoa_centroids("2021"), by = "lsoa_code") |>
+  st_as_sf(coords = c("x", "y"), crs = 27700)
+class_cols <- c(
+  "within CAZ" = "#08306b", "within r" = "#2171b5", "within 2r" = "#6baed6",
+  "built-up area" = "#e6550d", "out CAZ" = "#bdbdbd", "Control" = "#31a354"
+)
+
+plot_classes <- function(nm, t) {
+  c1 <- geoms$caz[geoms$caz$name == nm, ]
+  zone <- st_union(st_buffer(st_geometry(c1), exclusion_km * 1e3), c1$treatment_bua)
+  bb <- st_bbox(st_buffer(zone, 1000))
+  pts <- cl_pts |> filter(test == t, CAZ_name == nm | location_class == "Control")
+  pts <- pts[st_intersects(pts, st_as_sfc(bb), sparse = FALSE)[, 1], ]
+  outline <- if (t == "2r") st_geometry(treat_2r[treat_2r$name == nm, ]) else c1$treatment_bua
+  ggplot() +
+    geom_sf(
+      data = geoms$towns[st_intersects(geoms$towns, st_as_sfc(bb), sparse = FALSE)[, 1], ],
+      fill = "grey95", colour = "grey75", linewidth = 0.2
+    ) +
+    geom_sf(data = pts, aes(colour = location_class), size = 0.35) +
+    geom_sf(data = outline, fill = NA, colour = "black", linewidth = 0.4) +
+    geom_sf(data = c1, fill = NA, colour = "#08306b", linewidth = 0.6) +
+    scale_colour_manual(values = class_cols, name = NULL) +
+    coord_sf(xlim = bb[c(1, 3)], ylim = bb[c(2, 4)], datum = NA) +
+    labs(title = paste0(caz_label(nm), " - ", if (t == "2r") "2r" else "built-up area")) +
+    theme_void(base_size = 8) +
+    theme(legend.position = "none", plot.title = element_text(face = "bold"))
+}
+legend_plot <- ggplot(data.frame(
+  cls = factor(names(class_cols), levels = names(class_cols)),
+  x = 1, y = seq_along(class_cols)
+)) +
+  geom_point(aes(x, y, colour = cls), size = 3) +
+  geom_text(aes(x + 0.3, y, label = cls), hjust = 0, size = 3) +
+  scale_colour_manual(values = class_cols, guide = "none") +
+  xlim(0.8, 3) +
+  scale_y_reverse() +
+  theme_void()
+caz_names <- geoms$caz$name
+wrap_plots(
+  c(
+    lapply(caz_names, plot_classes, t = "2r"), list(legend_plot),
+    lapply(caz_names, plot_classes, t = "bua"), list(plot_spacer())
+  ),
+  ncol = 8
+)
+```
+
+## Practice shares
+
+For each quarter, the share of each practice's registered patients living in
+the LSOAs of each class (for each CAZ and test), and the number of those
+patients.
+
+```{r}
+#| label: practice-shares
+
+shares <- lsoa_practice_shares(refresh = TRUE)
+```
+
+Registered patients living in each area, in the latest quarter:
+
+```{r}
+#| label: area-patients-table
+#| results: asis
+
+latest_quarter <- max(shares$lsoa_date)
+for (t in lsoa_tests) {
+  shares |>
+    filter(lsoa_date == latest_quarter, test == t) |>
+    mutate(
+      CAZ = if_else(is.na(CAZ_name), "Control", caz_label(CAZ_name)),
+      location_class = factor(location_class, levels = lsoa_location_levels[[t]])
+    ) |>
+    summarise(
+      patients = sum(patients),
+      practices = n_distinct(code),
+      .by = c(CAZ, location_class)
+    ) |>
+    arrange(CAZ, location_class) |>
+    mutate(patients = format(round(patients), big.mark = ",")) |>
+    knitr::kable(
+      col.names = c("CAZ", "Class", "Registered patients", "Practices contributing"),
+      caption = paste0(
+        "Registered patients by area, ", format(latest_quarter, "%B %Y"), ", ",
+        if (t == "2r") "2r test" else "built-up area test"
+      )
+    ) |>
+    print()
+}
+```
+
+## Prescribing by area
+
+Each practice's monthly prescribing is allocated to the areas by its shares.
+The joins of the monthly prescribing with the shares run in DuckDB.
+
+```{r}
+#| label: area-series
+#| message: false
+
+area_series <- lsoa_area_series(refresh = TRUE)
+```
+
+### Check: allocated prescribing
+
+The prescribing allocated to all areas of a test is the part of each
+practice's prescribing corresponding to its patients living in those areas.
+Summed over areas it cannot exceed the practices' prescribing; the share
+allocated is shown below for SABA inhalers.
+
+```{r}
+#| label: allocation-check
+
+saba_total <- read_epd_saba() |>
+  summarise(saba_total = sum(saba), .by = date)
+
+area_series |>
+  filter(measure == "saba") |>
+  summarise(allocated = sum(value), .by = c(test, date)) |>
+  inner_join(saba_total, by = "date") |>
+  mutate(share = allocated / saba_total) |>
+  summarise(
+    months = n(),
+    min_share = min(share),
+    mean_share = mean(share),
+    max_share = max(share),
+    .by = test
+  ) |>
+  knitr::kable(
+    digits = 3,
+    caption = "Share of national SABA prescribing allocated to the areas of each test"
+  )
+```
+
+The area series are saved in `data_raw/lsoa_analysis/area_series.parquet` and
+used by the LSOA-based results and DiD pages.

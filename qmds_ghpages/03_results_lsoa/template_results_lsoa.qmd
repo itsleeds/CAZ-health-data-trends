@@ -1,0 +1,134 @@
+---
+title: "CAZ Results (LSOA-based)"
+params:
+  current_caz: "Sheffield"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(here)
+
+# Display label for this CAZ (e.g. "BANES" shown as "B&NES")
+source(file.path(here(), "caz_labels.R"))
+current_caz_label <- caz_label(params$current_caz)
+source(file.path(here(), "lsoa_areas.R"))
+
+CAZ_lst <- read_csv(file.path(here(), "data_raw/CAZ_list.csv"), show_col_types = FALSE)
+caz_start_year <- CAZ_lst$Start[CAZ_lst$CAZ == params$current_caz]
+
+# Area series prepared by lsoa_prescription_trends.qmd
+area_series <- arrow::read_parquet(file.path(lsoa_analysis_dir, "area_series.parquet")) |>
+  filter(CAZ_name == params$current_caz | location_class == "Control")
+```
+
+:::{.callout-warning}
+These are preliminary results and the analysis is still in progress.
+:::
+
+## Overview
+
+This page presents prescribing trends for the **`{r} current_caz_label`** Clean
+Air Zone (implemented in `{r} caz_start_year`) from the **LSOA-based**
+analysis: each practice's prescribing is allocated to the LSOAs where its
+patients live, and rates are per 1,000 registered patients living in each
+area (see [LSOA-based prescribing by CAZ area](../lsoa_prescription_trends.qmd)).
+Two definitions of the treatment area are shown:
+
+- **2r test**: LSOAs within the CAZ, within r or within 2r of its boundary.
+- **Built-up area test**: LSOAs within the CAZ or the rest of its built-up area.
+
+In both, the excluded ring ("out CAZ") and the control group (other major
+towns and cities, outside London) are shown for comparison. Lines are the
+monthly values; straight lines are linear trends from `{r} caz_start_year`.
+Health indicators (hospital admissions and prevalence) are district-level and
+shown in the practice-based results pages.
+
+```{r}
+#| label: plot-function
+#| include: false
+
+class_colours <- c(
+  "within CAZ" = "#E41A1C", "within r" = "#377EB8", "within 2r" = "#4DAF4A",
+  "built-up area" = "#FF7F00", "out CAZ" = "#984EA3", "Control" = "gray30"
+)
+
+# Monthly series of one measure for the classes of one test. `measure` is
+# "saba_ratio", "saba", "ics", "inhalers" or a BNF group code.
+measure_data <- function(t, m) {
+  d <- area_series |> filter(test == t)
+  if (m %in% c("saba_ratio", "inhalers")) {
+    d <- d |>
+      filter(measure %in% c("saba", "ics")) |>
+      select(location_class, date, measure, value, patients) |>
+      pivot_wider(names_from = measure, values_from = value)
+    d$value <- if (m == "saba_ratio") d$saba / (d$saba + d$ics) else d$saba + d$ics
+  } else {
+    d <- d |> filter(measure == m)
+  }
+  d$y <- if (m == "saba_ratio") d$value else 1000 * d$value / d$patients
+  d$location_class <- factor(d$location_class, levels = lsoa_location_levels[[t]])
+  d
+}
+
+plot_measure <- function(t, m, y_label) {
+  d <- measure_data(t, m)
+  ggplot(d, aes(date, y, colour = location_class)) +
+    geom_line(alpha = 0.3, linewidth = 0.3) +
+    geom_smooth(
+      data = filter(d, year(date) >= caz_start_year),
+      method = "lm", formula = y ~ x, se = FALSE,
+      aes(linetype = location_class == "Control")
+    ) +
+    geom_vline(xintercept = as.Date(paste0(caz_start_year, "-01-01")), linetype = "dotted") +
+    scale_colour_manual(values = class_colours, name = "Location class") +
+    scale_linetype_manual(values = c("FALSE" = "solid", "TRUE" = "dashed"), guide = "none") +
+    theme_minimal() +
+    labs(x = NULL, y = y_label)
+}
+
+measures <- tribble(
+  ~measure    , ~title                                , ~y_label                           ,
+  "saba_ratio", "SABA ratio"                          , "SABA / (SABA + ICS) inhalers"     ,
+  "saba"      , "SABA inhalers"                       , "SABA inhalers per 1,000 patients" ,
+  "inhalers"  , "All inhalers (SABA + ICS)"           , "Inhalers per 1,000 patients"      ,
+  "ics"       , "ICS inhalers"                        , "ICS inhalers per 1,000 patients"  ,
+  "0303020G0" , "Montelukast"                         , "Items per 1,000 patients"         ,
+  "0403"      , "Antidepressants"                     , "Items per 1,000 patients"         ,
+  "040102"    , "Anxiolytics"                         , "Items per 1,000 patients"         ,
+  "0603020S0" , "Methylprednisolone"                  , "Items per 1,000 patients"         ,
+  "020201"    , "Thiazides and related diuretics"     , "Items per 1,000 patients"         ,
+  "0205051"   , "ACE inhibitors"                      , "Items per 1,000 patients"         ,
+  "020505"    , "Renin-angiotensin system drugs"      , "Items per 1,000 patients"         ,
+  "0204"      , "Beta-blockers"                       , "Items per 1,000 patients"         ,
+  "0212"      , "Lipid-regulating drugs"              , "Items per 1,000 patients"
+)
+chapters <- epd_bnf_groups |> filter(type == "chapter")
+```
+
+```{r}
+#| label: results-by-test
+#| results: asis
+#| fig-width: 9
+#| fig-height: 5
+
+for (t in lsoa_tests) {
+  cat("\n\n## ", if (t == "2r") "2r test" else "Built-up area test", "\n\n", sep = "")
+  for (i in seq_len(nrow(measures))) {
+    cat("\n\n### ", measures$title[i], "\n\n", sep = "")
+    print(plot_measure(t, measures$measure[i], measures$y_label[i]))
+  }
+  cat("\n\n### Main BNF chapters\n\n::: {.panel-tabset}\n\n")
+  for (i in seq_len(nrow(chapters))) {
+    cat("\n\n#### ", chapters$bnf[i], "\n\n", chapters$label[i], "\n\n", sep = "")
+    print(plot_measure(t, chapters$bnf[i], "Items per 1,000 patients"))
+  }
+  cat("\n\n:::\n\n")
+}
+```

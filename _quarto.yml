@@ -74,6 +74,44 @@ website:
             text: Portsmouth
           - href: qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.qmd
             text: Newcastle upon Tyne
+      - section: LSOA-based analysis
+        contents:
+          - href: qmds_ghpages/lsoa_prescription_trends.qmd
+            text: Prescribing by LSOA area
+          - href: qmds_ghpages/lsoa_allocation_example.qmd
+            text: "Example: allocating a practice's prescriptions"
+      - section: CAZ Results (LSOA-based)
+        contents:
+          - href: qmds_ghpages/03_results_lsoa/Sheffield_results_lsoa.qmd
+            text: Sheffield
+          - href: qmds_ghpages/03_results_lsoa/BANES_results_lsoa.qmd
+            text: Bath and North East Somerset
+          - href: qmds_ghpages/03_results_lsoa/Birmingham_results_lsoa.qmd
+            text: Birmingham
+          - href: qmds_ghpages/03_results_lsoa/Bristol_results_lsoa.qmd
+            text: Bristol
+          - href: qmds_ghpages/03_results_lsoa/Bradford_results_lsoa.qmd
+            text: Bradford
+          - href: qmds_ghpages/03_results_lsoa/Portsmouth_results_lsoa.qmd
+            text: Portsmouth
+          - href: qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_results_lsoa.qmd
+            text: Newcastle upon Tyne
+      - section: DiD Analysis (LSOA-based)
+        contents:
+          - href: qmds_ghpages/03_results_lsoa/Sheffield_DiD_lsoa.qmd
+            text: Sheffield
+          - href: qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.qmd
+            text: Bath and North East Somerset
+          - href: qmds_ghpages/03_results_lsoa/Birmingham_DiD_lsoa.qmd
+            text: Birmingham
+          - href: qmds_ghpages/03_results_lsoa/Bristol_DiD_lsoa.qmd
+            text: Bristol
+          - href: qmds_ghpages/03_results_lsoa/Bradford_DiD_lsoa.qmd
+            text: Bradford
+          - href: qmds_ghpages/03_results_lsoa/Portsmouth_DiD_lsoa.qmd
+            text: Portsmouth
+          - href: qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_DiD_lsoa.qmd
+            text: Newcastle upon Tyne
       - qmds_ghpages/about.qmd
 
 format:

@@ -36,7 +36,8 @@ pkgs <- c(
   "rvest",
   "arrow",
   "jsonlite",
-  "curl"
+  "curl",
+  "patchwork"
 )
 
 # Install only missing packages (checking CRAN for updates on every render is
@@ -179,32 +180,54 @@ The distribution of these distances is explored in
 [Distribution of distances to the CAZ](#distribution-of-distances-to-the-caz)
 below, to support the choice of cutoffs.
 
+Practices around each CAZ by location class, with the CAZ boundary (dark
+blue), the treatment buffer of `{r} factor_rad`r (black) and the
+`{r} exclusion_km` km exclusion zone (light blue):
+
 ```{r}
 #| label: map-practices
+#| fig-width: 14
+#| fig-height: 7.5
 
 # Display labels for CAZ names (e.g. "BANES" shown as "B&NES")
 source(file.path(here(), "caz_labels.R"))
 
-tmap_mode("view")
-
 practices_map <- caz_practices |>
-  mutate(location_class = droplevels(classify_location(dist_rel)))
+  mutate(location_class = classify_location(dist_rel))
 
-tm_shape(caz_buffers |> arrange(-buffer_km)) +
-  tm_polygons(
-    "buffer_type",
-    fill_alpha = 0.4,
-    fill.scale = tm_scale_categorical(
-      values = c("#08519c", "#deebf7", "#6baed6")
-    )
-  ) +
-  tm_shape(practices_map) +
-  tm_dots(
-    "location_class",
-    fill.scale = tm_scale_categorical(
-      values = unname(location_colours[levels(practices_map$location_class)])
-    )
-  )
+plot_practices <- function(nm) {
+  b <- caz_buffers |> filter(name == nm)
+  zone <- b |> filter(buffer_type == "Exclusion")
+  bb <- st_bbox(st_buffer(zone, 1000))
+  ggplot() +
+    geom_sf(data = zone, fill = "#deebf7", colour = "#6baed6", linewidth = 0.3) +
+    geom_sf(data = b |> filter(buffer_type == "Treatment"), fill = NA, colour = "black", linewidth = 0.4) +
+    geom_sf(data = b |> filter(buffer_type == "CAZ"), fill = NA, colour = "#08306b", linewidth = 0.6) +
+    geom_sf(data = practices_map |> filter(CAZ_name == nm), aes(colour = location_class), size = 0.7) +
+    scale_colour_manual(values = location_colours, drop = FALSE, name = NULL) +
+    coord_sf(xlim = bb[c(1, 3)], ylim = bb[c(2, 4)], datum = NA) +
+    labs(title = caz_label(nm)) +
+    theme_void(base_size = 9) +
+    theme(legend.position = "none", plot.title = element_text(face = "bold"))
+}
+
+# Legend: the location classes used for practices near a CAZ
+legend_classes <- setdiff(location_levels, "Control")
+legend_plot <- ggplot(data.frame(
+  cls = factor(legend_classes, levels = legend_classes),
+  x = 1, y = seq_along(legend_classes)
+)) +
+  geom_point(aes(x, y, colour = cls), size = 3) +
+  geom_text(aes(x + 0.3, y, label = cls), hjust = 0, size = 3.2) +
+  scale_colour_manual(values = location_colours, guide = "none") +
+  xlim(0.8, 3) +
+  scale_y_reverse(limits = c(length(legend_classes) + 4, 0)) +
+  theme_void()
+
+patchwork::wrap_plots(
+  c(lapply(unique(caz_buffers$name), plot_practices), list(legend_plot)),
+  ncol = 4
+)
 ```
 
 Number of practices in each location class by CAZ:

@@ -25,7 +25,8 @@ pkgs <- c(
     "sf",
     "tidyverse",
     "here",
-    "tmap"
+    "tmap",
+    "patchwork"
 )
 
 # Install only missing packages (checking CRAN for updates on every render is
@@ -166,25 +167,24 @@ A quick visualisation
 
 ```{r}
 #| label: map-buffers
+#| fig-width: 14
+#| fig-height: 7.5
 
-tmap_mode("view")
+source(file.path(here(), "caz_maps.R"))
+source(file.path(here(), "caz_labels.R"))
 
-tm_shape(
-  caz_buffers |>
-    mutate(
-      buffer_type = factor(
-        buffer_type,
-        levels = c("CAZ", "Treatment", "Exclusion")
-      )
-    ) |>
-    arrange(-buffer_km)
-) +
-  tm_polygons(
-    "buffer_type",
-    fill_alpha = 0.4,
-    fill.scale = tm_scale_categorical(
-      values = c("#08519c", "#6baed6", "#deebf7")
-    )
-  )
+buffers_map <- caz_buffers |>
+  mutate(buffer_type = factor(buffer_type, levels = c("CAZ", "Treatment", "Exclusion")))
+
+caz_panels(function(nm) {
+  ggplot(buffers_map |> filter(name == nm) |> arrange(desc(buffer_type))) +
+    geom_sf(aes(fill = buffer_type), colour = "grey40", linewidth = 0.2) +
+    scale_fill_manual(
+      values = c("CAZ" = "#08519c", "Treatment" = "#6baed6", "Exclusion" = "#deebf7"),
+      drop = FALSE, name = "Area"
+    ) +
+    caz_panel_view(nm, buffers = caz_buffers) +
+    labs(title = caz_label(nm))
+}, names = caz_boundaries$name)
 ```
 

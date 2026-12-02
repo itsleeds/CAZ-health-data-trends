@@ -27,7 +27,8 @@ pkgs <- c(
   "data.table",
   "plotly",
   "knitr",
-  "kableExtra"
+  "kableExtra",
+  "patchwork"
 )
 
 # Install only missing packages (checking CRAN for updates on every render is
@@ -124,15 +125,26 @@ CAZ_la_boundaries <- la_boundaries[caz_boundaries, ]
 
 ### Visualising CAZ Locations
 
-We create an interactive map to visualise the location of CAZ districts within England. This helps contextualise the analysis and provides a geographical overview of the study area.
+We map each CAZ (blue) within the district(s) it belongs to (grey). This helps contextualise the analysis: the health indicators are reported for the whole district.
 
 ```{r}
-tmap_mode("view")
+#| fig-width: 14
+#| fig-height: 7.5
 
-tm_shape(CAZ_la_boundaries) +
-  tm_polygons("grey70") +
-  tm_shape(caz_boundaries) +
-  tm_polygons("blue", fill_alpha = 0.6)
+source(file.path(here(), "caz_maps.R"))
+source(file.path(here(), "caz_labels.R"))
+caz_map <- caz_boundaries |> st_transform(27700)
+districts_map <- CAZ_la_boundaries |> st_transform(27700)
+
+caz_panels(function(nm) {
+  c1 <- caz_map |> filter(name == nm)
+  d1 <- districts_map[c1, ]
+  ggplot() +
+    geom_sf(data = d1, fill = "grey85", colour = "grey50", linewidth = 0.3) +
+    geom_sf(data = c1, fill = "#2171b5", colour = NA, alpha = 0.8) +
+    caz_panel_view(nm, extent = d1, margin = 500) +
+    labs(title = caz_label(nm), subtitle = paste(d1$LAD25NM, collapse = ", "))
+}, names = caz_map$name)
 ```
 
 ### Subsetting Admissions Data

@@ -23,7 +23,8 @@ pkgs <- c(
   "sf",
   "tidyverse",
   "here",
-  "tmap"
+  "tmap",
+  "patchwork"
 )
 
 # Install only missing packages (checking CRAN for updates on every render is
@@ -211,9 +212,31 @@ all_practices$RUC21NM_adj <- oa_boundaries$RUC21NM_adj[
 The results are visualised and saved for use in further health data analysis. These are the CAZ practices
 
 ```{r}
-tmap_mode("view")
-tm_shape(pract_CAZclassed) +
-  tm_dots("RUC21NM_adj")
+#| fig-width: 14
+#| fig-height: 7.5
+
+source(file.path(here(), "caz_maps.R"))
+source(file.path(here(), "caz_labels.R"))
+caz_buffers <- read_caz_buffers()
+
+# The same classes and colours in every panel, so that they share one legend
+ruc_map <- pract_CAZclassed |>
+  mutate(RUC21NM_adj = factor(RUC21NM_adj, levels = sort(unique(RUC21NM_adj))))
+
+caz_panels(function(nm) {
+  b <- caz_buffers |> filter(name == nm)
+  ggplot() +
+    geom_sf(data = b |> filter(buffer_type == "Exclusion"), fill = "grey96", colour = "grey70", linewidth = 0.3) +
+    geom_sf(data = towns_boundaries, fill = "grey88", colour = NA) +
+    geom_sf(data = b |> filter(buffer_type == "CAZ"), fill = NA, colour = "#08306b", linewidth = 0.6) +
+    geom_sf(
+      data = ruc_map |> filter(CAZ_name == nm), aes(colour = RUC21NM_adj), size = 0.7,
+      show.legend = "point" # draw every class's key, so that all panels share one legend
+    ) +
+    scale_colour_brewer(palette = "Set2", name = "Urban/rural class", drop = FALSE) +
+    caz_panel_view(nm, buffers = caz_buffers) +
+    labs(title = caz_label(nm))
+})
 ```
 
 All other practices

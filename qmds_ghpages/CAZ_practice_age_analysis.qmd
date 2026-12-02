@@ -25,7 +25,8 @@ pkgs = c(
   "tidyverse",
   "here",
   "tmap",
-  "data.table"
+  "data.table",
+  "patchwork"
 )
 
 # Install only missing packages (checking CRAN for updates on every render is
@@ -89,20 +90,35 @@ patient_num_df <- read_patients() |>
 
 A quick exploration of the mean age of patients for different CAZ boundaries
 
+Mean age of the registered patients of each practice (December 2024), with
+the CAZ boundary and the treatment buffer:
+
 ```{r}
 #| label: map-ages
+#| fig-width: 14
+#| fig-height: 7.5
 
-tmap_mode("view")
+source(file.path(here(), "caz_maps.R"))
+caz_buffers <- read_caz_buffers()
 
-pract_classed |>
+ages_map <- pract_classed |>
   inner_join(
     patient_avg_age |>
       filter(year == 2024, month == 12),
     by = c("code" = "ORG_CODE")
-  ) |>
-  tm_shape() +
-  tm_dots("mean_age")
+  )
 
+caz_panels(function(nm) {
+  b <- caz_buffers |> filter(name == nm)
+  ggplot() +
+    geom_sf(data = b |> filter(buffer_type == "Exclusion"), fill = "grey96", colour = "grey70", linewidth = 0.3) +
+    geom_sf(data = b |> filter(buffer_type == "Treatment"), fill = NA, colour = "black", linewidth = 0.4) +
+    geom_sf(data = b |> filter(buffer_type == "CAZ"), fill = NA, colour = "#08306b", linewidth = 0.6) +
+    geom_sf(data = ages_map |> filter(CAZ_name == nm), aes(colour = mean_age), size = 0.9) +
+    scale_colour_viridis_c(limits = range(ages_map$mean_age), name = "Mean age") +
+    caz_panel_view(nm, buffers = caz_buffers) +
+    labs(title = caz_label(nm))
+})
 ```
 
 ```{r}

@@ -1,0 +1,231 @@
+---
+title: "Allocating a practice's prescriptions to LSOAs: an example"
+params:
+  caz: "Bradford"
+  practice: ""  # practice code; empty = the largest practice within the CAZ
+  month: "2024-01-01"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(sf)
+library(here)
+library(knitr)
+library(patchwork)
+
+source(file.path(here(), "lsoa_areas.R"))
+source(file.path(here(), "caz_labels.R"))
+source(file.path(here(), "caz_maps.R"))
+
+month <- as.Date(params$month)
+quarter <- lsoa_quarter_for(month)$lsoa_date
+
+shares <- arrow::read_parquet(file.path(lsoa_analysis_dir, "practice_shares.parquet"))
+practices <- st_read(file.path(here(), "data_raw", "CAZ_practices.gpkg"), quiet = TRUE)
+
+# Practice: the one given, or the practice within the CAZ with the most
+# registered patients in the quarter
+practice <- params$practice
+if (!nzchar(practice)) {
+  candidates <- practices |>
+    st_drop_geometry() |>
+    filter(CAZ_name == params$caz, dist_km == 0) |>
+    pull(code)
+  practice <- read_patients_lsoa(months = month) |>
+    filter(code %in% candidates) |>
+    summarise(patients = sum(patients), .by = code) |>
+    slice_max(patients, n = 1) |>
+    pull(code)
+}
+practice_info <- practices |> filter(code == practice)
+practice_name <- str_to_title(practice_info$name)
+```
+
+## Overview
+
+The LSOA-based analysis (see [LSOA-based prescribing by CAZ area](lsoa_prescription_trends.qmd))
+does not assign a practice's prescribing to the practice's location, but
+spreads it over the areas where its patients live. This page follows one
+practice, **`{r} practice_name`** (`{r} practice`), located within the
+**`{r} caz_label(params$caz)`** CAZ, through the steps of the method for
+`{r} format(month, "%B %Y")` (using the LSOA distribution of
+`{r} format(quarter, "%B %Y")`).
+
+## 1. Where the practice's patients live
+
+The NHS England LSOA files give the number of the practice's registered
+patients living in each LSOA. Each LSOA is located at its population weighted
+centroid; the points are sized by the number of patients and coloured by the
+area class of each test.
+
+```{r}
+#| label: practice-lsoas
+
+lsoa_patients <- read_patients_lsoa(months = month, with_centroids = TRUE) |>
+  filter(code == practice)
+classes <- lsoa_classes() |>
+  filter(CAZ_name == params$caz | location_class == "Control" | is.na(CAZ_name))
+practice_lsoas <- lsoa_patients |>
+  left_join(classes, by = c("lsoa_code", "lsoa_version"), relationship = "many-to-many")
+
+n_lsoas <- n_distinct(lsoa_patients$lsoa_code)
+n_patients <- sum(lsoa_patients$patients)
+n_located <- sum(lsoa_patients$patients[!is.na(lsoa_patients$x)])
+```
+
+The practice has `{r} format(n_patients, big.mark = ",")` registered patients
+living in `{r} n_lsoas` LSOAs; `{r} round(100 * n_located / n_patients, 1)`%
+of them live in an LSOA with a centroid.
+
+```{r}
+#| label: fig-practice-lsoas
+#| fig-width: 12
+#| fig-height: 6
+
+geoms <- lsoa_caz_geometries()
+caz1 <- geoms$caz |> filter(name == params$caz)
+buffers <- read_caz_buffers()
+treat_2r <- buffers |> filter(name == params$caz, buffer_type == "Treatment")
+class_cols <- c(
+  "within CAZ" = "#08306b", "within r" = "#2171b5", "within 2r" = "#6baed6",
+  "built-up area" = "#e6550d", "out CAZ" = "#969696", "Control" = "#31a354",
+  "Other" = "#d9d9d9"
+)
+
+plot_test <- function(t) {
+  pts <- lsoa_patients |>
+    filter(!is.na(x)) |>
+    left_join(classes |> filter(test == t), by = c("lsoa_code", "lsoa_version")) |>
+    mutate(location_class = factor(coalesce(location_class, "Other"), levels = names(class_cols))) |>
+    st_as_sf(coords = c("x", "y"), crs = 27700)
+  outline <- if (t == "2r") st_geometry(treat_2r) else caz1$treatment_bua
+  ggplot() +
+    geom_sf(data = outline, fill = "grey96", colour = "black", linewidth = 0.4) +
+    geom_sf(data = caz1, fill = NA, colour = "#08306b", linewidth = 0.7) +
+    geom_sf(data = pts |> arrange(patients), aes(size = patients, colour = location_class), alpha = 0.8) +
+    geom_sf(data = practice_info, shape = 23, size = 4, fill = "yellow", colour = "black") +
+    scale_colour_manual(
+      values = class_cols,
+      name = paste0("Area class\n(", if (t == "2r") "2r test" else "built-up area test", ")")
+    ) +
+    scale_size_area(max_size = 6, name = "Patients") +
+    caz_panel_view(params$caz, buffers = buffers, margin = 0) +
+    labs(title = if (t == "2r") "2r test" else "Built-up area test")
+}
+(plot_test("2r") | plot_test("bua")) + plot_layout(guides = "collect")
+```
+
+The yellow diamond is the practice. Patients living far away (outside the
+map) are still counted; they fall in other classes or in no class.
+
+## 2. The practice's shares by area
+
+For each test, the share of the practice's patients living in each area class
+is the sum of the patients of its LSOAs in that class, divided by all the
+practice's patients (including those living elsewhere or without a centroid):
+
+```{r}
+#| label: practice-shares-table
+
+practice_shares <- shares |>
+  filter(code == practice, lsoa_date == quarter) |>
+  filter(CAZ_name == params$caz | location_class == "Control")
+
+practice_shares |>
+  mutate(
+    test = if_else(test == "2r", "2r test", "Built-up area test"),
+    location_class = factor(location_class, levels = unique(c(lsoa_location_levels[["2r"]], lsoa_location_levels[["bua"]])))
+  ) |>
+  arrange(test, location_class) |>
+  select(test, location_class, patients, share) |>
+  bind_rows(
+    practice_shares |>
+      summarise(patients = n_patients - sum(patients), share = 1 - sum(share), .by = test) |>
+      mutate(
+        test = if_else(test == "2r", "2r test", "Built-up area test"),
+        location_class = "Elsewhere / no centroid"
+      )
+  ) |>
+  arrange(test) |>
+  kable(digits = 3, col.names = c("Test", "Area class", "Patients", "Share"))
+```
+
+## 3. Allocating one month's prescribing
+
+The practice's SABA and ICS inhalers in `{r} format(month, "%B %Y")` are
+multiplied by these shares. Each area receives the prescribing of the
+practice's patients living there; the rest is allocated to LSOAs outside the
+study areas.
+
+```{r}
+#| label: allocation-month
+
+practice_rx <- read_epd_saba(
+  from = format(month, "%Y-%m"),
+  to = format(month, "%Y-%m")
+) |>
+  filter(org_id == practice) |>
+  select(saba, ics)
+
+practice_shares |>
+  filter(test == "2r") |>
+  mutate(
+    location_class = factor(location_class, levels = lsoa_location_levels[["2r"]]),
+    saba_allocated = practice_rx$saba * share,
+    ics_allocated = practice_rx$ics * share
+  ) |>
+  arrange(location_class) |>
+  select(location_class, share, saba_allocated, ics_allocated) |>
+  kable(
+    digits = c(0, 3, 1, 1),
+    col.names = c("Area class (2r test)", "Share", "SABA inhalers", "ICS inhalers"),
+    caption = paste0(
+      "Practice total: ", practice_rx$saba, " SABA and ", practice_rx$ics,
+      " ICS inhalers in ", format(month, "%B %Y")
+    )
+  )
+```
+
+These allocations are summed over all practices for each area and month, and
+divided by the registered patients living in the area (also summed over all
+practices) to give the rates used in the LSOA-based results and DiD pages.
+
+## 4. The practice's allocated prescribing over time
+
+Each month uses the shares of the most recent quarter, so the split changes
+when the practice's patient distribution changes.
+
+```{r}
+#| label: fig-practice-series
+#| fig-width: 10
+#| fig-height: 4.5
+
+lookup <- lsoa_quarter_for(seq(as.Date("2016-01-01"), max(shares$lsoa_date), by = "month")) |>
+  filter(!is.na(lsoa_date))
+
+read_epd_saba() |>
+  filter(org_id == practice) |>
+  select(date, saba) |>
+  inner_join(lookup, by = "date") |>
+  inner_join(
+    shares |> filter(code == practice, test == "2r", CAZ_name == params$caz | location_class == "Control"),
+    by = "lsoa_date",
+    relationship = "many-to-many"
+  ) |>
+  mutate(
+    allocated = saba * share,
+    location_class = factor(location_class, levels = lsoa_location_levels[["2r"]])
+  ) |>
+  ggplot(aes(date, allocated, fill = location_class)) +
+  geom_col(width = 31) +
+  scale_fill_manual(values = class_cols, name = "Area class (2r test)") +
+  theme_minimal() +
+  labs(x = NULL, y = "SABA inhalers allocated")
+```

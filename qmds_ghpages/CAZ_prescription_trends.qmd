@@ -39,7 +39,10 @@ pkgs <- c(
   "data.table"
 )
 
-remotes::install_cran(pkgs)
+# Install only missing packages (checking CRAN for updates on every render is
+# slow); update packages separately with update.packages()
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
 sapply(pkgs, require, character.only = TRUE)
 
 dir.create(
@@ -82,9 +85,11 @@ Loading patient registration data for calculating prescription rates.
 ```{r}
 #| label: read-data-patients
 
-patient_num_df <- read_csv("data_raw/practice_patients.csv")
+# Registered patients by practice and month (CODE, NUMBER_OF_PATIENTS, month,
+# year), saved by practice_data.qmd (see patients_data.R)
+source(file.path(here(), "patients_data.R"))
 
-patient_num_df$month <- match(patient_num_df$month, tolower(month.name))
+patient_num_df <- read_patients()
 ```
 
 ### Prescription data
@@ -311,7 +316,19 @@ save(
   noCAZ_SABA,
   CAZ_SABA,
   CAZ_practices,
-  file = "data_raw/trends_data.rda"
+  file = "data_raw/trends_data.rda",
+  # Light compression: much faster to write, and the file is only used locally
+  compression_level = 1
+)
+
+# The DiD pages only need the SABA/ICS data and the practice classification,
+# so they load this much smaller file
+save(
+  noCAZ_SABA,
+  CAZ_SABA,
+  CAZ_practices,
+  file = "data_raw/did_data.rda",
+  compression_level = 1
 )
 ```
 
@@ -401,6 +418,7 @@ lapply(seq_along(plots_SABA_ratio$plots), \(i) {
     width = 180,
     height = 120,
     dpi = 330,
+    device = ragg::agg_png, # much faster than the default PNG device
     filename = file.path(
       here(),
       "qmds_ghpages/figures",
@@ -490,6 +508,7 @@ lapply(seq_along(plots_SABA_numerator$plots), \(i) {
     width = 180,
     height = 120,
     dpi = 330,
+    device = ragg::agg_png, # much faster than the default PNG device
     filename = file.path(
       here(),
       "qmds_ghpages/figures",
@@ -579,6 +598,7 @@ lapply(seq_along(plots_SABA_denominator$plots), \(i) {
     width = 180,
     height = 120,
     dpi = 330,
+    device = ragg::agg_png, # much faster than the default PNG device
     filename = file.path(
       here(),
       "qmds_ghpages/figures",
@@ -681,6 +701,7 @@ plot_med_trends <- function(caz_med, nocaz_med) {
       width = 180,
       height = 120,
       dpi = 330,
+      device = ragg::agg_png, # much faster than the default PNG device
       filename = file.path(
         here(),
         "qmds_ghpages/figures",

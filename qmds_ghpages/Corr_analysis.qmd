@@ -22,7 +22,10 @@ pkgs = c(
   "corrplot"
 )
 
-remotes::install_cran(pkgs)
+# Install only missing packages (checking CRAN for updates on every render is
+# slow); update packages separately with update.packages()
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
 sapply(pkgs, require, character.only = TRUE)
 
 ```

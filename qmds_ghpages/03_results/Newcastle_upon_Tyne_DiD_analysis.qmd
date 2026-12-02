@@ -54,7 +54,8 @@ library(kableExtra)
 ```{r}
 #| label: load-data
 
-load(file.path(here(), "data_raw/trends_data.rda"))
+# SABA/ICS data and practice classification saved by CAZ_prescription_trends.qmd
+load(file.path(here(), "data_raw/did_data.rda"))
 
 CAZ_lst <- read_csv(
   file.path(here(), "data_raw/CAZ_list.csv"),

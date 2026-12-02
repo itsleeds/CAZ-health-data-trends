@@ -39,7 +39,10 @@ pkgs <- c(
   "curl"
 )
 
-remotes::install_cran(pkgs)
+# Install only missing packages (checking CRAN for updates on every render is
+# slow); update packages separately with update.packages()
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
 sapply(pkgs, require, character.only = TRUE)
 ```
 
@@ -48,7 +51,7 @@ sapply(pkgs, require, character.only = TRUE)
 
 # First month of the study period, limited by the registered patient data
 # (see practice_data.qmd)
-study_from <- "2020-05"
+study_from <- "2016-01"
 ```
 
 ## SABA and ICS inhalers
@@ -120,7 +123,12 @@ open_dataset(file.path(here(), "data_raw", "epd_bnf")) |>
   mutate(label = paste(bnf, label)) |>
   ggplot(aes(date, items / 1e6)) +
   geom_line() +
-  facet_wrap(~label, scales = "free_y", ncol = 4, labeller = label_wrap_gen(25)) +
+  facet_wrap(
+    ~label,
+    scales = "free_y",
+    ncol = 4,
+    labeller = label_wrap_gen(25)
+  ) +
   theme_minimal(base_size = 8) +
   labs(x = NULL, y = "Items (millions)")
 ```

@@ -81,13 +81,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d95a18fb6038b20921536cc61c6afee1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -114,114 +114,272 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">CAZ Health Indicators Trends</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../qmds_ghpages/index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_definition.html">
+ <span class="dropdown-text">Clean Air Zones</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/practice_data.html">
+ <span class="dropdown-text">GP Practices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/prescription_data.html">
+ <span class="dropdown-text">Prescriptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/fingertips_data.html">
+ <span class="dropdown-text">Health indicators</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/rural_urban_class.html">
+ <span class="dropdown-text">Urban / Rural classification data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practice-based-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Practice-based analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-practice-based-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_practice_age_analysis.html">
+ <span class="dropdown-text">Practice characteristics by CAZ boundaries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_prescription_trends.html">
+ <span class="dropdown-text">Trends by practice location</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/Corr_analysis.html">
+ <span class="dropdown-text">Correlation analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">CAZ results</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/BANES_results.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Birmingham_results.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bradford_results.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bristol_results.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_results.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Portsmouth_results.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Sheffield_results.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DiD analysis</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/BANES_DiD_analysis.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Birmingham_DiD_analysis.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bradford_DiD_analysis.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bristol_DiD_analysis.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Portsmouth_DiD_analysis.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Sheffield_DiD_analysis.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lsoa-based-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">LSOA-based analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lsoa-based-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/lsoa_prescription_trends.html">
+ <span class="dropdown-text">Prescribing by LSOA area</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/lsoa_allocation_example.html">
+ <span class="dropdown-text">Examples: allocating prescriptions to LSOAs</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">CAZ results</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/BANES_results_lsoa.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Birmingham_results_lsoa.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bradford_results_lsoa.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bristol_results_lsoa.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_results_lsoa.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Portsmouth_results_lsoa.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Sheffield_results_lsoa.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DiD analysis</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Birmingham_DiD_lsoa.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bradford_DiD_lsoa.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bristol_DiD_lsoa.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_DiD_lsoa.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Portsmouth_DiD_lsoa.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Sheffield_DiD_lsoa.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-district-level-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">District-level analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-district-level-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/fingertips_trends.html">
+ <span class="dropdown-text">Fingertips health trends</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../qmds_ghpages/about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/CAZ_practice_age_analysis.html">Practice-based analysis</a></li><li class="breadcrumb-item"><a href="../qmds_ghpages/CAZ_practice_age_analysis.html">Practice characteristics by CAZ boundaries</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/CAZ_practice_age_analysis.html">Practice characteristics by CAZ boundaries</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">CAZ Health Indicators Trends</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Home</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/CAZ_definition.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Clean Air Zones</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/practice_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">GP Practices</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/prescription_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Prescriptions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/fingertips_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Health indicators</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/rural_urban_class.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Urban / Rural classification data</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Practice-based analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/CAZ_practice_age_analysis.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Practice characteristics by CAZ boundaries</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/CAZ_prescription_trends.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Trends by practice location</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/Corr_analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Correlation analysis</span></a>
   </div>
 </li>
-          <li class="sidebar-item sidebar-item-section">
+        <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-3-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/03_results/BANES_results.html" class="sidebar-item-text sidebar-link">
@@ -266,12 +424,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-          <li class="sidebar-item sidebar-item-section">
+        <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/03_results/BANES_DiD_analysis.html" class="sidebar-item-text sidebar-link">
@@ -316,148 +474,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">LSOA-based analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/lsoa_prescription_trends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Prescribing by LSOA area</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/lsoa_allocation_example.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Example: allocating a practice’s prescriptions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/BANES_results_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bath and North East Somerset</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Birmingham_results_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Birmingham</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Bradford_results_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bradford</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Bristol_results_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bristol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_results_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Newcastle upon Tyne</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Portsmouth_results_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Portsmouth</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Sheffield_results_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sheffield</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bath and North East Somerset</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Birmingham_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Birmingham</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Bradford_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bradford</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Bristol_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bristol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Newcastle upon Tyne</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Portsmouth_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Portsmouth</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results_lsoa/Sheffield_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sheffield</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-8-label">District-level analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/fingertips_trends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Fingertips health trends</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/about.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">About</span></a>
-  </div>
-</li>
     </ul>
     </div>
 </nav>
@@ -482,7 +498,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#age-distribution" id="toc-age-distribution" class="nav-link" data-scroll-target="#age-distribution">Age distribution</a>
   <ul class="collapse">
-  <li><a href="#variations-in-mean_age" id="toc-variations-in-mean_age" class="nav-link" data-scroll-target="#variations-in-mean_age">Variations in mean_age</a></li>
+  <li><a href="#variations-in-mean-age" id="toc-variations-in-mean-age" class="nav-link" data-scroll-target="#variations-in-mean-age">Variations in mean age</a></li>
   </ul></li>
   <li><a href="#size-distribution" id="toc-size-distribution" class="nav-link" data-scroll-target="#size-distribution">Size distribution</a></li>
   <li><a href="#variation-in-size" id="toc-variation-in-size" class="nav-link" data-scroll-target="#variation-in-size">Variation in size</a></li>
@@ -493,7 +509,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/CAZ_practice_age_analysis.html">Practice-based analysis</a></li><li class="breadcrumb-item"><a href="../qmds_ghpages/CAZ_practice_age_analysis.html">Practice characteristics by CAZ boundaries</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Age groups and size of practice by boundary types</h1>
 </div>
@@ -514,7 +530,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>TBC</p>
+<p>The practice-based analysis compares prescribing in practices close to each Clean Air Zone (CAZ) with practices further away and with a control group. Prescribing rates depend strongly on who is registered at a practice: older populations receive more prescriptions for chronic conditions, and very large or very small practices can differ in the services they offer and in how their list changes over time. If practices in the different location classes differ systematically in these characteristics, part of the differences in prescribing trends could reflect the populations rather than the CAZ.</p>
+<p>This page describes two characteristics of the practices around each CAZ, by location class (within the CAZ, within r, within 2r and in the excluded ring, see <a href="../qmds_ghpages/CAZ_definition.html">Clean Air Zones</a>):</p>
+<ul>
+<li><strong>Age of the registered patients</strong>: the mean age of each practice’s patients, approximated from the midpoints of 10-year age groups (95 for the open-ended 90+ group), from the monthly NHS England publication of patients registered by age (see <a href="../qmds_ghpages/practice_data.html">GP Practices</a>).</li>
+<li><strong>Practice size</strong>: the number of registered patients.</li>
+</ul>
+<p>For both, we look at their distribution across location classes and at how much they change over the study period, relative to each practice’s first month of data. A stable age profile and list size support the use of registered patients as the denominator of the prescribing rates and the comparison of practices over time.</p>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
@@ -603,8 +625,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="eda">EDA</h2>
 <section id="age-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="age-distribution">Age distribution</h3>
-<p>A quick exploration of the mean age of patients for different CAZ boundaries</p>
-<p>Mean age of the registered patients of each practice (December 2024), with the CAZ boundary and the treatment buffer:</p>
+<p>Mean age of the registered patients of each practice (December 2024), with the CAZ boundary (dark blue), the treatment buffer (black) and the exclusion zone (grey outline). In most cities the practices within the CAZ serve younger populations (students and young workers) than those further out, which shows as darker points near the CAZ; Bath is the exception, with older patients in its central practices:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -620,11 +641,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">caz_panels</span>(<span class="cf">function</span>(nm) {</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  b <span class="ot">&lt;-</span> caz_buffers <span class="sc">|&gt;</span> <span class="fu">filter</span>(name <span class="sc">==</span> nm)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> b <span class="sc">|&gt;</span> <span class="fu">filter</span>(buffer_type <span class="sc">==</span> <span class="st">"Exclusion"</span>), <span class="at">fill =</span> <span class="st">"grey96"</span>, <span class="at">colour =</span> <span class="st">"grey70"</span>, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">caz_panel_base</span>(nm, <span class="at">buffers =</span> caz_buffers) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> b <span class="sc">|&gt;</span> <span class="fu">filter</span>(buffer_type <span class="sc">==</span> <span class="st">"Exclusion"</span>), <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> b <span class="sc">|&gt;</span> <span class="fu">filter</span>(buffer_type <span class="sc">==</span> <span class="st">"Treatment"</span>), <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> b <span class="sc">|&gt;</span> <span class="fu">filter</span>(buffer_type <span class="sc">==</span> <span class="st">"CAZ"</span>), <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">colour =</span> <span class="st">"#08306b"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> ages_map <span class="sc">|&gt;</span> <span class="fu">filter</span>(CAZ_name <span class="sc">==</span> nm), <span class="fu">aes</span>(<span class="at">colour =</span> mean_age), <span class="at">size =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> ages_map <span class="sc">|&gt;</span> <span class="fu">filter</span>(CAZ_name <span class="sc">==</span> nm), <span class="fu">aes</span>(<span class="at">colour =</span> mean_age), <span class="at">size =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_viridis_c</span>(<span class="at">limits =</span> <span class="fu">range</span>(ages_map<span class="sc">$</span>mean_age), <span class="at">name =</span> <span class="st">"Mean age"</span>) <span class="sc">+</span></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">caz_panel_view</span>(nm, <span class="at">buffers =</span> caz_buffers) <span class="sc">+</span></span>
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">caz_label</span>(nm))</span>
@@ -633,11 +654,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="CAZ_practice_age_analysis_files/figure-html/map-ages-1.png" class="img-fluid figure-img" width="1344"></p>
+<p><img src="CAZ_practice_age_analysis_files/figure-html/map-ages-1.png" class="img-fluid figure-img" width="2100"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>The same mean ages by location class, for each CAZ (each point is a practice; box widths are proportional to the number of practices):</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -660,8 +682,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<section id="variations-in-mean_age" class="level4">
-<h4 class="anchored" data-anchor-id="variations-in-mean_age">Variations in mean_age</h4>
+<section id="variations-in-mean-age" class="level4">
+<h4 class="anchored" data-anchor-id="variations-in-mean-age">Variations in mean age</h4>
+<p>Change in each practice’s mean age, in years, relative to its first month of data, over all practices and months (cumulative distribution). Values close to zero indicate that the age profile of the practices is stable over the study period:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -694,6 +717,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="size-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="size-distribution">Size distribution</h3>
+<p>Number of registered patients of each practice (median over the study period) by location class, for each CAZ (square-root scale):</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -729,6 +753,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="variation-in-size" class="level3">
 <h3 class="anchored" data-anchor-id="variation-in-size">Variation in size</h3>
+<p>Relative change in each practice’s number of registered patients compared with its first month of data, over all practices and months (cumulative distribution; 0.1 means 10% more patients). Large changes usually come from practice mergers or list transfers, and are one reason for working with rates per registered patient:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>

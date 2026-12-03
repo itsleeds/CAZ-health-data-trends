@@ -81,13 +81,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d95a18fb6038b20921536cc61c6afee1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -114,234 +114,266 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">CAZ Health Indicators Trends</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../qmds_ghpages/index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_definition.html">
+ <span class="dropdown-text">Clean Air Zones</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/practice_data.html">
+ <span class="dropdown-text">GP Practices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/prescription_data.html">
+ <span class="dropdown-text">Prescriptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/fingertips_data.html">
+ <span class="dropdown-text">Health indicators</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/rural_urban_class.html">
+ <span class="dropdown-text">Urban / Rural classification data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practice-based-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Practice-based analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-practice-based-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_practice_age_analysis.html">
+ <span class="dropdown-text">Practice characteristics by CAZ boundaries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_prescription_trends.html">
+ <span class="dropdown-text">Trends by practice location</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/Corr_analysis.html">
+ <span class="dropdown-text">Correlation analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">CAZ results</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/BANES_results.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Birmingham_results.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bradford_results.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bristol_results.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_results.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Portsmouth_results.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Sheffield_results.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DiD analysis</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/BANES_DiD_analysis.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Birmingham_DiD_analysis.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bradford_DiD_analysis.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bristol_DiD_analysis.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Portsmouth_DiD_analysis.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Sheffield_DiD_analysis.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lsoa-based-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">LSOA-based analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lsoa-based-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/lsoa_prescription_trends.html">
+ <span class="dropdown-text">Prescribing by LSOA area</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/lsoa_allocation_example.html">
+ <span class="dropdown-text">Examples: allocating prescriptions to LSOAs</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">CAZ results</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/BANES_results_lsoa.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Birmingham_results_lsoa.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bradford_results_lsoa.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bristol_results_lsoa.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_results_lsoa.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Portsmouth_results_lsoa.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Sheffield_results_lsoa.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DiD analysis</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Birmingham_DiD_lsoa.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bradford_DiD_lsoa.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bristol_DiD_lsoa.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_DiD_lsoa.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Portsmouth_DiD_lsoa.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Sheffield_DiD_lsoa.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-district-level-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">District-level analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-district-level-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/fingertips_trends.html">
+ <span class="dropdown-text">Fingertips health trends</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../qmds_ghpages/about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_prescription_trends.html">LSOA-based analysis</a></li><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_prescription_trends.html">Prescribing by LSOA area</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_prescription_trends.html">Prescribing by LSOA area</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">CAZ Health Indicators Trends</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Home</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/CAZ_definition.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Clean Air Zones</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/practice_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">GP Practices</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/prescription_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Prescriptions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/fingertips_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Health indicators</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/rural_urban_class.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Urban / Rural classification data</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Practice-based analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/CAZ_practice_age_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Practice characteristics by CAZ boundaries</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/CAZ_prescription_trends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Trends by practice location</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/Corr_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Correlation analysis</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-3-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/BANES_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bath and North East Somerset</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Birmingham_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Birmingham</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bradford_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bradford</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bristol_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bristol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Newcastle upon Tyne</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Portsmouth_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Portsmouth</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Sheffield_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sheffield</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/BANES_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bath and North East Somerset</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Birmingham_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Birmingham</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bradford_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bradford</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bristol_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bristol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Newcastle upon Tyne</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Portsmouth_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Portsmouth</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Sheffield_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sheffield</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">LSOA-based analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/lsoa_prescription_trends.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Prescribing by LSOA area</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/lsoa_allocation_example.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Example: allocating a practice’s prescriptions</span></a>
+ <span class="menu-text">Examples: allocating prescriptions to LSOAs</span></a>
   </div>
 </li>
-          <li class="sidebar-item sidebar-item-section">
+        <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/03_results_lsoa/BANES_results_lsoa.html" class="sidebar-item-text sidebar-link">
@@ -386,12 +418,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-          <li class="sidebar-item sidebar-item-section">
+        <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
@@ -436,28 +468,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-8-label">District-level analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/fingertips_trends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Fingertips health trends</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/about.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">About</span></a>
-  </div>
-</li>
     </ul>
     </div>
 </nav>
@@ -471,7 +481,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
   <li><a href="#lsoa-classes" id="toc-lsoa-classes" class="nav-link" data-scroll-target="#lsoa-classes">LSOA classes</a></li>
-  <li><a href="#practice-shares" id="toc-practice-shares" class="nav-link" data-scroll-target="#practice-shares">Practice shares</a></li>
+  <li><a href="#practice-shares" id="toc-practice-shares" class="nav-link" data-scroll-target="#practice-shares">Practice shares</a>
+  <ul>
+  <li><a href="#registered-patients-by-distance-to-the-caz" id="toc-registered-patients-by-distance-to-the-caz" class="nav-link" data-scroll-target="#registered-patients-by-distance-to-the-caz">Registered patients by distance to the CAZ</a></li>
+  </ul></li>
   <li><a href="#prescribing-by-area" id="toc-prescribing-by-area" class="nav-link" data-scroll-target="#prescribing-by-area">Prescribing by area</a>
   <ul>
   <li><a href="#check-allocated-prescribing" id="toc-check-allocated-prescribing" class="nav-link" data-scroll-target="#check-allocated-prescribing">Check: allocated prescribing</a></li>
@@ -482,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_prescription_trends.html">LSOA-based analysis</a></li><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_prescription_trends.html">Prescribing by LSOA area</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">LSOA-based prescribing by CAZ area</h1>
 </div>
@@ -548,7 +561,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">file.path</span>(<span class="fu">here</span>(), <span class="st">"lsoa_areas.R"</span>))</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">file.path</span>(<span class="fu">here</span>(), <span class="st">"caz_labels.R"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">file.path</span>(<span class="fu">here</span>(), <span class="st">"caz_labels.R"</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">file.path</span>(<span class="fu">here</span>(), <span class="st">"caz_maps.R"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -727,43 +741,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  pts <span class="ot">&lt;-</span> cl_pts <span class="sc">|&gt;</span> <span class="fu">filter</span>(test <span class="sc">==</span> t, CAZ_name <span class="sc">==</span> nm <span class="sc">|</span> location_class <span class="sc">==</span> <span class="st">"Control"</span>)</span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  pts <span class="ot">&lt;-</span> pts[<span class="fu">st_intersects</span>(pts, <span class="fu">st_as_sfc</span>(bb), <span class="at">sparse =</span> <span class="cn">FALSE</span>)[, <span class="dv">1</span>], ]</span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  outline <span class="ot">&lt;-</span> <span class="cf">if</span> (t <span class="sc">==</span> <span class="st">"2r"</span>) <span class="fu">st_geometry</span>(treat_2r[treat_2r<span class="sc">$</span>name <span class="sc">==</span> nm, ]) <span class="cf">else</span> c1<span class="sc">$</span>treatment_bua</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">caz_panel_base</span>(nm, <span class="at">extent =</span> zone) <span class="sc">+</span></span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(</span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>      <span class="at">data =</span> geoms<span class="sc">$</span>towns[<span class="fu">st_intersects</span>(geoms<span class="sc">$</span>towns, <span class="fu">st_as_sfc</span>(bb), <span class="at">sparse =</span> <span class="cn">FALSE</span>)[, <span class="dv">1</span>], ],</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">fill =</span> <span class="st">"grey95"</span>, <span class="at">colour =</span> <span class="st">"grey75"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">fill =</span> <span class="st">"grey40"</span>, <span class="at">alpha =</span> <span class="fl">0.12</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>, <span class="at">linewidth =</span> <span class="fl">0.2</span></span>
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> pts, <span class="fu">aes</span>(<span class="at">colour =</span> location_class), <span class="at">size =</span> <span class="fl">0.35</span>) <span class="sc">+</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> pts, <span class="fu">aes</span>(<span class="at">colour =</span> location_class), <span class="at">size =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
 <span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> outline, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
 <span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> c1, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">colour =</span> <span class="st">"#08306b"</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
 <span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> class_cols, <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_sf</span>(<span class="at">xlim =</span> bb[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)], <span class="at">ylim =</span> bb[<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)], <span class="at">datum =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">caz_panel_view</span>(nm, <span class="at">extent =</span> zone) <span class="sc">+</span></span>
 <span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="fu">paste0</span>(<span class="fu">caz_label</span>(nm), <span class="st">" - "</span>, <span class="cf">if</span> (t <span class="sc">==</span> <span class="st">"2r"</span>) <span class="st">"2r"</span> <span class="cf">else</span> <span class="st">"built-up area"</span>)) <span class="sc">+</span></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">8</span>) <span class="sc">+</span></span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>, <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>legend_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="fu">data.frame</span>(</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">cls =</span> <span class="fu">factor</span>(<span class="fu">names</span>(class_cols), <span class="at">levels =</span> <span class="fu">names</span>(class_cols)),</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="fu">seq_along</span>(class_cols)</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>)) <span class="sc">+</span></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(x, y, <span class="at">colour =</span> cls), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(x <span class="sc">+</span> <span class="fl">0.3</span>, y, <span class="at">label =</span> cls), <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> class_cols, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlim</span>(<span class="fl">0.8</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_reverse</span>() <span class="sc">+</span></span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>caz_names <span class="ot">&lt;-</span> geoms<span class="sc">$</span>caz<span class="sc">$</span>name</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a><span class="fu">wrap_plots</span>(</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lapply</span>(caz_names, plot_classes, <span class="at">t =</span> <span class="st">"2r"</span>), <span class="fu">list</span>(legend_plot),</span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lapply</span>(caz_names, plot_classes, <span class="at">t =</span> <span class="st">"bua"</span>), <span class="fu">list</span>(<span class="fu">plot_spacer</span>())</span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">8</span></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>, <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>legend_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">cls =</span> <span class="fu">factor</span>(<span class="fu">names</span>(class_cols), <span class="at">levels =</span> <span class="fu">names</span>(class_cols)),</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="fu">seq_along</span>(class_cols)</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>)) <span class="sc">+</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(x, y, <span class="at">colour =</span> cls), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(x <span class="sc">+</span> <span class="fl">0.3</span>, y, <span class="at">label =</span> cls), <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> class_cols, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlim</span>(<span class="fl">0.8</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_reverse</span>() <span class="sc">+</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>()</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>caz_names <span class="ot">&lt;-</span> geoms<span class="sc">$</span>caz<span class="sc">$</span>name</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="fu">wrap_plots</span>(</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lapply</span>(caz_names, plot_classes, <span class="at">t =</span> <span class="st">"2r"</span>), <span class="fu">list</span>(legend_plot),</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lapply</span>(caz_names, plot_classes, <span class="at">t =</span> <span class="st">"bua"</span>), <span class="fu">list</span>(<span class="fu">plot_spacer</span>())</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>  <span class="at">ncol =</span> <span class="dv">8</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">caption =</span> caz_basemap_credit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="lsoa_prescription_trends_files/figure-html/lsoa-classes-maps-1.png" class="img-fluid figure-img" width="1536"></p>
+<p><img src="lsoa_prescription_trends_files/figure-html/lsoa-classes-maps-1.png" class="img-fluid figure-img" width="2400"></p>
 </figure>
 </div>
 </div>
@@ -1150,6 +1164,70 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+<section id="registered-patients-by-distance-to-the-caz" class="level3">
+<h3 class="anchored" data-anchor-id="registered-patients-by-distance-to-the-caz">Registered patients by distance to the CAZ</h3>
+<p>Cumulative number of registered patients living in the LSOAs around each CAZ (latest quarter, all practices), ordered by the distance from each LSOA’s population weighted centroid to the CAZ boundary. The left panel uses the distance relative to the CAZ equivalent radius r (the dashed line marks the 2r treatment cutoff); the right panel the distance in km (the points mark each CAZ’s 2r cutoff). Curves end at 10 km.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>lsoa_residents <span class="ot">&lt;-</span> <span class="fu">read_patients_lsoa</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">from =</span> <span class="fu">format</span>(latest_quarter, <span class="st">"%Y-%m"</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">to =</span> <span class="fu">format</span>(latest_quarter, <span class="st">"%Y-%m"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">patients =</span> <span class="fu">sum</span>(patients), <span class="at">.by =</span> <span class="fu">c</span>(lsoa_code, lsoa_version))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>radii <span class="ot">&lt;-</span> geoms<span class="sc">$</span>caz <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">CAZ_name =</span> name, radius_eq_km, <span class="at">treatment_km =</span> factor_rad <span class="sc">*</span> radius_eq_km)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>cum_lsoa <span class="ot">&lt;-</span> classes <span class="sc">|&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(test <span class="sc">==</span> <span class="st">"2r"</span>, <span class="sc">!</span><span class="fu">is.na</span>(CAZ_name), dist_km <span class="sc">&lt;=</span> exclusion_km) <span class="sc">|&gt;</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(lsoa_residents, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"lsoa_code"</span>, <span class="st">"lsoa_version"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(radii, <span class="at">by =</span> <span class="st">"CAZ_name"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dist_rel =</span> dist_km <span class="sc">/</span> radius_eq_km, <span class="at">CAZ =</span> <span class="fu">caz_label</span>(CAZ_name))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>cum_by <span class="ot">&lt;-</span> <span class="cf">function</span>(d, var) {</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  d <span class="sc">|&gt;</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>({{ var }}) <span class="sc">|&gt;</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">cum_patients =</span> <span class="fu">cumsum</span>(patients), <span class="at">.by =</span> CAZ)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>rel_plot <span class="ot">&lt;-</span> <span class="fu">cum_by</span>(cum_lsoa, dist_rel) <span class="sc">|&gt;</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(dist_rel, cum_patients <span class="sc">/</span> <span class="fl">1e3</span>, <span class="at">colour =</span> CAZ)) <span class="sc">+</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> factor_rad, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>)) <span class="sc">+</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance to CAZ boundary (in units of r)"</span>, <span class="at">y =</span> <span class="st">"Registered patients (thousands, cumulative)"</span>)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>km_data <span class="ot">&lt;-</span> <span class="fu">cum_by</span>(cum_lsoa, dist_km)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>km_points <span class="ot">&lt;-</span> km_data <span class="sc">|&gt;</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dist_km <span class="sc">&lt;=</span> treatment_km) <span class="sc">|&gt;</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(dist_km, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">by =</span> CAZ, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>km_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(km_data, <span class="fu">aes</span>(dist_km, cum_patients <span class="sc">/</span> <span class="fl">1e3</span>, <span class="at">colour =</span> CAZ)) <span class="sc">+</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> km_points, <span class="fu">aes</span>(<span class="at">x =</span> treatment_km), <span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span>exclusion_km) <span class="sc">+</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Distance to CAZ boundary (km)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>(rel_plot <span class="sc">|</span> km_plot) <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">"collect"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-lsoa-cumulative" class="quarto-float quarto-figure quarto-figure-center anchored" width="1152">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lsoa-cumulative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="lsoa_prescription_trends_files/figure-html/fig-lsoa-cumulative-1.png" id="fig-lsoa-cumulative" class="img-fluid figure-img" width="1152">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-lsoa-cumulative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="prescribing-by-area" class="level2">
 <h2 class="anchored" data-anchor-id="prescribing-by-area">Prescribing by area</h2>
@@ -1157,7 +1235,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>area_series <span class="ot">&lt;-</span> <span class="fu">lsoa_area_series</span>(<span class="at">refresh =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>area_series <span class="ot">&lt;-</span> <span class="fu">lsoa_area_series</span>(<span class="at">refresh =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="check-allocated-prescribing" class="level3">
@@ -1166,25 +1244,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>saba_total <span class="ot">&lt;-</span> <span class="fu">read_epd_saba</span>() <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">saba_total =</span> <span class="fu">sum</span>(saba), <span class="at">.by =</span> date)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>area_series <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(measure <span class="sc">==</span> <span class="st">"saba"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">allocated =</span> <span class="fu">sum</span>(value), <span class="at">.by =</span> <span class="fu">c</span>(test, date)) <span class="sc">|&gt;</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(saba_total, <span class="at">by =</span> <span class="st">"date"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share =</span> allocated <span class="sc">/</span> saba_total) <span class="sc">|&gt;</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">n</span>(),</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_share =</span> <span class="fu">min</span>(share),</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_share =</span> <span class="fu">mean</span>(share),</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_share =</span> <span class="fu">max</span>(share),</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> test</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Share of national SABA prescribing allocated to the areas of each test"</span></span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>saba_total <span class="ot">&lt;-</span> <span class="fu">read_epd_saba</span>() <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">saba_total =</span> <span class="fu">sum</span>(saba), <span class="at">.by =</span> date)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>area_series <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(measure <span class="sc">==</span> <span class="st">"saba"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">allocated =</span> <span class="fu">sum</span>(value), <span class="at">.by =</span> <span class="fu">c</span>(test, date)) <span class="sc">|&gt;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(saba_total, <span class="at">by =</span> <span class="st">"date"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">share =</span> allocated <span class="sc">/</span> saba_total) <span class="sc">|&gt;</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">months =</span> <span class="fu">n</span>(),</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_share =</span> <span class="fu">min</span>(share),</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_share =</span> <span class="fu">mean</span>(share),</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_share =</span> <span class="fu">max</span>(share),</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> test</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Share of national SABA prescribing allocated to the areas of each test"</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">

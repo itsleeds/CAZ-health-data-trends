@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Allocating a practice’s prescriptions to LSOAs: an example – CAZ Health Indicators Trends</title>
+<title>Allocating prescriptions to LSOAs: examples – CAZ Health Indicators Trends</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,13 +81,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07583968deaa63a73bf322f9c4acb1a2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d95a18fb6038b20921536cc61c6afee1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -114,234 +114,266 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">CAZ Health Indicators Trends</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../qmds_ghpages/index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_definition.html">
+ <span class="dropdown-text">Clean Air Zones</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/practice_data.html">
+ <span class="dropdown-text">GP Practices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/prescription_data.html">
+ <span class="dropdown-text">Prescriptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/fingertips_data.html">
+ <span class="dropdown-text">Health indicators</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/rural_urban_class.html">
+ <span class="dropdown-text">Urban / Rural classification data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practice-based-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Practice-based analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-practice-based-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_practice_age_analysis.html">
+ <span class="dropdown-text">Practice characteristics by CAZ boundaries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/CAZ_prescription_trends.html">
+ <span class="dropdown-text">Trends by practice location</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/Corr_analysis.html">
+ <span class="dropdown-text">Correlation analysis</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">CAZ results</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/BANES_results.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Birmingham_results.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bradford_results.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bristol_results.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_results.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Portsmouth_results.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Sheffield_results.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DiD analysis</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/BANES_DiD_analysis.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Birmingham_DiD_analysis.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bradford_DiD_analysis.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Bristol_DiD_analysis.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Portsmouth_DiD_analysis.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results/Sheffield_DiD_analysis.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lsoa-based-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">LSOA-based analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lsoa-based-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/lsoa_prescription_trends.html">
+ <span class="dropdown-text">Prescribing by LSOA area</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/lsoa_allocation_example.html">
+ <span class="dropdown-text">Examples: allocating prescriptions to LSOAs</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">CAZ results</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/BANES_results_lsoa.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Birmingham_results_lsoa.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bradford_results_lsoa.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bristol_results_lsoa.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_results_lsoa.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Portsmouth_results_lsoa.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Sheffield_results_lsoa.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DiD analysis</li>
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.html">
+ <span class="dropdown-text">Bath and North East Somerset</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Birmingham_DiD_lsoa.html">
+ <span class="dropdown-text">Birmingham</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bradford_DiD_lsoa.html">
+ <span class="dropdown-text">Bradford</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Bristol_DiD_lsoa.html">
+ <span class="dropdown-text">Bristol</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_DiD_lsoa.html">
+ <span class="dropdown-text">Newcastle upon Tyne</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Portsmouth_DiD_lsoa.html">
+ <span class="dropdown-text">Portsmouth</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/03_results_lsoa/Sheffield_DiD_lsoa.html">
+ <span class="dropdown-text">Sheffield</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-district-level-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">District-level analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-district-level-analysis">    
+        <li>
+    <a class="dropdown-item" href="../qmds_ghpages/fingertips_trends.html">
+ <span class="dropdown-text">Fingertips health trends</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../qmds_ghpages/about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_prescription_trends.html">LSOA-based analysis</a></li><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_allocation_example.html">Example: allocating a practice’s prescriptions</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_allocation_example.html">Examples: allocating prescriptions to LSOAs</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">CAZ Health Indicators Trends</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Home</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/CAZ_definition.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Clean Air Zones</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/practice_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">GP Practices</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/prescription_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Prescriptions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/fingertips_data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Health indicators</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/rural_urban_class.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Urban / Rural classification data</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Practice-based analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/CAZ_practice_age_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Practice characteristics by CAZ boundaries</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/CAZ_prescription_trends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Trends by practice location</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/Corr_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Correlation analysis</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-3-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/BANES_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bath and North East Somerset</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Birmingham_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Birmingham</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bradford_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bradford</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bristol_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bristol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Newcastle upon Tyne</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Portsmouth_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Portsmouth</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Sheffield_results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sheffield</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/BANES_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bath and North East Somerset</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Birmingham_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Birmingham</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bradford_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bradford</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Bristol_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bristol</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Newcastle upon Tyne</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Portsmouth_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Portsmouth</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/03_results/Sheffield_DiD_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Sheffield</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">LSOA-based analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/lsoa_prescription_trends.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Prescribing by LSOA area</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/lsoa_allocation_example.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Example: allocating a practice’s prescriptions</span></a>
+ <span class="menu-text">Examples: allocating prescriptions to LSOAs</span></a>
   </div>
 </li>
-          <li class="sidebar-item sidebar-item-section">
+        <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">CAZ results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/03_results_lsoa/BANES_results_lsoa.html" class="sidebar-item-text sidebar-link">
@@ -386,12 +418,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-          <li class="sidebar-item sidebar-item-section">
+        <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">DiD analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.html" class="sidebar-item-text sidebar-link">
@@ -436,28 +468,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-8-label">District-level analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/fingertips_trends.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Fingertips health trends</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../qmds_ghpages/about.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">About</span></a>
-  </div>
-</li>
     </ul>
     </div>
 </nav>
@@ -473,15 +483,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#the-practices-shares-by-area" id="toc-the-practices-shares-by-area" class="nav-link" data-scroll-target="#the-practices-shares-by-area">2. The practice’s shares by area</a></li>
   <li><a href="#allocating-one-months-prescribing" id="toc-allocating-one-months-prescribing" class="nav-link" data-scroll-target="#allocating-one-months-prescribing">3. Allocating one month’s prescribing</a></li>
   <li><a href="#the-practices-allocated-prescribing-over-time" id="toc-the-practices-allocated-prescribing-over-time" class="nav-link" data-scroll-target="#the-practices-allocated-prescribing-over-time">4. The practice’s allocated prescribing over time</a></li>
+  <li><a href="#one-lsoa-prescriptions-from-many-practices" id="toc-one-lsoa-prescriptions-from-many-practices" class="nav-link" data-scroll-target="#one-lsoa-prescriptions-from-many-practices">5. One LSOA: prescriptions from many practices</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_prescription_trends.html">LSOA-based analysis</a></li><li class="breadcrumb-item"><a href="../qmds_ghpages/lsoa_allocation_example.html">Example: allocating a practice’s prescriptions</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Allocating a practice’s prescriptions to LSOAs: an example</h1>
+<h1 class="title">Allocating prescriptions to LSOAs: examples</h1>
 </div>
 
 
@@ -500,7 +511,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The LSOA-based analysis (see <a href="../qmds_ghpages/lsoa_prescription_trends.html">LSOA-based prescribing by CAZ area</a>) does not assign a practice’s prescribing to the practice’s location, but spreads it over the areas where its patients live. This page follows one practice, <strong>The Ridge Medical Pract.</strong> (B83055), located within the <strong>Bradford</strong> CAZ, through the steps of the method for January 2024 (using the LSOA distribution of January 2024).</p>
+<p>The LSOA-based analysis (see <a href="../qmds_ghpages/lsoa_prescription_trends.html">LSOA-based prescribing by CAZ area</a>) does not assign a practice’s prescribing to the practice’s location, but spreads it over the areas where its patients live. This page shows the method from both sides, for January 2024 (using the LSOA distribution of January 2024):</p>
+<ul>
+<li><strong>Sections 1 to 4</strong> follow one practice, <strong>The Ridge Medical Pract.</strong> (B83055), located within the <strong>Bradford</strong> CAZ: where its patients live and how its prescribing is split over the areas.</li>
+<li><strong>Section 5</strong> takes the opposite view: one LSOA within the CAZ, and the prescribing it receives from all the practices where its residents are registered.</li>
+</ul>
 </section>
 <section id="where-the-practices-patients-live" class="level2">
 <h2 class="anchored" data-anchor-id="where-the-practices-patients-live">1. Where the practice’s patients live</h2>
@@ -541,8 +556,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">location_class =</span> <span class="fu">factor</span>(<span class="fu">coalesce</span>(location_class, <span class="st">"Other"</span>), <span class="at">levels =</span> <span class="fu">names</span>(class_cols))) <span class="sc">|&gt;</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_as_sf</span>(<span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="dv">27700</span>)</span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  outline <span class="ot">&lt;-</span> <span class="cf">if</span> (t <span class="sc">==</span> <span class="st">"2r"</span>) <span class="fu">st_geometry</span>(treat_2r) <span class="cf">else</span> caz1<span class="sc">$</span>treatment_bua</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> outline, <span class="at">fill =</span> <span class="st">"grey96"</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">caz_panel_base</span>(params<span class="sc">$</span>caz, <span class="at">buffers =</span> buffers, <span class="at">margin =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> outline, <span class="at">fill =</span> <span class="st">"grey40"</span>, <span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> caz1, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">colour =</span> <span class="st">"#08306b"</span>, <span class="at">linewidth =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> pts <span class="sc">|&gt;</span> <span class="fu">arrange</span>(patients), <span class="fu">aes</span>(<span class="at">size =</span> patients, <span class="at">colour =</span> location_class), <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_sf</span>(<span class="at">data =</span> practice_info, <span class="at">shape =</span> <span class="dv">23</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">fill =</span> <span class="st">"yellow"</span>, <span class="at">colour =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
@@ -554,13 +569,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">caz_panel_view</span>(params<span class="sc">$</span>caz, <span class="at">buffers =</span> buffers, <span class="at">margin =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="cf">if</span> (t <span class="sc">==</span> <span class="st">"2r"</span>) <span class="st">"2r test"</span> <span class="cf">else</span> <span class="st">"Built-up area test"</span>)</span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>(<span class="fu">plot_test</span>(<span class="st">"2r"</span>) <span class="sc">|</span> <span class="fu">plot_test</span>(<span class="st">"bua"</span>)) <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">"collect"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>(<span class="fu">plot_test</span>(<span class="st">"2r"</span>) <span class="sc">|</span> <span class="fu">plot_test</span>(<span class="st">"bua"</span>)) <span class="sc">+</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">"collect"</span>) <span class="sc">+</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">caption =</span> caz_basemap_credit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-practice-lsoas" class="quarto-float quarto-figure quarto-figure-center anchored" width="1152">
+<div id="fig-practice-lsoas" class="quarto-float quarto-figure quarto-figure-center anchored" width="1800">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-practice-lsoas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="lsoa_allocation_example_files/figure-html/fig-practice-lsoas-1.png" id="fig-practice-lsoas" class="img-fluid figure-img" width="1152">
+<img src="lsoa_allocation_example_files/figure-html/fig-practice-lsoas-1.png" id="fig-practice-lsoas" class="img-fluid figure-img" width="1800">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-practice-lsoas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1
@@ -801,6 +818,302 @@ Figure&nbsp;2
 </div>
 </div>
 </div>
+</section>
+<section id="one-lsoa-prescriptions-from-many-practices" class="level2">
+<h2 class="anchored" data-anchor-id="one-lsoa-prescriptions-from-many-practices">5. One LSOA: prescriptions from many practices</h2>
+<p>An LSOA receives prescribing from every practice where its residents are registered, not only from the nearest practice. Here we take one LSOA within the <strong>Bradford</strong> CAZ and look at all the practices contributing to it in January 2024.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All practices' patients by LSOA in the quarter used for this month</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>lsoa_month <span class="ot">&lt;-</span> <span class="fu">read_patients_lsoa</span>(<span class="at">months =</span> month, <span class="at">with_centroids =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>practice_totals <span class="ot">&lt;-</span> lsoa_month <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">practice_patients =</span> <span class="fu">sum</span>(patients), <span class="at">.by =</span> code)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># LSOA: the one given, or the LSOA within the CAZ (2r test classes) with the</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># most registered patients in the quarter</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>lsoa_code_sel <span class="ot">&lt;-</span> params<span class="sc">$</span>lsoa</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(lsoa_code_sel)) {</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  within_caz <span class="ot">&lt;-</span> <span class="fu">lsoa_classes</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(test <span class="sc">==</span> <span class="st">"2r"</span>, CAZ_name <span class="sc">==</span> params<span class="sc">$</span>caz, location_class <span class="sc">==</span> <span class="st">"within CAZ"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(lsoa_code, lsoa_version)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  lsoa_code_sel <span class="ot">&lt;-</span> lsoa_month <span class="sc">|&gt;</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">semi_join</span>(within_caz, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"lsoa_code"</span>, <span class="st">"lsoa_version"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">patients =</span> <span class="fu">sum</span>(patients), <span class="at">.by =</span> lsoa_code) <span class="sc">|&gt;</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice_max</span>(patients, <span class="at">n =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(lsoa_code)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>saba_month <span class="ot">&lt;-</span> <span class="fu">read_epd_saba</span>(<span class="at">from =</span> <span class="fu">format</span>(month, <span class="st">"%Y-%m"</span>), <span class="at">to =</span> <span class="fu">format</span>(month, <span class="st">"%Y-%m"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">code =</span> org_id, saba, ics)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>gp <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="fu">file.path</span>(<span class="fu">here</span>(), <span class="st">"data_raw"</span>, <span class="st">"gp_locations.gpkg"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(code, <span class="at">practice_name =</span> name)</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>lsoa_point <span class="ot">&lt;-</span> lsoa_month <span class="sc">|&gt;</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(lsoa_code <span class="sc">==</span> lsoa_code_sel) <span class="sc">|&gt;</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(lsoa_code, lsoa_version, x, y) <span class="sc">|&gt;</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>(<span class="at">coords =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="dv">27700</span>)</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Each contributing practice: patients living in the LSOA, their share of</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="co"># the practice's patients, and the prescribing allocated to the LSOA</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>contributions <span class="ot">&lt;-</span> lsoa_month <span class="sc">|&gt;</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(lsoa_code <span class="sc">==</span> lsoa_code_sel) <span class="sc">|&gt;</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(code, patients) <span class="sc">|&gt;</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(practice_totals, <span class="at">by =</span> <span class="st">"code"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(saba_month, <span class="at">by =</span> <span class="st">"code"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(<span class="fu">c</span>(saba, ics), \(v) <span class="fu">coalesce</span>(v, <span class="dv">0</span>)),</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">share =</span> patients <span class="sc">/</span> practice_patients,</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">saba_allocated =</span> saba <span class="sc">*</span> share,</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">ics_allocated =</span> ics <span class="sc">*</span> share</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(gp, <span class="at">by =</span> <span class="st">"code"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">distance_km =</span> <span class="fu">as.numeric</span>(<span class="fu">st_distance</span>(geom, lsoa_point)) <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(patients))</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>lsoa_total <span class="ot">&lt;-</span> contributions <span class="sc">|&gt;</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">practices =</span> <span class="fu">n</span>(),</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">patients =</span> <span class="fu">sum</span>(patients),</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">saba =</span> <span class="fu">sum</span>(saba_allocated),</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">ics =</span> <span class="fu">sum</span>(ics_allocated)</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>top_share <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">st_drop_geometry</span>(contributions), <span class="fu">sum</span>(<span class="fu">head</span>(patients, <span class="dv">1</span>)) <span class="sc">/</span> <span class="fu">sum</span>(patients))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>LSOA <strong>E01010834</strong> has 7,015 residents registered at <strong>53 practices</strong>. The practice with most of them accounts for 66% of the LSOA’s registered residents; the rest are spread over the other practices.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>near <span class="ot">&lt;-</span> contributions <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">st_is_empty</span>(geom), distance_km <span class="sc">&lt;=</span> <span class="dv">10</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="fu">do.call</span>(c, <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(near)), \(i) {</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_cast</span>(<span class="fu">st_union</span>(<span class="fu">st_geometry</span>(near)[i], <span class="fu">st_geometry</span>(lsoa_point)), <span class="st">"LINESTRING"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">caz_panel_base</span>(params<span class="sc">$</span>caz, <span class="at">buffers =</span> buffers, <span class="at">extent =</span> <span class="fu">st_buffer</span>(lsoa_point, <span class="dv">6000</span>), <span class="at">margin =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> caz1, <span class="at">fill =</span> <span class="st">"#08519c"</span>, <span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">colour =</span> <span class="st">"#08306b"</span>, <span class="at">linewidth =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> <span class="fu">st_sf</span>(<span class="at">patients =</span> near<span class="sc">$</span>patients, <span class="at">geom =</span> links), <span class="fu">aes</span>(<span class="at">linewidth =</span> patients), <span class="at">colour =</span> <span class="st">"#3182bd"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> near, <span class="fu">aes</span>(<span class="at">size =</span> patients), <span class="at">colour =</span> <span class="st">"#08519c"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> lsoa_point, <span class="at">shape =</span> <span class="dv">23</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">fill =</span> <span class="st">"yellow"</span>, <span class="at">colour =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_area</span>(<span class="at">max_size =</span> <span class="dv">8</span>, <span class="at">name =</span> <span class="st">"Residents of the LSOA</span><span class="sc">\n</span><span class="st">registered at the practice"</span>) <span class="sc">+</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linewidth</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="dv">2</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">caz_panel_view</span>(params<span class="sc">$</span>caz, <span class="at">buffers =</span> buffers, <span class="at">extent =</span> <span class="fu">st_buffer</span>(lsoa_point, <span class="dv">6000</span>), <span class="at">margin =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="fu">paste</span>(<span class="st">"Practices with patients living in LSOA"</span>, lsoa_code_sel),</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">paste0</span>(</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>      <span class="fu">nrow</span>(near), <span class="st">" practices within 10 km shown ("</span>, lsoa_total<span class="sc">$</span>practices,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">" in total); yellow diamond = LSOA population weighted centroid"</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> caz_basemap_credit</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-lsoa-practices" class="quarto-float quarto-figure quarto-figure-center anchored" width="1350">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lsoa-practices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="lsoa_allocation_example_files/figure-html/fig-lsoa-practices-1.png" id="fig-lsoa-practices" class="img-fluid figure-img" width="1350">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-lsoa-practices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The prescribing each practice allocates to the LSOA is its own prescribing times the share of its patients living there. Summed over all the practices, it gives the LSOA’s prescribing, which is divided by the LSOA’s registered residents to give its rate:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>shown <span class="ot">&lt;-</span> <span class="dv">12</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>contributions <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">row_number</span>(), <span class="at">practice =</span> <span class="fu">if_else</span>(rank <span class="sc">&lt;=</span> shown, <span class="fu">paste0</span>(<span class="fu">str_to_title</span>(practice_name), <span class="st">" ("</span>, code, <span class="st">")"</span>), <span class="st">"Other practices"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">distance_km =</span> <span class="cf">if</span> (<span class="fu">n</span>() <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">first</span>(distance_km) <span class="cf">else</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">patients =</span> <span class="fu">sum</span>(patients),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">practice_patients =</span> <span class="cf">if</span> (<span class="fu">n</span>() <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">first</span>(practice_patients) <span class="cf">else</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">share =</span> <span class="cf">if</span> (<span class="fu">n</span>() <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">first</span>(share) <span class="cf">else</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">saba =</span> <span class="cf">if</span> (<span class="fu">n</span>() <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">first</span>(saba) <span class="cf">else</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">saba_allocated =</span> <span class="fu">sum</span>(saba_allocated),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> practice</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(<span class="fu">tibble</span>(</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">practice =</span> <span class="st">"**LSOA total**"</span>,</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">patients =</span> lsoa_total<span class="sc">$</span>patients,</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">saba_allocated =</span> lsoa_total<span class="sc">$</span>saba</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Practice"</span>, <span class="st">"Distance (km)"</span>, <span class="st">"Residents of the LSOA registered"</span>,</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Practice's registered patients"</span>, <span class="st">"Share"</span>, <span class="st">"Practice's SABA inhalers"</span>,</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>      <span class="st">"SABA allocated to the LSOA"</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="fu">paste0</span>(</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Contributions to LSOA "</span>, lsoa_code_sel, <span class="st">", "</span>, <span class="fu">format</span>(month, <span class="st">"%B %Y"</span>),</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>      <span class="st">" ("</span>, lsoa_total<span class="sc">$</span>practices <span class="sc">-</span> <span class="fu">min</span>(shown, lsoa_total<span class="sc">$</span>practices),</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>      <span class="st">" smaller contributors grouped as 'Other practices')"</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Contributions to LSOA E01010834, January 2024 (41 smaller contributors grouped as ‘Other practices’)</caption>
+<colgroup>
+<col style="width: 23%">
+<col style="width: 7%">
+<col style="width: 18%">
+<col style="width: 17%">
+<col style="width: 3%">
+<col style="width: 14%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Practice</th>
+<th style="text-align: right;">Distance (km)</th>
+<th style="text-align: right;">Residents of the LSOA registered</th>
+<th style="text-align: right;">Practice’s registered patients</th>
+<th style="text-align: right;">Share</th>
+<th style="text-align: right;">Practice’s SABA inhalers</th>
+<th style="text-align: right;">SABA allocated to the LSOA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bradford Student Health Service (B83051)</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">4,617</td>
+<td style="text-align: right;">11,529</td>
+<td style="text-align: right;">0.4005</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">17.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Horton Park Medical Practice (B83035)</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">10,822</td>
+<td style="text-align: right;">0.0413</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">18.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dr A Azam &amp; Partners (B83621)</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">4,399</td>
+<td style="text-align: right;">0.0887</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">17.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bevan Community Benefit Society (B83657)</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">5,847</td>
+<td style="text-align: right;">0.0646</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">9.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parklands Medical Practice (B83010)</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">9,995</td>
+<td style="text-align: right;">0.0238</td>
+<td style="text-align: right;">491</td>
+<td style="text-align: right;">11.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The Ridge Medical Pract. (B83055)</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">32,130</td>
+<td style="text-align: right;">0.0052</td>
+<td style="text-align: right;">1,412</td>
+<td style="text-align: right;">7.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bilton Medical Centre (B83660)</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">6,124</td>
+<td style="text-align: right;">0.0271</td>
+<td style="text-align: right;">270</td>
+<td style="text-align: right;">7.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Grange Medical Centre (B83034)</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">7,084</td>
+<td style="text-align: right;">0.0184</td>
+<td style="text-align: right;">414</td>
+<td style="text-align: right;">7.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Park Grange Medical Centre (B83659)</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">3,689</td>
+<td style="text-align: right;">0.0217</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">6.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Clarendon Medical Centre (B83628)</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">9,671</td>
+<td style="text-align: right;">0.0081</td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">2.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dr I M Raja &amp; Partner (B83025)</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">4,469</td>
+<td style="text-align: right;">0.0128</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">1.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kensington Partnership (B83052)</td>
+<td style="text-align: right;">1.9</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">24,727</td>
+<td style="text-align: right;">0.0023</td>
+<td style="text-align: right;">808</td>
+<td style="text-align: right;">1.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other practices</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">211</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>LSOA total</strong></td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7,015</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">117.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>In January 2024, the LSOA receives 117.6 SABA and 121.9 ICS inhalers, i.e.&nbsp;16.8 SABA inhalers per 1,000 registered residents. In the area series, the same sum is done over all the LSOAs of each area class, so every practice contributes to each area in proportion to its patients living there.</p>
 
 
 </section>

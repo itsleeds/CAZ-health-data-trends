@@ -1,5 +1,6 @@
-
-# Clean Air Zones (CAZ)
+---
+title: "Clean Air Zones (CAZ)"
+---
 
 ## Overview
 
@@ -167,6 +168,7 @@ A quick visualisation
 
 ```{r}
 #| label: map-buffers
+#| fig-dpi: 150  # map: higher resolution than the default
 #| fig-width: 14
 #| fig-height: 7.5
 
@@ -177,8 +179,11 @@ buffers_map <- caz_buffers |>
   mutate(buffer_type = factor(buffer_type, levels = c("CAZ", "Treatment", "Exclusion")))
 
 caz_panels(function(nm) {
-  ggplot(buffers_map |> filter(name == nm) |> arrange(desc(buffer_type))) +
-    geom_sf(aes(fill = buffer_type), colour = "grey40", linewidth = 0.2) +
+  caz_panel_base(nm, buffers = caz_buffers) +
+    geom_sf(
+      data = buffers_map |> filter(name == nm) |> arrange(desc(buffer_type)),
+      aes(fill = buffer_type), colour = "grey30", linewidth = 0.3, alpha = 0.3
+    ) +
     scale_fill_manual(
       values = c("CAZ" = "#08519c", "Treatment" = "#6baed6", "Exclusion" = "#deebf7"),
       drop = FALSE, name = "Area"

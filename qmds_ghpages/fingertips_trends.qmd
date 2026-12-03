@@ -130,6 +130,7 @@ We map each CAZ (blue) within the district(s) it belongs to (grey). This helps c
 ```{r}
 #| fig-width: 14
 #| fig-height: 7.5
+#| fig-dpi: 150  # map: higher resolution than the default
 
 source(file.path(here(), "caz_maps.R"))
 source(file.path(here(), "caz_labels.R"))
@@ -139,9 +140,9 @@ districts_map <- CAZ_la_boundaries |> st_transform(27700)
 caz_panels(function(nm) {
   c1 <- caz_map |> filter(name == nm)
   d1 <- districts_map[c1, ]
-  ggplot() +
-    geom_sf(data = d1, fill = "grey85", colour = "grey50", linewidth = 0.3) +
-    geom_sf(data = c1, fill = "#2171b5", colour = NA, alpha = 0.8) +
+  caz_panel_base(nm, extent = d1, margin = 500) +
+    geom_sf(data = d1, fill = "grey40", alpha = 0.15, colour = "grey30", linewidth = 0.4) +
+    geom_sf(data = c1, fill = "#2171b5", colour = "#08306b", alpha = 0.5, linewidth = 0.4) +
     caz_panel_view(nm, extent = d1, margin = 500) +
     labs(title = caz_label(nm), subtitle = paste(d1$LAD25NM, collapse = ", "))
 }, names = caz_map$name)

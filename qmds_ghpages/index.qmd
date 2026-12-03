@@ -1,5 +1,5 @@
 ---
-title: "CAZ-health-data-trends"
+title: "CAZ Health Indicators Trends"
 ---
 
 ## Introduction

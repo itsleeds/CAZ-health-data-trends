@@ -92,6 +92,7 @@ of them live in an LSOA with a centroid.
 
 ```{r}
 #| label: fig-practice-lsoas
+#| fig-dpi: 150  # map: higher resolution than the default
 #| fig-width: 12
 #| fig-height: 6
 
@@ -112,8 +113,8 @@ plot_test <- function(t) {
     mutate(location_class = factor(coalesce(location_class, "Other"), levels = names(class_cols))) |>
     st_as_sf(coords = c("x", "y"), crs = 27700)
   outline <- if (t == "2r") st_geometry(treat_2r) else caz1$treatment_bua
-  ggplot() +
-    geom_sf(data = outline, fill = "grey96", colour = "black", linewidth = 0.4) +
+  caz_panel_base(params$caz, buffers = buffers, margin = 0) +
+    geom_sf(data = outline, fill = "grey40", alpha = 0.1, colour = "black", linewidth = 0.4) +
     geom_sf(data = caz1, fill = NA, colour = "#08306b", linewidth = 0.7) +
     geom_sf(data = pts |> arrange(patients), aes(size = patients, colour = location_class), alpha = 0.8) +
     geom_sf(data = practice_info, shape = 23, size = 4, fill = "yellow", colour = "black") +
@@ -125,7 +126,9 @@ plot_test <- function(t) {
     caz_panel_view(params$caz, buffers = buffers, margin = 0) +
     labs(title = if (t == "2r") "2r test" else "Built-up area test")
 }
-(plot_test("2r") | plot_test("bua")) + plot_layout(guides = "collect")
+(plot_test("2r") | plot_test("bua")) +
+  plot_layout(guides = "collect") +
+  plot_annotation(caption = caz_basemap_credit)
 ```
 
 The yellow diamond is the practice. Patients living far away (outside the
@@ -311,6 +314,7 @@ registered residents; the rest are spread over the other practices.
 
 ```{r}
 #| label: fig-lsoa-practices
+#| fig-dpi: 150  # map: higher resolution than the default
 #| fig-width: 9
 #| fig-height: 7
 
@@ -319,9 +323,9 @@ links <- do.call(c, lapply(seq_len(nrow(near)), \(i) {
   st_cast(st_union(st_geometry(near)[i], st_geometry(lsoa_point)), "LINESTRING")
 }))
 
-ggplot() +
-  geom_sf(data = caz1, fill = "grey95", colour = "#08306b", linewidth = 0.7) +
-  geom_sf(data = st_sf(patients = near$patients, geom = links), aes(linewidth = patients), colour = "#6baed6", alpha = 0.6) +
+caz_panel_base(params$caz, buffers = buffers, extent = st_buffer(lsoa_point, 6000), margin = 0) +
+  geom_sf(data = caz1, fill = "#08519c", alpha = 0.1, colour = "#08306b", linewidth = 0.7) +
+  geom_sf(data = st_sf(patients = near$patients, geom = links), aes(linewidth = patients), colour = "#3182bd", alpha = 0.6) +
   geom_sf(data = near, aes(size = patients), colour = "#08519c", alpha = 0.8) +
   geom_sf(data = lsoa_point, shape = 23, size = 4, fill = "yellow", colour = "black") +
   scale_size_area(max_size = 8, name = "Residents of the LSOA\nregistered at the practice") +
@@ -332,7 +336,8 @@ ggplot() +
     subtitle = paste0(
       nrow(near), " practices within 10 km shown (", lsoa_total$practices,
       " in total); yellow diamond = LSOA population weighted centroid"
-    )
+    ),
+    caption = caz_basemap_credit
   )
 ```
 

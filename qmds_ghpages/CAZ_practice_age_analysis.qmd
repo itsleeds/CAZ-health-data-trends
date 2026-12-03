@@ -4,7 +4,30 @@ title: "Age groups and size of practice by boundary types"
 
 ## Overview
 
-TBC
+The practice-based analysis compares prescribing in practices close to each
+Clean Air Zone (CAZ) with practices further away and with a control group.
+Prescribing rates depend strongly on who is registered at a practice: older
+populations receive more prescriptions for chronic conditions, and very large
+or very small practices can differ in the services they offer and in how
+their list changes over time. If practices in the different location classes
+differ systematically in these characteristics, part of the differences in
+prescribing trends could reflect the populations rather than the CAZ.
+
+This page describes two characteristics of the practices around each CAZ, by
+location class (within the CAZ, within r, within 2r and in the excluded ring,
+see [Clean Air Zones](CAZ_definition.qmd)):
+
+- **Age of the registered patients**: the mean age of each practice's patients,
+  approximated from the midpoints of 10-year age groups (95 for the
+  open-ended 90+ group), from the monthly NHS England publication of patients
+  registered by age (see [GP Practices](practice_data.qmd)).
+- **Practice size**: the number of registered patients.
+
+For both, we look at their distribution across location classes and at how
+much they change over the study period, relative to each practice's first
+month of data. A stable age profile and list size support the use of
+registered patients as the denominator of the prescribing rates and the
+comparison of practices over time.
 
 ## Setup
 
@@ -86,12 +109,14 @@ patient_num_df <- read_patients() |>
 
 ## EDA
 
-### Age distribution 
-
-A quick exploration of the mean age of patients for different CAZ boundaries
+### Age distribution
 
 Mean age of the registered patients of each practice (December 2024), with
-the CAZ boundary and the treatment buffer:
+the CAZ boundary (dark blue), the treatment buffer (black) and the exclusion
+zone (grey). In most cities the practices within the CAZ serve younger
+populations (students and young workers) than those further out, which shows
+as darker points near the CAZ; Bath is the exception, with older patients in
+its central practices:
 
 ```{r}
 #| label: map-ages
@@ -121,6 +146,9 @@ caz_panels(function(nm) {
 })
 ```
 
+The same mean ages by location class, for each CAZ (each point is a
+practice; box widths are proportional to the number of practices):
+
 ```{r}
 pract_classed |>
   inner_join(
@@ -134,7 +162,12 @@ pract_classed |>
   facet_wrap(CAZ_name ~ ., labeller = as_labeller(caz_label))
 ```
 
-#### Variations in mean_age
+#### Variations in mean age
+
+Change in each practice's mean age, in years, relative to its first month of
+data, over all practices and months (cumulative distribution). Values close
+to zero indicate that the age profile of the practices is stable over the
+study period:
 
 ```{r}
 var_mean_age <- patient_avg_age |>
@@ -157,6 +190,9 @@ ggplot(var_mean_age, aes(mean_age_std)) +
 ```
 
 ### Size distribution
+
+Number of registered patients of each practice (median over the study
+period) by location class, for each CAZ (square-root scale):
 
 ```{r}
 sf_practices_size <- pract_classed |>
@@ -181,6 +217,12 @@ sf_practices_size |>
 ```
 
 ### Variation in size
+
+Relative change in each practice's number of registered patients compared
+with its first month of data, over all practices and months (cumulative
+distribution; 0.1 means 10% more patients). Large changes usually come from
+practice mergers or list transfers, and are one reason for working with
+rates per registered patient:
 
 ```{r}
 var_size_pract <- patient_num_df |>

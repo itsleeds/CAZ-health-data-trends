@@ -1,12 +1,37 @@
 project:
   type: website
   execute-dir: project
+  # Writes the per-CAZ pages of 03_results/ and 03_results_lsoa/ from their
+  # templates (only the pages whose content changes)
+  pre-render: generate_caz_pages.R
+  # Pages are rendered in this order, which follows their data dependencies:
+  # pages read files that earlier pages write to data_raw/ and figures/.
+  # With freeze: auto, a normal render only re-executes pages whose own source
+  # changed; to re-run everything in this order use `Rscript reproduce.R`.
   # The site has no index.qmd at the project root, so Quarto makes the root
-  # URL redirect to the first input file: list the home page first
+  # URL redirect to the first input file: list the home page first.
   render:
     - qmds_ghpages/index.qmd
-    - "*.qmd"
-    - "qmds_ghpages/**/*.qmd"
+    - qmds_ghpages/about.qmd
+    # 1. Data: downloads and processing (data_raw/)
+    - qmds_ghpages/CAZ_definition.qmd       # CAZ boundaries, list and buffers
+    - qmds_ghpages/prescription_data.qmd    # EPD prescribing
+    - qmds_ghpages/practice_data.qmd        # needs: CAZ buffers
+    - qmds_ghpages/rural_urban_class.qmd    # needs: practice locations
+    - qmds_ghpages/fingertips_data.qmd
+    # 2. Analysis
+    - qmds_ghpages/CAZ_practice_age_analysis.qmd
+    - qmds_ghpages/CAZ_prescription_trends.qmd   # writes trends_data.rda, did_data.rda, figures/
+    - qmds_ghpages/Corr_analysis.qmd             # needs: trends_data.rda
+    - qmds_ghpages/lsoa_prescription_trends.qmd  # writes lsoa_analysis/
+    - qmds_ghpages/lsoa_allocation_example.qmd
+    - qmds_ghpages/fingertips_trends.qmd         # writes figures/admissions_*
+    # 3. Per-CAZ pages, generated from the templates (not rendered themselves)
+    - "qmds_ghpages/03_results/*_results.qmd"
+    - "qmds_ghpages/03_results/*_DiD_analysis.qmd"
+    - "qmds_ghpages/03_results_lsoa/*_results_lsoa.qmd"
+    - "qmds_ghpages/03_results_lsoa/*_DiD_lsoa.qmd"
+    - "!qmds_ghpages/**/template_*.qmd"
 
 execute:
   freeze: auto  # re-render only when source changes

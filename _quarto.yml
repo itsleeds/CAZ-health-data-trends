@@ -1,6 +1,12 @@
 project:
   type: website
   execute-dir: project
+  # The site has no index.qmd at the project root, so Quarto makes the root
+  # URL redirect to the first input file: list the home page first
+  render:
+    - qmds_ghpages/index.qmd
+    - "*.qmd"
+    - "qmds_ghpages/**/*.qmd"
 
 execute:
   freeze: auto  # re-render only when source changes
@@ -17,6 +23,7 @@ website:
   sidebar:
     style: "docked"
     search: true
+    collapse-level: 1  # sections open only around the current page
     contents:
       - href: qmds_ghpages/index.qmd
         text: Home
@@ -32,87 +39,90 @@ website:
             text: Health indicators
           - href: qmds_ghpages/rural_urban_class.qmd
             text: Urban / Rural classification data
-      - section: Analysis
+      - section: Practice-based analysis
         contents:
           - href: qmds_ghpages/CAZ_practice_age_analysis.qmd
             text: Practice characteristics by CAZ boundaries
           - href: qmds_ghpages/CAZ_prescription_trends.qmd
             text: Trends by practice location
           - href: qmds_ghpages/Corr_analysis.qmd
-            text: Correlation Analysis
-          - href: qmds_ghpages/fingertips_trends.qmd
-            text: Fingertips health trends
-      - section: CAZ Results
-        contents:
-          - href: qmds_ghpages/03_results/Sheffield_results.qmd
-            text: Sheffield
-          - href: qmds_ghpages/03_results/BANES_results.qmd
-            text: Bath and North East Somerset
-          - href: qmds_ghpages/03_results/Birmingham_results.qmd
-            text: Birmingham
-          - href: qmds_ghpages/03_results/Bristol_results.qmd
-            text: Bristol
-          - href: qmds_ghpages/03_results/Bradford_results.qmd
-            text: Bradford
-          - href: qmds_ghpages/03_results/Portsmouth_results.qmd
-            text: Portsmouth
-          - href: qmds_ghpages/03_results/Newcastle_upon_Tyne_results.qmd
-            text: Newcastle upon Tyne
-      - section: DiD Analysis
-        contents:
-          - href: qmds_ghpages/03_results/Sheffield_DiD_analysis.qmd
-            text: Sheffield
-          - href: qmds_ghpages/03_results/BANES_DiD_analysis.qmd
-            text: Bath and North East Somerset
-          - href: qmds_ghpages/03_results/Birmingham_DiD_analysis.qmd
-            text: Birmingham
-          - href: qmds_ghpages/03_results/Bristol_DiD_analysis.qmd
-            text: Bristol
-          - href: qmds_ghpages/03_results/Bradford_DiD_analysis.qmd
-            text: Bradford
-          - href: qmds_ghpages/03_results/Portsmouth_DiD_analysis.qmd
-            text: Portsmouth
-          - href: qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.qmd
-            text: Newcastle upon Tyne
+            text: Correlation analysis
+          - section: CAZ results
+            contents:
+              - href: qmds_ghpages/03_results/BANES_results.qmd
+                text: Bath and North East Somerset
+              - href: qmds_ghpages/03_results/Birmingham_results.qmd
+                text: Birmingham
+              - href: qmds_ghpages/03_results/Bradford_results.qmd
+                text: Bradford
+              - href: qmds_ghpages/03_results/Bristol_results.qmd
+                text: Bristol
+              - href: qmds_ghpages/03_results/Newcastle_upon_Tyne_results.qmd
+                text: Newcastle upon Tyne
+              - href: qmds_ghpages/03_results/Portsmouth_results.qmd
+                text: Portsmouth
+              - href: qmds_ghpages/03_results/Sheffield_results.qmd
+                text: Sheffield
+          - section: DiD analysis
+            contents:
+              - href: qmds_ghpages/03_results/BANES_DiD_analysis.qmd
+                text: Bath and North East Somerset
+              - href: qmds_ghpages/03_results/Birmingham_DiD_analysis.qmd
+                text: Birmingham
+              - href: qmds_ghpages/03_results/Bradford_DiD_analysis.qmd
+                text: Bradford
+              - href: qmds_ghpages/03_results/Bristol_DiD_analysis.qmd
+                text: Bristol
+              - href: qmds_ghpages/03_results/Newcastle_upon_Tyne_DiD_analysis.qmd
+                text: Newcastle upon Tyne
+              - href: qmds_ghpages/03_results/Portsmouth_DiD_analysis.qmd
+                text: Portsmouth
+              - href: qmds_ghpages/03_results/Sheffield_DiD_analysis.qmd
+                text: Sheffield
       - section: LSOA-based analysis
         contents:
           - href: qmds_ghpages/lsoa_prescription_trends.qmd
             text: Prescribing by LSOA area
           - href: qmds_ghpages/lsoa_allocation_example.qmd
             text: "Example: allocating a practice's prescriptions"
-      - section: CAZ Results (LSOA-based)
+          - section: CAZ results
+            contents:
+              - href: qmds_ghpages/03_results_lsoa/BANES_results_lsoa.qmd
+                text: Bath and North East Somerset
+              - href: qmds_ghpages/03_results_lsoa/Birmingham_results_lsoa.qmd
+                text: Birmingham
+              - href: qmds_ghpages/03_results_lsoa/Bradford_results_lsoa.qmd
+                text: Bradford
+              - href: qmds_ghpages/03_results_lsoa/Bristol_results_lsoa.qmd
+                text: Bristol
+              - href: qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_results_lsoa.qmd
+                text: Newcastle upon Tyne
+              - href: qmds_ghpages/03_results_lsoa/Portsmouth_results_lsoa.qmd
+                text: Portsmouth
+              - href: qmds_ghpages/03_results_lsoa/Sheffield_results_lsoa.qmd
+                text: Sheffield
+          - section: DiD analysis
+            contents:
+              - href: qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.qmd
+                text: Bath and North East Somerset
+              - href: qmds_ghpages/03_results_lsoa/Birmingham_DiD_lsoa.qmd
+                text: Birmingham
+              - href: qmds_ghpages/03_results_lsoa/Bradford_DiD_lsoa.qmd
+                text: Bradford
+              - href: qmds_ghpages/03_results_lsoa/Bristol_DiD_lsoa.qmd
+                text: Bristol
+              - href: qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_DiD_lsoa.qmd
+                text: Newcastle upon Tyne
+              - href: qmds_ghpages/03_results_lsoa/Portsmouth_DiD_lsoa.qmd
+                text: Portsmouth
+              - href: qmds_ghpages/03_results_lsoa/Sheffield_DiD_lsoa.qmd
+                text: Sheffield
+      - section: District-level analysis
         contents:
-          - href: qmds_ghpages/03_results_lsoa/Sheffield_results_lsoa.qmd
-            text: Sheffield
-          - href: qmds_ghpages/03_results_lsoa/BANES_results_lsoa.qmd
-            text: Bath and North East Somerset
-          - href: qmds_ghpages/03_results_lsoa/Birmingham_results_lsoa.qmd
-            text: Birmingham
-          - href: qmds_ghpages/03_results_lsoa/Bristol_results_lsoa.qmd
-            text: Bristol
-          - href: qmds_ghpages/03_results_lsoa/Bradford_results_lsoa.qmd
-            text: Bradford
-          - href: qmds_ghpages/03_results_lsoa/Portsmouth_results_lsoa.qmd
-            text: Portsmouth
-          - href: qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_results_lsoa.qmd
-            text: Newcastle upon Tyne
-      - section: DiD Analysis (LSOA-based)
-        contents:
-          - href: qmds_ghpages/03_results_lsoa/Sheffield_DiD_lsoa.qmd
-            text: Sheffield
-          - href: qmds_ghpages/03_results_lsoa/BANES_DiD_lsoa.qmd
-            text: Bath and North East Somerset
-          - href: qmds_ghpages/03_results_lsoa/Birmingham_DiD_lsoa.qmd
-            text: Birmingham
-          - href: qmds_ghpages/03_results_lsoa/Bristol_DiD_lsoa.qmd
-            text: Bristol
-          - href: qmds_ghpages/03_results_lsoa/Bradford_DiD_lsoa.qmd
-            text: Bradford
-          - href: qmds_ghpages/03_results_lsoa/Portsmouth_DiD_lsoa.qmd
-            text: Portsmouth
-          - href: qmds_ghpages/03_results_lsoa/Newcastle_upon_Tyne_DiD_lsoa.qmd
-            text: Newcastle upon Tyne
-      - qmds_ghpages/about.qmd
+          - href: qmds_ghpages/fingertips_trends.qmd
+            text: Fingertips health trends
+      - href: qmds_ghpages/about.qmd
+        text: About
 
 format:
   html:
@@ -124,6 +134,3 @@ format:
     toc-depth: 4
     code-fold: true
     code-summary: "Show the code"
-
-
-

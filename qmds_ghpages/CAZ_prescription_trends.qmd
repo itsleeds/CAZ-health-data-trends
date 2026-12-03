@@ -157,12 +157,23 @@ CAZ_practices <- pract_classed |>
     treatment = location_class %in% treatment_classes
   )
 
-# Control candidates: practices in major towns and cities outside London (NHS
-# region from the EPD) and beyond the exclusion distance of every CAZ
+# Control candidates: practices in major towns and cities outside London and
+# beyond the exclusion distance of every CAZ. London is excluded both by NHS
+# region (from the EPD, which is the commissioning region) and by location, as
+# some practices inside London are commissioned from other regions
+towns <- st_read(file.path(here(), "data_raw", "towns_boundaries.gpkg"), quiet = TRUE) |>
+  st_make_valid()
+in_london <- lengths(st_intersects(
+  st_transform(all_practices, st_crs(towns)),
+  towns |> filter(TCITY15NM == "London")
+)) > 0
+
 all_other_codes <- all_practices |>
   st_drop_geometry() |>
+  mutate(in_london = in_london) |>
   filter(
     region != "LONDON",
+    !in_london,
     RUC21NM_adj %in%
       c(
         "Urban: within major town or city"
@@ -175,7 +186,10 @@ all_other_codes <- all_practices |>
 
 The control group is formed by the `{r} length(all_other_codes)` practices
 (and other prescribing organisations) located within a major town or city,
-outside London and beyond `{r} exclusion_km` km of every CAZ. They are shown
+outside London and beyond `{r} exclusion_km` km of every CAZ. Practices are
+excluded from London if either their NHS region is London or they are located
+within London's built-up area (`{r} sum(in_london & !all_practices$region %in% "LONDON")`
+practices located in London are commissioned from other regions). They are shown
 below (green) with the major towns and cities (grey) and the CAZs (red):
 
 ```{r}
@@ -188,8 +202,6 @@ source(file.path(here(), "caz_maps.R"))
 
 control_map <- all_practices |>
   filter(code %in% all_other_codes)
-towns <- st_read(file.path(here(), "data_raw", "towns_boundaries.gpkg"), quiet = TRUE) |>
-  st_make_valid()
 caz_points <- read_caz_buffers() |>
   filter(buffer_type == "CAZ") |>
   st_point_on_surface()

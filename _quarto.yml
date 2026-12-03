@@ -84,7 +84,7 @@ website:
           - href: qmds_ghpages/lsoa_prescription_trends.qmd
             text: Prescribing by LSOA area
           - href: qmds_ghpages/lsoa_allocation_example.qmd
-            text: "Example: allocating a practice's prescriptions"
+            text: "Examples: allocating prescriptions to LSOAs"
           - section: CAZ results
             contents:
               - href: qmds_ghpages/03_results_lsoa/BANES_results_lsoa.qmd

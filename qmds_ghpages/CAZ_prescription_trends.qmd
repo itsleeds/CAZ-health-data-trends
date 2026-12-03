@@ -1,5 +1,5 @@
 ---
-title: "CAZ_prescription_trends"
+title: "Prescription trends by practice location"
 ---
 
 ## Overview
@@ -173,12 +173,54 @@ all_other_codes <- all_practices |>
 
 ```
 
-A visualisation of the practices that will be included in the control
+The control group is formed by the `{r} length(all_other_codes)` practices
+(and other prescribing organisations) located within a major town or city,
+outside London and beyond `{r} exclusion_km` km of every CAZ. They are shown
+below (green) with the major towns and cities (grey) and the CAZs (red):
 
 ```{r}
-all_practices |>
-  filter(code %in% all_other_codes) |>
-  qtm(fill = "RUC21NM_adj")
+#| label: fig-control-practices
+#| fig-dpi: 150  # map: higher resolution than the default
+#| fig-width: 9
+#| fig-height: 10
+
+source(file.path(here(), "caz_maps.R"))
+
+control_map <- all_practices |>
+  filter(code %in% all_other_codes)
+towns <- st_read(file.path(here(), "data_raw", "towns_boundaries.gpkg"), quiet = TRUE) |>
+  st_make_valid()
+caz_points <- read_caz_buffers() |>
+  filter(buffer_type == "CAZ") |>
+  st_point_on_surface()
+england_bb <- st_bbox(st_buffer(st_union(st_geometry(control_map), st_geometry(caz_points)), 15000))
+
+ggplot() +
+  basemap_layer(england_bb) +
+  geom_sf(data = towns, fill = "grey40", alpha = 0.2, colour = "grey40", linewidth = 0.15) +
+  geom_sf(data = control_map, colour = "#238b45", size = 0.5, alpha = 0.8) +
+  geom_sf(data = caz_points, shape = 24, size = 3, fill = "#e41a1c", colour = "black") +
+  geom_sf_text(
+    data = caz_points, aes(label = caz_label(name)),
+    size = 3, nudge_x = 12000, hjust = 0, fontface = "bold"
+  ) +
+  scale_bar_layers(england_bb) +
+  coord_sf(xlim = england_bb[c(1, 3)], ylim = england_bb[c(2, 4)], crs = 27700, datum = NA, expand = FALSE) +
+  theme_void() +
+  labs(caption = caz_basemap_credit)
+```
+
+Number of control practices in the major towns and cities contributing most:
+
+```{r}
+#| label: control-practices-by-town
+
+control_map |>
+  st_join(towns |> select(TCITY15NM)) |>
+  st_drop_geometry() |>
+  count(TCITY15NM, sort = TRUE, name = "practices") |>
+  slice_head(n = 15) |>
+  knitr::kable(col.names = c("Major town or city", "Control practices"))
 ```
 
 ### Subsetting SABA data
@@ -610,8 +652,14 @@ lapply(seq_along(plots_SABA_denominator$plots), \(i) {
 
 ### Visualisation of other BNF groups and custom indicators
 
+The same trend plots (items per registered patient, by location class, with
+linear trends from each CAZ's start year and the control group) are produced
+for montelukast, antidepressants, anxiolytics, methylprednisolone, the
+cardiovascular indicators and every main BNF chapter. They are not shown
+here: they are saved in `qmds_ghpages/figures/` and shown in the CAZ results
+pages of each city (Practice-based analysis > CAZ results).
+
 ```{r}
-#| echo: false
 #| message: false
 #| warning: false
 #| output: false

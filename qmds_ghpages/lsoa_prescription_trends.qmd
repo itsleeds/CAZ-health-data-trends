@@ -71,6 +71,7 @@ sapply(pkgs, require, character.only = TRUE)
 
 source(file.path(here(), "lsoa_areas.R"))
 source(file.path(here(), "caz_labels.R"))
+source(file.path(here(), "caz_maps.R"))
 ```
 
 ## LSOA classes
@@ -113,6 +114,7 @@ cat(
 
 ```{r}
 #| label: lsoa-classes-maps
+#| fig-dpi: 150  # map: higher resolution than the default
 #| fig-width: 16
 #| fig-height: 5.5
 #| message: false
@@ -138,19 +140,18 @@ plot_classes <- function(nm, t) {
   pts <- cl_pts |> filter(test == t, CAZ_name == nm | location_class == "Control")
   pts <- pts[st_intersects(pts, st_as_sfc(bb), sparse = FALSE)[, 1], ]
   outline <- if (t == "2r") st_geometry(treat_2r[treat_2r$name == nm, ]) else c1$treatment_bua
-  ggplot() +
+  caz_panel_base(nm, extent = zone) +
     geom_sf(
       data = geoms$towns[st_intersects(geoms$towns, st_as_sfc(bb), sparse = FALSE)[, 1], ],
-      fill = "grey95", colour = "grey75", linewidth = 0.2
+      fill = "grey40", alpha = 0.12, colour = "grey50", linewidth = 0.2
     ) +
-    geom_sf(data = pts, aes(colour = location_class), size = 0.35) +
+    geom_sf(data = pts, aes(colour = location_class), size = 0.45) +
     geom_sf(data = outline, fill = NA, colour = "black", linewidth = 0.4) +
     geom_sf(data = c1, fill = NA, colour = "#08306b", linewidth = 0.6) +
     scale_colour_manual(values = class_cols, name = NULL) +
-    coord_sf(xlim = bb[c(1, 3)], ylim = bb[c(2, 4)], datum = NA) +
+    caz_panel_view(nm, extent = zone) +
     labs(title = paste0(caz_label(nm), " - ", if (t == "2r") "2r" else "built-up area")) +
-    theme_void(base_size = 8) +
-    theme(legend.position = "none", plot.title = element_text(face = "bold"))
+    theme(legend.position = "none", plot.title = element_text(size = 8))
 }
 legend_plot <- ggplot(data.frame(
   cls = factor(names(class_cols), levels = names(class_cols)),
@@ -169,7 +170,8 @@ wrap_plots(
     lapply(caz_names, plot_classes, t = "bua"), list(plot_spacer())
   ),
   ncol = 8
-)
+) +
+  plot_annotation(caption = caz_basemap_credit)
 ```
 
 ## Practice shares
@@ -214,6 +216,66 @@ for (t in lsoa_tests) {
     ) |>
     print()
 }
+```
+
+### Registered patients by distance to the CAZ
+
+Cumulative number of registered patients living in the LSOAs around each
+CAZ (latest quarter, all practices), ordered by the distance from each LSOA's
+population weighted centroid to the CAZ boundary. The left panel uses the
+distance relative to the CAZ equivalent radius r (the dashed line marks the
+`{r} factor_rad`r treatment cutoff); the right panel the distance in km (the
+points mark each CAZ's `{r} factor_rad`r cutoff). Curves end at
+`{r} exclusion_km` km.
+
+```{r}
+#| label: fig-lsoa-cumulative
+#| fig-width: 12
+#| fig-height: 5
+
+lsoa_residents <- read_patients_lsoa(
+  from = format(latest_quarter, "%Y-%m"),
+  to = format(latest_quarter, "%Y-%m")
+) |>
+  summarise(patients = sum(patients), .by = c(lsoa_code, lsoa_version))
+
+radii <- geoms$caz |>
+  st_drop_geometry() |>
+  transmute(CAZ_name = name, radius_eq_km, treatment_km = factor_rad * radius_eq_km)
+
+cum_lsoa <- classes |>
+  filter(test == "2r", !is.na(CAZ_name), dist_km <= exclusion_km) |>
+  inner_join(lsoa_residents, by = c("lsoa_code", "lsoa_version")) |>
+  left_join(radii, by = "CAZ_name") |>
+  mutate(dist_rel = dist_km / radius_eq_km, CAZ = caz_label(CAZ_name))
+
+cum_by <- function(d, var) {
+  d |>
+    arrange({{ var }}) |>
+    mutate(cum_patients = cumsum(patients), .by = CAZ)
+}
+
+rel_plot <- cum_by(cum_lsoa, dist_rel) |>
+  ggplot(aes(dist_rel, cum_patients / 1e3, colour = CAZ)) +
+  geom_step() +
+  geom_vline(xintercept = factor_rad, linetype = "dashed", colour = "red") +
+  scale_x_continuous(breaks = 0:12) +
+  coord_cartesian(xlim = c(0, 8)) +
+  theme_minimal() +
+  labs(x = "Distance to CAZ boundary (in units of r)", y = "Registered patients (thousands, cumulative)")
+
+km_data <- cum_by(cum_lsoa, dist_km)
+km_points <- km_data |>
+  filter(dist_km <= treatment_km) |>
+  slice_max(dist_km, n = 1, by = CAZ, with_ties = FALSE)
+km_plot <- ggplot(km_data, aes(dist_km, cum_patients / 1e3, colour = CAZ)) +
+  geom_step() +
+  geom_point(data = km_points, aes(x = treatment_km), size = 2.5, show.legend = FALSE) +
+  scale_x_continuous(breaks = 0:exclusion_km) +
+  theme_minimal() +
+  labs(x = "Distance to CAZ boundary (km)", y = NULL)
+
+(rel_plot | km_plot) + plot_layout(guides = "collect")
 ```
 
 ## Prescribing by area

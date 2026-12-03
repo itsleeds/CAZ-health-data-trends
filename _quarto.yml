@@ -23,6 +23,8 @@ website:
   # Top navigation with the main sections; each section has its own sidebar
   # (shown only on that section's pages)
   navbar:
+    background: "#1f3b57"  # dark navy, for contrast with the page
+    foreground: "#ffffff"
     search: true
     left:
       - href: qmds_ghpages/index.qmd

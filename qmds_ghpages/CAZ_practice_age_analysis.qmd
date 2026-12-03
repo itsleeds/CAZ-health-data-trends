@@ -113,13 +113,14 @@ patient_num_df <- read_patients() |>
 
 Mean age of the registered patients of each practice (December 2024), with
 the CAZ boundary (dark blue), the treatment buffer (black) and the exclusion
-zone (grey). In most cities the practices within the CAZ serve younger
+zone (grey outline). In most cities the practices within the CAZ serve younger
 populations (students and young workers) than those further out, which shows
 as darker points near the CAZ; Bath is the exception, with older patients in
 its central practices:
 
 ```{r}
 #| label: map-ages
+#| fig-dpi: 150  # map: higher resolution than the default
 #| fig-width: 14
 #| fig-height: 7.5
 
@@ -135,11 +136,11 @@ ages_map <- pract_classed |>
 
 caz_panels(function(nm) {
   b <- caz_buffers |> filter(name == nm)
-  ggplot() +
-    geom_sf(data = b |> filter(buffer_type == "Exclusion"), fill = "grey96", colour = "grey70", linewidth = 0.3) +
+  caz_panel_base(nm, buffers = caz_buffers) +
+    geom_sf(data = b |> filter(buffer_type == "Exclusion"), fill = NA, colour = "grey50", linewidth = 0.3) +
     geom_sf(data = b |> filter(buffer_type == "Treatment"), fill = NA, colour = "black", linewidth = 0.4) +
     geom_sf(data = b |> filter(buffer_type == "CAZ"), fill = NA, colour = "#08306b", linewidth = 0.6) +
-    geom_sf(data = ages_map |> filter(CAZ_name == nm), aes(colour = mean_age), size = 0.9) +
+    geom_sf(data = ages_map |> filter(CAZ_name == nm), aes(colour = mean_age), size = 1.1) +
     scale_colour_viridis_c(limits = range(ages_map$mean_age), name = "Mean age") +
     caz_panel_view(nm, buffers = caz_buffers) +
     labs(title = caz_label(nm))

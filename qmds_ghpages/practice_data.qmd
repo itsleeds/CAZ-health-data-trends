@@ -1,4 +1,6 @@
-# GP Practices
+---
+title: "GP Practices"
+---
 
 ## Overview
 
@@ -186,48 +188,35 @@ blue), the treatment buffer of `{r} factor_rad`r (black) and the
 
 ```{r}
 #| label: map-practices
+#| fig-dpi: 150  # map: higher resolution than the default
 #| fig-width: 14
 #| fig-height: 7.5
 
 # Display labels for CAZ names (e.g. "BANES" shown as "B&NES")
 source(file.path(here(), "caz_labels.R"))
 
-practices_map <- caz_practices |>
-  mutate(location_class = classify_location(dist_rel))
+source(file.path(here(), "caz_maps.R"))
 
-plot_practices <- function(nm) {
+# The location classes of practices near a CAZ (all shown in the legend)
+legend_classes <- setdiff(location_levels, "Control")
+practices_map <- caz_practices |>
+  mutate(location_class = factor(as.character(classify_location(dist_rel)), levels = legend_classes))
+
+caz_panels(function(nm) {
   b <- caz_buffers |> filter(name == nm)
-  zone <- b |> filter(buffer_type == "Exclusion")
-  bb <- st_bbox(st_buffer(zone, 1000))
-  ggplot() +
-    geom_sf(data = zone, fill = "#deebf7", colour = "#6baed6", linewidth = 0.3) +
+  caz_panel_base(nm, buffers = caz_buffers) +
+    geom_sf(data = b |> filter(buffer_type == "Exclusion"), fill = "#6baed6", alpha = 0.12, colour = "#3182bd", linewidth = 0.3) +
     geom_sf(data = b |> filter(buffer_type == "Treatment"), fill = NA, colour = "black", linewidth = 0.4) +
     geom_sf(data = b |> filter(buffer_type == "CAZ"), fill = NA, colour = "#08306b", linewidth = 0.6) +
-    geom_sf(data = practices_map |> filter(CAZ_name == nm), aes(colour = location_class), size = 0.7) +
-    scale_colour_manual(values = location_colours, drop = FALSE, name = NULL) +
-    coord_sf(xlim = bb[c(1, 3)], ylim = bb[c(2, 4)], datum = NA) +
-    labs(title = caz_label(nm)) +
-    theme_void(base_size = 9) +
-    theme(legend.position = "none", plot.title = element_text(face = "bold"))
-}
-
-# Legend: the location classes used for practices near a CAZ
-legend_classes <- setdiff(location_levels, "Control")
-legend_plot <- ggplot(data.frame(
-  cls = factor(legend_classes, levels = legend_classes),
-  x = 1, y = seq_along(legend_classes)
-)) +
-  geom_point(aes(x, y, colour = cls), size = 3) +
-  geom_text(aes(x + 0.3, y, label = cls), hjust = 0, size = 3.2) +
-  scale_colour_manual(values = location_colours, guide = "none") +
-  xlim(0.8, 3) +
-  scale_y_reverse(limits = c(length(legend_classes) + 4, 0)) +
-  theme_void()
-
-patchwork::wrap_plots(
-  c(lapply(unique(caz_buffers$name), plot_practices), list(legend_plot)),
-  ncol = 4
-)
+    geom_sf(
+      data = practices_map |> filter(CAZ_name == nm), aes(colour = location_class), size = 0.9,
+      show.legend = "point"
+    ) +
+    scale_colour_manual(values = location_colours, drop = FALSE, name = "Location class") +
+    guides(colour = guide_legend(override.aes = list(size = 3))) +
+    caz_panel_view(nm, buffers = caz_buffers) +
+    labs(title = caz_label(nm))
+}, names = unique(caz_buffers$name))
 ```
 
 Number of practices in each location class by CAZ:
@@ -367,6 +356,34 @@ near_practices |>
   )
 ```
 
+The same against the absolute distance to the CAZ boundary. The points mark
+each CAZ's treatment cutoff (`{r} factor_rad`r), which ranges from under
+2 km to over 5 km:
+
+```{r}
+#| label: fig-dist-km-cumulative
+
+cum_km <- near_practices |>
+  arrange(dist_km) |>
+  mutate(cum_patients = cumsum(patients), .by = CAZ)
+
+cutoff_points <- radii_lines |>
+  left_join(cum_km, by = "CAZ", relationship = "many-to-many") |>
+  filter(dist_km <= treatment) |>
+  slice_max(dist_km, n = 1, by = CAZ, with_ties = FALSE)
+
+ggplot(cum_km, aes(dist_km, cum_patients / 1e3, colour = CAZ)) +
+  geom_step() +
+  geom_point(data = cutoff_points, aes(x = treatment), size = 2.5, show.legend = FALSE) +
+  scale_x_continuous(breaks = 0:exclusion_km) +
+  theme_minimal() +
+  labs(
+    x = "Distance to CAZ boundary (km)",
+    y = "Registered patients (thousands, cumulative)",
+    colour = "CAZ"
+  )
+```
+
 Size of the treatment group for a range of candidate cutoffs, relative to r
 and in absolute distance. Each cell shows the number of practices and, in
 brackets, the registered patients in thousands.
@@ -493,6 +510,7 @@ open_dataset(patients_lsoa_dir) |>
 
 ```{r}
 #| label: map-practice-size
+#| fig-dpi: 150  # map: higher resolution than the default
 tmap_mode("plot")
 
 

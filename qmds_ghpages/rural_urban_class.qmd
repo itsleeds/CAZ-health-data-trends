@@ -143,6 +143,7 @@ Visualising the results
 
 ```{r}
 #| label: final-class-map
+#| fig-dpi: 150  # map: higher resolution than the default
 tm_shape(oa_boundaries) +
   tm_fill("RUC21NM_adj") +
   tm_shape(towns_boundaries) +
@@ -214,6 +215,7 @@ The results are visualised and saved for use in further health data analysis. Th
 ```{r}
 #| fig-width: 14
 #| fig-height: 7.5
+#| fig-dpi: 150  # map: higher resolution than the default
 
 source(file.path(here(), "caz_maps.R"))
 source(file.path(here(), "caz_labels.R"))
@@ -225,18 +227,21 @@ ruc_map <- pract_CAZclassed |>
 
 caz_panels(function(nm) {
   b <- caz_buffers |> filter(name == nm)
-  ggplot() +
-    geom_sf(data = b |> filter(buffer_type == "Exclusion"), fill = "grey96", colour = "grey70", linewidth = 0.3) +
-    geom_sf(data = towns_boundaries, fill = "grey88", colour = NA) +
+  caz_panel_base(nm, buffers = caz_buffers) +
+    geom_sf(data = towns_boundaries, fill = "grey40", alpha = 0.15, colour = "grey40", linewidth = 0.2) +
+    geom_sf(data = b |> filter(buffer_type == "Exclusion"), fill = NA, colour = "grey30", linewidth = 0.3) +
     geom_sf(data = b |> filter(buffer_type == "CAZ"), fill = NA, colour = "#08306b", linewidth = 0.6) +
     geom_sf(
-      data = ruc_map |> filter(CAZ_name == nm), aes(colour = RUC21NM_adj), size = 0.7,
+      data = ruc_map |> filter(CAZ_name == nm), aes(colour = RUC21NM_adj), size = 1,
       show.legend = "point" # draw every class's key, so that all panels share one legend
     ) +
     scale_colour_brewer(palette = "Set2", name = "Urban/rural class", drop = FALSE) +
+    guides(colour = guide_legend(override.aes = list(size = 4), ncol = 2)) +
     caz_panel_view(nm, buffers = caz_buffers) +
+    theme(legend.text = element_text(size = 11), legend.title = element_text(size = 12, face = "bold")) +
     labs(title = caz_label(nm))
-})
+}) &
+  theme(legend.position = "bottom")
 ```
 
 All other practices

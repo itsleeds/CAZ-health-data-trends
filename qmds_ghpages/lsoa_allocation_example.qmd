@@ -1,8 +1,9 @@
 ---
-title: "Allocating a practice's prescriptions to LSOAs: an example"
+title: "Allocating prescriptions to LSOAs: examples"
 params:
   caz: "Bradford"
   practice: ""  # practice code; empty = the largest practice within the CAZ
+  lsoa: ""      # LSOA code; empty = the LSOA within the CAZ with most patients
   month: "2024-01-01"
 format: html
 execute:
@@ -52,11 +53,16 @@ practice_name <- str_to_title(practice_info$name)
 
 The LSOA-based analysis (see [LSOA-based prescribing by CAZ area](lsoa_prescription_trends.qmd))
 does not assign a practice's prescribing to the practice's location, but
-spreads it over the areas where its patients live. This page follows one
-practice, **`{r} practice_name`** (`{r} practice`), located within the
-**`{r} caz_label(params$caz)`** CAZ, through the steps of the method for
-`{r} format(month, "%B %Y")` (using the LSOA distribution of
-`{r} format(quarter, "%B %Y")`).
+spreads it over the areas where its patients live. This page shows the
+method from both sides, for `{r} format(month, "%B %Y")` (using the LSOA
+distribution of `{r} format(quarter, "%B %Y")`):
+
+- **Sections 1 to 4** follow one practice, **`{r} practice_name`**
+  (`{r} practice`), located within the **`{r} caz_label(params$caz)`** CAZ:
+  where its patients live and how its prescribing is split over the areas.
+- **Section 5** takes the opposite view: one LSOA within the CAZ, and the
+  prescribing it receives from all the practices where its residents are
+  registered.
 
 ## 1. Where the practice's patients live
 
@@ -229,3 +235,152 @@ read_epd_saba() |>
   theme_minimal() +
   labs(x = NULL, y = "SABA inhalers allocated")
 ```
+
+## 5. One LSOA: prescriptions from many practices
+
+An LSOA receives prescribing from every practice where its residents are
+registered, not only from the nearest practice. Here we take one LSOA within
+the **`{r} caz_label(params$caz)`** CAZ and look at all the practices
+contributing to it in `{r} format(month, "%B %Y")`.
+
+```{r}
+#| label: lsoa-contributions
+
+# All practices' patients by LSOA in the quarter used for this month
+lsoa_month <- read_patients_lsoa(months = month, with_centroids = TRUE)
+practice_totals <- lsoa_month |>
+  summarise(practice_patients = sum(patients), .by = code)
+
+# LSOA: the one given, or the LSOA within the CAZ (2r test classes) with the
+# most registered patients in the quarter
+lsoa_code_sel <- params$lsoa
+if (!nzchar(lsoa_code_sel)) {
+  within_caz <- lsoa_classes() |>
+    filter(test == "2r", CAZ_name == params$caz, location_class == "within CAZ") |>
+    select(lsoa_code, lsoa_version)
+  lsoa_code_sel <- lsoa_month |>
+    semi_join(within_caz, by = c("lsoa_code", "lsoa_version")) |>
+    summarise(patients = sum(patients), .by = lsoa_code) |>
+    slice_max(patients, n = 1) |>
+    pull(lsoa_code)
+}
+
+saba_month <- read_epd_saba(from = format(month, "%Y-%m"), to = format(month, "%Y-%m")) |>
+  select(code = org_id, saba, ics)
+gp <- st_read(file.path(here(), "data_raw", "gp_locations.gpkg"), quiet = TRUE) |>
+  select(code, practice_name = name)
+
+lsoa_point <- lsoa_month |>
+  filter(lsoa_code == lsoa_code_sel) |>
+  distinct(lsoa_code, lsoa_version, x, y) |>
+  st_as_sf(coords = c("x", "y"), crs = 27700)
+
+# Each contributing practice: patients living in the LSOA, their share of
+# the practice's patients, and the prescribing allocated to the LSOA
+contributions <- lsoa_month |>
+  filter(lsoa_code == lsoa_code_sel) |>
+  select(code, patients) |>
+  left_join(practice_totals, by = "code") |>
+  left_join(saba_month, by = "code") |>
+  mutate(
+    across(c(saba, ics), \(v) coalesce(v, 0)),
+    share = patients / practice_patients,
+    saba_allocated = saba * share,
+    ics_allocated = ics * share
+  ) |>
+  left_join(gp, by = "code") |>
+  st_as_sf() |>
+  mutate(distance_km = as.numeric(st_distance(geom, lsoa_point)) / 1000) |>
+  arrange(desc(patients))
+
+lsoa_total <- contributions |>
+  st_drop_geometry() |>
+  summarise(
+    practices = n(),
+    patients = sum(patients),
+    saba = sum(saba_allocated),
+    ics = sum(ics_allocated)
+  )
+top_share <- with(st_drop_geometry(contributions), sum(head(patients, 1)) / sum(patients))
+```
+
+LSOA **`{r} lsoa_code_sel`** has `{r} format(lsoa_total$patients, big.mark = ",")`
+residents registered at **`{r} lsoa_total$practices` practices**. The practice
+with most of them accounts for `{r} round(100 * top_share)`% of the LSOA's
+registered residents; the rest are spread over the other practices.
+
+```{r}
+#| label: fig-lsoa-practices
+#| fig-width: 9
+#| fig-height: 7
+
+near <- contributions |> filter(!st_is_empty(geom), distance_km <= 10)
+links <- do.call(c, lapply(seq_len(nrow(near)), \(i) {
+  st_cast(st_union(st_geometry(near)[i], st_geometry(lsoa_point)), "LINESTRING")
+}))
+
+ggplot() +
+  geom_sf(data = caz1, fill = "grey95", colour = "#08306b", linewidth = 0.7) +
+  geom_sf(data = st_sf(patients = near$patients, geom = links), aes(linewidth = patients), colour = "#6baed6", alpha = 0.6) +
+  geom_sf(data = near, aes(size = patients), colour = "#08519c", alpha = 0.8) +
+  geom_sf(data = lsoa_point, shape = 23, size = 4, fill = "yellow", colour = "black") +
+  scale_size_area(max_size = 8, name = "Residents of the LSOA\nregistered at the practice") +
+  scale_linewidth(range = c(0.2, 2), guide = "none") +
+  caz_panel_view(params$caz, buffers = buffers, extent = st_buffer(lsoa_point, 6000), margin = 0) +
+  labs(
+    title = paste("Practices with patients living in LSOA", lsoa_code_sel),
+    subtitle = paste0(
+      nrow(near), " practices within 10 km shown (", lsoa_total$practices,
+      " in total); yellow diamond = LSOA population weighted centroid"
+    )
+  )
+```
+
+The prescribing each practice allocates to the LSOA is its own prescribing
+times the share of its patients living there. Summed over all the practices,
+it gives the LSOA's prescribing, which is divided by the LSOA's registered
+residents to give its rate:
+
+```{r}
+#| label: lsoa-contributions-table
+
+shown <- 12
+contributions |>
+  st_drop_geometry() |>
+  mutate(rank = row_number(), practice = if_else(rank <= shown, paste0(str_to_title(practice_name), " (", code, ")"), "Other practices")) |>
+  summarise(
+    distance_km = if (n() == 1) first(distance_km) else NA_real_,
+    patients = sum(patients),
+    practice_patients = if (n() == 1) first(practice_patients) else NA_real_,
+    share = if (n() == 1) first(share) else NA_real_,
+    saba = if (n() == 1) first(saba) else NA_real_,
+    saba_allocated = sum(saba_allocated),
+    .by = practice
+  ) |>
+  bind_rows(tibble(
+    practice = "**LSOA total**",
+    patients = lsoa_total$patients,
+    saba_allocated = lsoa_total$saba
+  )) |>
+  kable(
+    digits = c(0, 1, 0, 0, 4, 0, 1),
+    col.names = c(
+      "Practice", "Distance (km)", "Residents of the LSOA registered",
+      "Practice's registered patients", "Share", "Practice's SABA inhalers",
+      "SABA allocated to the LSOA"
+    ),
+    format.args = list(big.mark = ","),
+    caption = paste0(
+      "Contributions to LSOA ", lsoa_code_sel, ", ", format(month, "%B %Y"),
+      " (", lsoa_total$practices - min(shown, lsoa_total$practices),
+      " smaller contributors grouped as 'Other practices')"
+    )
+  )
+```
+
+In `{r} format(month, "%B %Y")`, the LSOA receives
+`{r} round(lsoa_total$saba, 1)` SABA and `{r} round(lsoa_total$ics, 1)` ICS
+inhalers, i.e. `{r} round(1000 * lsoa_total$saba / lsoa_total$patients, 1)` SABA
+inhalers per 1,000 registered residents. In the area series, the same sum is
+done over all the LSOAs of each area class, so every practice contributes to
+each area in proportion to its patients living there.
